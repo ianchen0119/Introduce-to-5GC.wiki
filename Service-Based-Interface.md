@@ -1,12 +1,15 @@
 ## Service Based Interface
+
+SBI 是 3GPP 提出的 Interface，所有的 5G NF（UPF 除外） 都使用 SBI 溝通。
+
 ### 5G SBI Protocols
-- HTTP/2 adopted as the application layer protocol for the service
-based interfaces
-- TCP adopted as the transport layer protocol
-- Use of QUIC, binary encoding (e.g. CBOR) and other aspects are
-left FFS for possible support in future releases
-- JSON adopted as the serialization protocol
-- REST-style service design whenever possible and custom (RPCbased) methods otherwise
+- 接受 HTTP/2 作為應用層的 Protocol。
+- 接受 TCP 作為傳輸層的 protocol
+- 接受 JSON 格式作為 serialization protocol
+- REST-style API 設計，每一個 NF 要提供什麼樣的服務、這些服務會由哪些 NF 存取都已經被 3GPP 定義好了。
+
+> 發想：
+> - 使用 REST-style API 以及 JSON 應該是為了可讀性，如果想要降低 SBI 的 Latency 或許可以嘗試非 3GPP 定義的作法，像是使用 gRPC 替代之類的。
 
 ![](https://i.imgur.com/5Y79xW3.png)
 
