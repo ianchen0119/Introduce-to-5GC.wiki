@@ -1,6 +1,13 @@
 一本使用 GitHub 上的開放原始程式碼專案 free5GC 介紹 5G 核心網路的電子書。
+核心網路開發是一個十分高門檻的技術，也正是因為這樣，在過去數十年，核心網路幾乎被 NOKIA、Ericsson、華為等廠商壟斷，導致學術界或是規模較小的公司很難對核心網路進行研究，甚至是專網的開發。
+就在這時，我的指導教授因為不希望像是我們一樣的學術研究團隊被類似的問題所困，所以開始投入開放原始碼的核心網路 free5GC 的開發工作，free5GC 採用 Apache liscense 授權，只要你開心，你可以修改，甚至是使用 free5GC 進行商業化。
+## 寫在開始之前
+在去年寫完兩個系列的挑戰賽後，我以為就讀碩士期間是不可能再參與 IT 邦幫忙鐵人賽了，這次還能順利參賽需要感謝兩個人：
+- 一個是我的指導老師**陳志成**教授，非常感謝老師同意我使用實驗室的開放原始碼專案參賽，相信夠過這次參賽我能夠讓自己以及更多人都更了解核心網路到底是如何運作的！
+- 同樣感謝我的女朋友支持我再度參賽，因為寫稿、內容編排調整花費的都是原本可以用來約會相處的時間，感恩女朋友、讚嘆女朋友！
 
 ## Overview
+
 - [Network Functions](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Functions)
 - [SBI 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Service-Based-Interface)
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
@@ -10,5 +17,5 @@
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
 
 ## 原始程式碼追蹤
-- [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
+- [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
