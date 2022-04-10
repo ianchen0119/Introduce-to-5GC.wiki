@@ -1,0 +1,93 @@
+> TS 123 501 V15.3.0 Section 6.2 介紹每一個 NF 的用途。
+
+![](https://i.imgur.com/FbfV0UN.png)
+> ref: TS 123 501 V15.3.0
+
+本篇文章僅列出 free5GC (stage 3) 實作的網元:
+
+### Access and Mobility Management Function (AMF)
+AMF 負責訪問與移動性管理，該部分在 EPC 中原本是由 MME 負責。
+具體功能包含:
+- Control Plane 處理
+- EMM 邏輯處理
+- NAS Message
+- Encryption and Integrity Protection on NAS
+- Connection & Registration Management
+- Authentication
+- Location Service Management
+- Allocate the EPS Bearer ID when interactive with EPC
+- Notice the UE movement event
+ 
+### Authentication Server Function (AUSF)
+Supports authentication for 3GPP access and untrusted non-3GPP access as specified in TS 33.501 [29]. 
+### n3iwf
+供 Non-Trusted 3GPP Access 服務接入。
+
+> **Info**
+> 一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
+
+![](https://i.imgur.com/uDpCyx8.png)
+TS 123 501 V15.3.0 有提到:
+> A UE simultaneously connected to the same 5G Core Network of a PLMN over a 3GPP access and a non-3GPP access shall be served by a single AMF if the selected N3IWF is located in the same PLMN as the 3GPP access.
+### Network Repository Function (NRF)
+> **6.2.6 in 3GPP 501 R15**
+
+NRF 支援以下功能:
+- Supports service discovery function
+其他 NF 可以向 NRF 發送 **Receive NF Discovery Request**，NRF 會提供它被找到的 NF 的資料。
+- Maintains the NF profile of available NF instances and their supported services.
+NF Profile 會包含這些資料:
+    - NF instance ID. 
+    - NF type. 
+    - PLMN ID. 
+    - Network Slice related Identifier(s) e.g. S-NSSAI, NSI ID. 
+    - FQDN or IP address of NF. 
+    - NF capacity information. 
+    - NF Specific Service authorization information. 
+    - if applicable, Names of supported services. 
+    - Endpoint Address(es) of instance(s) of each supported service. 
+    - Identification of stored data/information.
+    - Other service parameter, e.g., DNN, notification endpoint for each type of notification that the NF service is 
+interested in receiving. 
+    - Location information for the NF instance.
+    - TAI(s). 
+    - Routing ID, for UDM and AUSF. 
+    - One or more GUAMI(s), in case of AMF. 
+    - SMF area identity(ies) in case of UPF. 
+    - UDM Group ID, range(s) of SUPIs, range(s) of GPSIs, range(s) of external group identifiers for UDM. 
+    - UDR Group ID, range(s) of SUPIs, range(s) of GPSIs, range(s) of external group identifiers for UDR.
+    - AUSF Group ID, range(s) of SUPIs for AUSF. 
+
+在 Network Slicing 的背景下，基於 network implementation，多個 NRF 可以被部屬到不同層級之中:
+1. PLMN level
+2. shared-slice level
+the NRF is configured with information belonging to a set of Network Slices.
+3. slice-specific level
+the NRF is configured with information belonging to an S-NSSAI.
+
+在 roaming 的背景下，多個 NRF 可以被部屬到不同網路:
+- the NRF(s) in the Visited PLMN (known as the vNRF) configured with information for the visited PLMN. 
+- the NRF(s) in the Home PLMN (known as the hNRF) configured with information for the home PLMN, referenced by the vNRF via the N27 interface.
+### Network Slice Selection Function (NSSF) 
+### Policy Control Function (PCF)
+PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
+### Session Management Function (SMF)
+- Session Management (Release, Modify, Establish)
+- Mantain the channel between UPF and AN node
+- IP Allocation & Management on UE
+    
+Of Course, The IP Address of UE also can be allocated by UPF or External Network.
+### Unified Data Management (UDM)
+類似於 EPC 中 HSS 的邏輯功能。
+### Unified Data Repository (UDR)
+![](https://i.imgur.com/Z7thjTe.png)
+
+5G 架構運許 UDM, PCF, NEF 儲存資料到 UDR 之中，這些資料包含 UDM 與 PCF 存放的訂閱戶資料與策略資料、NEF 存放的 structured data for exposure 和 application data (including Packet Flow Descriptions (PFDs) for application detection, AF request information for multiple UEs)。
+UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, PCF 以及 NEF。
+
+### User Plane Function (UPF)
+
+類似於 EPC 中的 P-GW。
+
+![](https://i.imgur.com/1D2OQW9.png)
+![](https://i.imgur.com/hVmHLFV.png)
