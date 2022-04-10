@@ -27,6 +27,7 @@ Supports authentication for 3GPP access and untrusted non-3GPP access as specifi
 > 一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
 
 ![](https://i.imgur.com/uDpCyx8.png)
+
 TS 123 501 V15.3.0 有提到:
 > A UE simultaneously connected to the same 5G Core Network of a PLMN over a 3GPP access and a non-3GPP access shall be served by a single AMF if the selected N3IWF is located in the same PLMN as the 3GPP access.
 ### Network Repository Function (NRF)
@@ -90,4 +91,5 @@ UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, P
 類似於 EPC 中的 P-GW。
 
 ![](https://i.imgur.com/1D2OQW9.png)
+
 ![](https://i.imgur.com/hVmHLFV.png)
