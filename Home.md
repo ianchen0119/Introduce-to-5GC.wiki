@@ -10,3 +10,4 @@
 
 ## 原始程式碼追蹤
 - [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
+- [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
