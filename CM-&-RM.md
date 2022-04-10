@@ -30,8 +30,14 @@ AMF 視角：
 
 ## Registration Management
 
-Registration Management 就沒有 Connection Management 有這麼多情境可以談了，一般來說當 UE 開機後都會發起 Registration Request，如果經過認證後沒有問題，在 UE 以及 AMF 這邊都會紀錄這個 UE 已經進入 RM-Registered。
+一般來說，當 UE 開機後都會發起 Registration Request，如果經過認證後沒有問題，在 UE 以及 AMF 這邊都會紀錄這個 UE 已經進入 RM-Registered。
 等到 UE 關機或是啟動飛航模式等不再需要使用網路的情況，就會發出 Deregistration Request，等到 Deregistration procedure 完成後，UE 就會從 RM-Registered 轉為 RM-Deregistered。
+
+剛剛提到的 Deregistration 情境都是屬於 UE-Initiated（UE 自己發起的），同樣的，3GPP TS 23.502 也定義了 Network-Initiated（由核心網路發起）的 Deregistration，它會在以下情境發生：
+- O&M intervention（人工干預）
+- AMF 認為沒有 S-NSSAI 可以供回傳給 UE 的 Allowed NSSAI 使用（沒有適合的 Network Slicing）
+- UE 註冊的 PLMN 與當前的 UE 位置不符
+- 因為一些 Timer 到期引發的 Deregistration
 
 UE 視角：
 
@@ -40,3 +46,7 @@ UE 視角：
 AMF 視角：
 
 ![image](https://user-images.githubusercontent.com/42661015/162583018-ab17c2fe-fe0b-4e6e-aa78-94223f980d60.png)
+
+## 總結
+本篇文章大概解說了 UE 與 AMF 之間的幾種 State，並且盡可能的講解每一個 State 會由哪一個場景、流程觸發。
+但因為文章篇幅的限制，筆者並沒有把 Registration, Deregistration Procedure 詳細說明，原因是每一個 Procedure 都有密密麻麻的數十道步驟，也會有非常多個 NF 參與，如果沒有 5G NF 的開發需求是不用特別閱讀的 ~~（讀完最後一步也就忘記前面在講什麼了）~~，如果對這些 Procedure 有興趣可以自行翻閱 TS 23.502，或是從 [Tech-invite](https://www.tech-invite.com/3m23/toc/tinv-3gpp-23-502_c.html) 網站上查詢。
