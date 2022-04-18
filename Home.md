@@ -12,10 +12,13 @@
 - [SBI 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Service-Based-Interface)
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
-- [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
 - [5G Security](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-security-&-authentication)
+
+## Procedures
+- [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
+- [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
 
 ## 原始程式碼追蹤
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
