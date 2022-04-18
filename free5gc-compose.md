@@ -9,3 +9,26 @@ UPF 的 Data Plane，由於 GTP5G 是 Linux kernel module，根據官網描述�
 > BTW，從這個 [commit](https://github.com/free5gc/gtp5g/commit/7a6bb6ce9209e8861a6e1c8a09dd8243aec447b9) 之後的版本應該都能使 gtp5g 在 5.11 以後的 kernel 上運作。
 - Docker Engine
 - Docker Compose
+### 安裝 free5gc-compose
+若你已經正確的安裝上述所需的軟體，我們就能安裝 free5gc-compose 了：
+```sh
+$ git clone https://github.com/free5gc/free5gc-compose.git
+$ cd free5gc-compose
+```
+將專案 clone 下來以後，必須先編譯 base image 用來產生每一個 NF 的執行檔：
+```sh
+$ make base
+```
+將 base image 編譯後，使用以下命令產生每一個 NF 使用到的 container：
+```sh
+$ docker-compose build
+```
+安裝且編譯完成後，我們就能使用以下命令開啟剛剛產生出來的 Container：
+```sh
+$ sudo docker-compose up
+```
+### 使用 UERANSIM 與 free5gc 互動
+當所有 NF 被啟動以後，可以使用以下命令查詢 Running Container 的資訊：
+```sh
+$ docker container ls
+```
