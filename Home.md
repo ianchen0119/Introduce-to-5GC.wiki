@@ -15,6 +15,7 @@
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
+- [5G Security](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-security-&-authentication)
 
 ## 原始程式碼追蹤
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
