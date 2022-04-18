@@ -19,6 +19,7 @@
 ## Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
+- [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
 ## 原始程式碼追蹤
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
