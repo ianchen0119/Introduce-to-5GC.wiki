@@ -3,13 +3,17 @@
 - General Registration 的種類
 - 思考在流程中的某些行為背後的想法
 
+## 專有名詞解釋
+- TAC (Tracking Area Code)
+- TAI (Tracking Area Identifier)
+
 ## 進入正題
 在 TS 23.502 的 4.2.2.1 有提到: Registration procedures 的目的是讓 UE 能透過這類方式向 5G 註冊特定的服務存取權，主要可分為四類:
 
 1\. Initial Registration
 
 UE 剛開機時一定會執行的流程，走完這塊流程後核心網路才會為 UE 分配相對應的資源。
-如果 UE 長期處於 Idle state (CM-Idle)，導致核心網路遺失相關的 UE 上下文時，UE 也必須重新發起該流程。
+如果 UE 長期處於 Idle state (CM-Idle)，導致核心網路遺失相關的 UE Context 時，UE 也必須重新發起該流程。
 
 2\. Mobility Registration Update
 
@@ -33,9 +37,11 @@ UE 向 (R)AN 發起 Registration Request，請求中會包含 AN message。在 A
 
 1\. Registration type
 
+5G Registration 根據不同場景區分出了 4 種註冊流程：
+
 - Initial Registration
 當 UE 在 RM (Resource Management) Deregistered 狀態時發起。
-流程跑完後，UE 會進入 RM-Registered, CM-Connected 的狀態。
+流程跑完後，UE 會進入 RM-Registered & CM-Connected 的狀態。
 
 - Mobility Registration Update
 當 UE (RM-Registered) 想要更新 capabilities 或是 protocol 的相關參數、更換可使用的網路切片時發起。
@@ -53,18 +59,18 @@ UE 向 (R)AN 發起 Registration Request，請求中會包含 AN message。在 A
 3. 由任何其他 PLMN 分配的 native 5G-GUTI (這可以是通過另一種訪問類型取得的 5G-GUTI)
 4. SUCI
 
-若 UE 發起的 Registration Procedure 屬於 Initial Registration 且附上 native 5G-GUTI，則 UE 應在 AN parameters 中表示 the related GUAMI information。
+若 UE 發起的 Registration Procedure 屬於 Initial Registration 且帶有 native 5G-GUTI，則 UE 應在 AN parameters 中表示 related GUAMI information。
 > 個人想法: UE 會持有 GUTI 代表它不久前曾發起過 Registration procedure，這邊暫且不論為何 Deregisterd，UE 應該仍持有上一次為它服務的 AMF 的資訊 (GUAMI)，所以應該附上供 CN 參考。
 
 反之，若 UE 在請求中夾帶 SUCI，則不需要附上 GUAMI 的相關資訊。
 
-再來考慮特殊情況，如果 UE 發起的是 Emergency Registration，考慮到 GUTI 的有效性，UE 在請求只需附上 SUCI。
+再來考慮特殊情況，如果 UE 發起的是 Emergency Registration，考慮到 GUTI 的有效性，UE 在請求時只需附上 SUCI。
 如果 UE 沒有 5G-GUTI 也沒有 SUPI，則需附上 PEI。
 > 個人想法: SUPI 是電信營運商分配給用戶的，如果是漫遊服務可能會出現 A 電信商的 UE 沒有 B 電信商的 SUPI，所以附上可以識別 UE 實體的 PEI。
 
 3\. last visited TAI (if available)
 
-幫助 AMF 產出 Registration Area 給 UE。
+幫助 AMF 產出 Registration Area 給 UE，這個參數是可選的。
 
 4\. Security parameters
 
@@ -148,7 +154,7 @@ UE 可以通過調用 AUSF 發起 UE authentication，在這個例子中，AMF �
 5G-AN 使用 security context 保護與 UE 交換的訊息 (as described in TS 33.501)。
 
 #### Step 10. [Conditional] new AMF to old AMF: Namf_Communication_RegistrationCompleteNotify()
-當 AMF 的轉換工作已經完成，New AMF 會調用 Namf_Communication_RegistrationCompleteNotify 以通知 Old AMF: UE 在 New AMF 的 Registration 已經完成。
+當 AMF 的轉換工作已經完成，New AMF 會調用 `Namf_Communication_RegistrationCompleteNotify` 以通知 Old AMF: UE 在 New AMF 的 Registration 已經完成。
 
 如果 authentication/security procedure 失敗，Registration 應該被拒絕，且 New AMF 應該在調用 Namf_Communication_RegistrationCompleteNotify 附上 reject indication reason code 給 Old AMF。Old AMF 會繼續服務，就好像從未收到 UE context transfer service operation 一樣。
 
