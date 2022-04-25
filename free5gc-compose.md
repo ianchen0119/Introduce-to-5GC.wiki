@@ -32,3 +32,19 @@ $ sudo docker-compose up
 ```sh
 $ docker container ls
 ```
+結果如下：
+
+<img width="653" alt="image" src="https://user-images.githubusercontent.com/42661015/165130620-e1ebb607-d563-4ee1-b77f-56e8df02e4b7.png">
+
+如果有順利啟動，請把 ueransim container 的 id 記下來，以上圖為例就是 `d442c241d63c`。
+接著，我們進入 `d442c241d63c` container：
+```sh
+$ docker exec -it d442c241d63c bash
+```
+啟動 ue simulator：
+```sh
+$ /ueransim# ./nr-ue -c ./config/uecfg.yaml
+```
+啟動後，如果設定檔無誤應該可以看到 PDU Session 建立成功的訊息：
+
+<img width="652" alt="image" src="https://user-images.githubusercontent.com/42661015/165131169-63bfe2e4-9ea6-410e-ab02-c19c679fbe4e.png">
