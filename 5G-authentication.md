@@ -73,11 +73,19 @@ SEAF 實作在 AMF 中，它被用來提供與 Authentication 有關的 function
 ### 5G Authentication Initialization
 
 <img width="600" alt="image" src="https://user-images.githubusercontent.com/42661015/165090459-f34df107-5273-4270-91ee-8f6d9d97c5bb.png">
-> 圖片取自 3GPP TS 33.501 Clause 6.1.2 Initiation of authentication and selection of authentication method 
+
+> 圖片取自 3GPP TS 33.501 Clause 6.1.2 Initiation of authentication and selection of authentication method。
 
 ### 5G AKA
 <img width="627" alt="image" src="https://user-images.githubusercontent.com/42661015/165090694-080f16de-97fe-4f8b-8147-268ed0f05495.png">
-> 圖片取自 3GPP TS 33.501 Clause 6.1.3.2 5G AKA 
+
+> 圖片取自 3GPP TS 33.501 Clause 6.1.3.2 5G AKA。
+
+## Key Hierarchy in 4G & 5G
+
+![image](https://user-images.githubusercontent.com/42661015/165091279-0da8a6da-571d-4fe8-bd90-f99f5fb6174d.png)
+
+> 圖片出處：[A Comparative Introduction to 4G and 5G Authentication](https://www.cablelabs.com/insights/a-comparative-introduction-to-4g-and-5g-authentication)
 
 ## References
 - [5G核心网】 Identifiers 身份标识](https://blog.csdn.net/zhonglinzhang/article/details/108324566)
