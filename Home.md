@@ -14,8 +14,8 @@
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
-- [5G Security](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-security-&-authentication)
-- [[TODO] 使用 free5gc-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
+- [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
+- [使用 free5gc-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 
 ## Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
