@@ -23,5 +23,6 @@
 - [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
 ## 原始程式碼追蹤
+- [[TODO] 5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTODO%5D-5G-NF-%E9%80%9A%E7%94%A8%E6%9E%B6%E6%A7%8B)
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
 - [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
