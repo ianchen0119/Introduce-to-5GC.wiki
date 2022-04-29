@@ -6,26 +6,31 @@
 - 一個是我的指導老師**陳志成**教授，非常感謝老師同意我使用實驗室的開放原始碼專案參賽，相信夠過這次參賽我能夠讓自己以及更多人都更了解核心網路到底是如何運作的！
 - 同樣感謝我的女朋友支持我再度參賽，因為寫稿、內容編排調整花費的都是原本可以用來約會相處的時間，感恩女朋友、讚嘆女朋友！
 
-## Overview
+## 目錄
 
+### Basics
 - [Network Functions](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Functions)
 - [SBI 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Service-Based-Interface)
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
+
+### Security
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
+
+### Pratice
 - [使用 free5gc-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 
-## QoS
+### QoS
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
 
-## Procedures
+### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
 - [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
-## 原始程式碼追蹤
+### Code Tracing
 - [[TODO] 5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTODO%5D-5G-NF-%E9%80%9A%E7%94%A8%E6%9E%B6%E6%A7%8B)
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
 - [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
