@@ -73,3 +73,4 @@ trTCM 定義了四個參數，其中兩項與 srTCM 一樣，分別是 CIR、CBS
 
 ## References
 - [wikipedia - Token Bucket](https://en.wikipedia.org/wiki/Token_bucket)
+- [srTCM,trTCM 介紹](https://blog.xuite.net/ian11832/blogg/197448684-srTCM%2CtrTCM%E4%BB%8B%E7%B4%B9#)
