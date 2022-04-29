@@ -25,7 +25,7 @@ Token Bucket 演算法是常用於 Rate Limiting 的演算法，我們可以藉�
 
 3\. 照常傳輸，但這些資料流應該被標記，如果網路超載時應優先丟棄這筆資料流
 
-## srTCM (single rate three color marker, srTCM)
+## srTCM (single rate three color marker)
 在 srTCM 中有三個很重要的參數，分別是：
 
 1\. CIR (Committed Information Rate)
@@ -66,6 +66,10 @@ color-blind 模式下會假設這些資料不被事先標記，而是透過資�
 這些被標記的資料流可以再依使用者定義的處理方法進行處理。
 
 ## trTCM (two rate three color marker)
+trTCM 定義了四個參數，其中兩項與 srTCM 一樣，分別是 CIR、CBS，剩下的為 PBS (Peak Burst Size) 與 PIR (Peak Information Rate)
+- PIR 用來表示突發狀況下的傳輸峰值，所以它理所當然的要比 CIR 大。
+- PBS 為允許的最大突發資訊尺寸，它的值同樣需要大於 CBS。
+
 
 ## References
 - [wikipedia - Token Bucket](https://en.wikipedia.org/wiki/Token_bucket)
