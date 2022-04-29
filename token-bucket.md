@@ -70,6 +70,8 @@ trTCM 定義了四個參數，其中兩項與 srTCM 一樣，分別是 CIR、CBS
 - PIR 用來表示突發狀況下的傳輸峰值，所以它理所當然的要比 CIR 大。
 - PBS 為允許的最大突發資訊尺寸，它的值同樣需要大於 CBS。
 
+![image](https://user-images.githubusercontent.com/42661015/165961877-ae686bca-133a-41a8-9832-5d3d53784674.png)
+
 
 ## References
 - [wikipedia - Token Bucket](https://en.wikipedia.org/wiki/Token_bucket)
