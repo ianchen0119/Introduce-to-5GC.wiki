@@ -25,9 +25,47 @@ Token Bucket 演算法是常用於 Rate Limiting 的演算法，我們可以藉�
 
 3\. 照常傳輸，但這些資料流應該被標記，如果網路超載時應優先丟棄這筆資料流
 
-## srTCM
+## srTCM (single rate three color marker, srTCM)
+在 srTCM 中有三個很重要的參數，分別是：
 
-## trTCM
+1\. CIR (Committed Information Rate)
+
+CIR 代表資料流的傳輸速率，也就是令牌桶填充令牌的速度（每隔 1/CIR 時間添加一個令牌）。
+
+2\. CBS (Committed Burst Size)
+
+- 令牌數可以用 Tc 表示。
+- CBS 為 C 桶的容量，每個單位都是一個 Byte 大小。
+- C 桶就是正常的令牌桶。
+
+3\. EBS (Excess Burst Size)
+
+- 令牌數可以用 Te 表示。
+- EBS 為 E 桶的容量，每個單位一樣是一個 Byte 大小。
+- E 桶可以用於突發狀況的資料傳輸，一般情況下，並不會有令牌被放入 E 桶，除非 C 桶已經達到最大上限。
+
+### color-aware
+
+srTCM 為令牌的使用定義了三種顏色，分別是紅色、黃色與綠色，它們就跟我們生活中的交通號誌一樣，在發送資料包時扮演了重要的角色。
+在 color-aware 的模式下，每個資料流會事先被標記，被標記的顏色有三種，對應的處理方式如下：
+#### 事先標記為綠色
+如果資料流的大小小於 Tc，那麼這筆資料流可以被傳輸。
+
+#### 事先標記為黃色
+如果資料流的大小大於 Tc 但是小於 Te，那麼這筆資料流仍可以被處理（當作突發狀態）。
+
+#### 事先標記為紅色
+如果資料流的大小大於 Tc 與 Te，則該筆資料會直接被丟棄。
+
+### color-blind
+color-blind 模式下會假設這些資料不被事先標記，而是透過資料的大小為其標記顏色。
+- 如果資料流的大小小於 Tc，代表資料流可以被傳輸，所以標示為綠色。
+- 如果資料流的大小大於 Tc 但是小於 Te，那麼這筆資料流應標示為黃色。
+- 如果資料流的大小大於 Tc 與 Te，則該筆資料應標記為紅色。
+
+這些被標記的資料流可以再依使用者定義的處理方法進行處理。
+
+## trTCM (two rate three color marker)
 
 ## References
 - [wikipedia - Token Bucket](https://en.wikipedia.org/wiki/Token_bucket)
