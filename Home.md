@@ -17,6 +17,9 @@
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
 - [使用 free5gc-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 
+## QoS
+- [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
+
 ## Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
