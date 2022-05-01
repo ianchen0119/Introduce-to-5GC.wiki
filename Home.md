@@ -24,6 +24,7 @@
 
 ### QoS
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
+- [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
 
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
