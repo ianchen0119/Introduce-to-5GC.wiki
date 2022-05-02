@@ -58,12 +58,18 @@ srTCM 為令牌的使用定義了三種顏色，分別是紅色、黃色與綠�
 如果資料流的大小大於 Tc 與 Te，則該筆資料會直接被丟棄。
 
 ### color-blind
+
+![image](https://user-images.githubusercontent.com/42661015/166239660-4d65142c-5fd6-48a7-bc9f-ceed2c9ab1a7.png)
+
+
 color-blind 模式下會假設這些資料不被事先標記，而是透過資料的大小為其標記顏色。
 - 如果資料流的大小小於 Tc，代表資料流可以被傳輸，所以標示為綠色。
 - 如果資料流的大小大於 Tc 但是小於 Te，那麼這筆資料流應標示為黃色。
 - 如果資料流的大小大於 Tc 與 Te，則該筆資料應標記為紅色。
 
 這些被標記的資料流可以再依使用者定義的處理方法進行處理。
+
+使用這個方法去實作流量控制的話可以為每一個 Flow 設定最大的傳輸上限制，以 5G QoS model 來看的話就很適合用來做 Non-GBR QoS Flow。
 
 ## trTCM (two rate three color marker)
 trTCM 定義了四個參數，其中兩項與 srTCM 一樣，分別是 CIR、CBS，剩下的為 PBS (Peak Burst Size) 與 PIR (Peak Information Rate)
@@ -72,6 +78,12 @@ trTCM 定義了四個參數，其中兩項與 srTCM 一樣，分別是 CIR、CBS
 
 ![image](https://user-images.githubusercontent.com/42661015/165961877-ae686bca-133a-41a8-9832-5d3d53784674.png)
 
+看過前面 srTCM 的解說後，trTCM 的部分就很好搞懂了，主要的邏輯大概是：
+- 如果封包大小超過 PBS，則丟棄封包
+- 如果封包小於 PBS，但是大於 CBS，可以看情況選擇要不要繼續傳輸
+- 如果封包小於 PBS 以及 CBS，代表這個封包的大小低於兩個 Threshold。
+
+使用 trTCM 去做流量控制能做到控制最大傳輸量以及保證最低的傳輸量，以 5G QoS model 來看的話就很適合用來做 GBR QoS Flow（CBS 為 GFBR、PBR 為 MBR）。
 
 ## References
 - [wikipedia - Token Bucket](https://en.wikipedia.org/wiki/Token_bucket)
