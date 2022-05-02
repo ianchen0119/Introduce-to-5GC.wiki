@@ -28,14 +28,27 @@ QFI 會被封裝在 GTP-U 封包的 Header 當中（也就是 N3 與 N9 這兩�
 
 對每一個 QoS Flow 來說，QoS Profile 都需要包含：
 - 5QI (5G QoS ID)
+  
+  5QI 是一個用來識別 QoS 特徵的參考，不同的 5QI 會 mapping 不同的 QoS 參數，這些參數包含了 `Packet Error Rate`、`Resource Type`、`Priority Level`...等. 
+  等。
+詳細的資料請參考 TS 23.501 **Standardized 5QI to QoS characteristics mapping** 章節。
 - ARP (Allocation and Retention Priority)
-
+  - ARP 代表 QoS Flow 的搶佔能力，從最高到最低為 1 到 15。
+  - ARP 通常會用於 GBR QoS Flow 上（為了保證一定的 QoS）。
 對 Non-GBR QoS Flow 來說，它可能會包含：
 - RQA (Reflective QoS Attribute)
+  
+  如果 SMF 並沒有提供 DL QoS Rule 且 UE 支援 Reflective QoS 的功能，那麼 UE 就能透過收到的 DL Data 反推可能的 QoS Rule 並套用它。
+  只有當 RAN （透過 N2 從 SMF）收到 RQA Enable 的訊息時，RAN 才會傳輸與這個 QoS Flow 對應的 RAN 資源的 RQI 給 UE。
+
 
 對 GBR QoS Flow 來說，它**必須**包含：
 - UL/DL Guaranteed Flow Bit Rate (GFBR)
+  GFBR 用來表示一個 QoS Flow 至少會以這個速率進行傳輸。
 - UL/DL Maximum Flow Bit Rate (MFBR)
+  MFBR 用來表示這個 QoS Flow 的最高速率。
+
+> 補充：MFBR 或是 GFBR 的單位都是 **kb/s**。
 
 且可能包含：
 - Notification control
@@ -43,3 +56,14 @@ QFI 會被封裝在 GTP-U 封包的 Header 當中（也就是 N3 與 N9 這兩�
 
 4\. 每一個 PDU Session 至少都需要有一個套用預設 QoS Rule 設定的 QoS flow，且這個 flow 必須是 Non-GBR flow。
 
+## QoS Rule
+
+<img width="669" alt="image" src="https://user-images.githubusercontent.com/42661015/166244943-74b9bc2e-8252-4239-b31f-ff5a24412a5b.png">
+
+- UE 會為 UL 封包進行分類並標記，此外，UE 會透過 PDU Session Establishment 或是 PDU Session Modification procedure 來通知核網 UE 本身支援哪些 Packet filter。
+- UPF 會對 DL 封包進行分類並標記，當 SMF 收到 PDU Session Modification 或是 PDU Session Establishment Request 時，SMF 也會通知 UPF 要更新對應的 QoS Rule。
+- 如果 UE 沒有找到 Matching QoS rule，那麼 UE 會丟棄這個 UL 封包。
+
+## References
+- TS 23.501
+- [5G系统——反射QoS](https://blog.csdn.net/u010178611/article/details/81911665)
