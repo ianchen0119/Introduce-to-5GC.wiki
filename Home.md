@@ -24,7 +24,7 @@
 ### Security
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
 
-### Pratice
+### Practice
 - [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 
 ### QoS
