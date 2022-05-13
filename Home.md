@@ -14,6 +14,7 @@
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
+- [PDU Session](https://github.com/ianchen0119/Introduce-to-5GC/wiki/PDU-Session)
 
 ### Protocol
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
