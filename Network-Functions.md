@@ -79,7 +79,10 @@ PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 
     
 Of Course, The IP Address of UE also can be allocated by UPF or External Network.
 ### Unified Data Management (UDM)
-類似於 EPC 中 HSS 的邏輯功能。
+類似於 EPC 中 HSS 的邏輯功能，UDM 負責用戶標識、簽約數據、鑒權數據的管理、用戶的服務網元註冊管理：
+- 因為 O&M intervention 或是 Implicit Deregistration timer 到期，UDM 會觸發 Network-initiated Deregistration：
+<img width="721" alt="image" src="https://user-images.githubusercontent.com/42661015/168416622-e904e101-3464-4bec-813d-b012839785d1.png">
+
 ### Unified Data Repository (UDR)
 ![](https://i.imgur.com/Z7thjTe.png)
 
