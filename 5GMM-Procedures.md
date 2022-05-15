@@ -53,14 +53,20 @@
     - T3444 過期且 T3445 沒有在運作。
     - T3445 過期且 T3444 沒有在運作。
     - T3444 和 T3445 已經過期。
-- 能被 UE 發起。
 
 ### 3. Connection management procedure
 1\. Service request
-- 能被 UE 發起。
+- 相關文件可以參考 3GPP TS 23.502。
+- 包含 Service (Request / Reject / Accept)。
+- 當 UE 為了滿足以下其中一個需求，UE 會向核網發起 Service Request：
+  - 發送 Uplink Data。
+  - 回應 Paging。
+  - 激活已建立的 PDU Session 的 User Plane Connection。
 
 2\. Paging
+- 當 UE 處理 CM-Idle 且有 DL Data 需要發送給 UE 時使用。
 - 能被核網發起。
 
 3\. Notification
+- 包含 Notification 以及 Notification Update。
 - 能被核網發起。
