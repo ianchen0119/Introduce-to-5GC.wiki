@@ -70,3 +70,13 @@
 3\. Notification
 - 包含 Notification 以及 Notification Update。
 - 能被核網發起。
+
+## 5GMM 狀態機
+- UE 端
+![image](https://user-images.githubusercontent.com/42661015/168469409-aa9feccf-df17-4f31-aff0-24e089ec6a0f.png)
+
+- 網路端
+![image](https://user-images.githubusercontent.com/42661015/168469414-1504cdd1-8cf9-42c9-b1bd-8f933a42db5a.png)
+
+## Reference
+- [5G NAS Mobility Management – 5GMM](https://www.techplayon.com/5g-nas-mobility-management-5gmm/)
