@@ -25,9 +25,6 @@
 ### Security
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
 
-### Practice
-- [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
-
 ### QoS
 - [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
@@ -37,6 +34,9 @@
 - [5GMM Procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
 - [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
+
+### Practice
+- [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 
 ### Code Tracing
 - [[TODO] 5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTODO%5D-5G-NF-%E9%80%9A%E7%94%A8%E6%9E%B6%E6%A7%8B)
