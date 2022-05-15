@@ -30,23 +30,37 @@
 - 能被核網發起，一般情況下會由 AMF 向 UE 發送 UE Configuration Update Command，讓 UE 更新一個或多個 UE Parameter。
   - UE Parameters: Configuration Update Indication, 5G-GUTI, TAI List, Allowed NSSAI, Mapping Of Allowed NSSAI, Configured NSSAI for the Serving PLMN, Mapping Of Configured NSSAI, [NSSRG Information], rejected S-NSSAIs, NITZ, Mobility Restrictions, LADN Information, MICO, Operator-defined access category definitions, SMS Subscribed Indication, [PLMN-assigned UE Radio Capability ID], [PLMN-assigned UE Radio Capability ID deletion indication], ["List of PLMN(s) to be used in Disaster Condition"], [Disaster Roaming wait range information], [Disaster Return wait range information], [MPS priority]
 
-5\. identification
-- 能被核網發起。
-6\. 5GMM Status
-- 能被 UE 以及核網發起。
+5\. Identification
+- 相關文件可以參考 3GPP TS 23.502。
+- 包含 Identification (Request / Response)。
+- 能被核網發起，一般情況下，如果 UE 在 Registration Request 中夾帶的 5G-GUTI 沒辦法通過核網端的驗證，AMF 會向 UE 發送 Identity Request，讓 UE 透過 Identity Response 補發 SUCI 給核網。
 
 ### 2. Specific procedure
-1. Registration
-> 能被 UE 發起。
-2. De-registration
-> 能被 UE 以及核網發起。
-3. Ecall inactivity procedure
-> 能被 UE 發起。
+1\. Registration
+- 相關文件可以參考 3GPP TS 23.502。
+- 只能被 UE 發起。
+
+2\. De-registration
+- 相關文件可以參考 3GPP TS 23.502。
+- 能被 UE 以及核網發起。
+
+3\. Ecall inactivity procedure
+- 相關文件可以參考 3GPP TS 24.501 以及 TS 31.102。
+- 目的與 De-registration 類似。
+- 處發條件：
+  - UE 處於 EMM-Idle 狀態
+  - 符合以下任一個情況：
+    - T3444 過期且 T3445 沒有在運作。
+    - T3445 過期且 T3444 沒有在運作。
+    - T3444 和 T3445 已經過期。
+- 能被 UE 發起。
 
 ### 3. Connection management procedure
-1. Service request
-> 能被 UE 發起。
-2. Paging
-> 能被核網發起。
-3. Notification
-> 能被核網發起。
+1\. Service request
+- 能被 UE 發起。
+
+2\. Paging
+- 能被核網發起。
+
+3\. Notification
+- 能被核網發起。
