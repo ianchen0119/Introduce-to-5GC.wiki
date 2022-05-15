@@ -20,7 +20,6 @@ Registration procedure 是 UE 啟動後一定會發起的流程 (Initial Registr
 5G 核心網路提供 UE 與 Data Network 連線的能力，包含:
 - IMS
 - Internet
-- IMS
 
 UE 為了連線到 Data Network (資料上下行)，會發起 PDU Session 的建立請求，待建立完成後，UE 才能讓資料封包在 User Plane 上流通以進行交換。
 考慮到 UE 會隨著使用者移動，過程中不一定會一直由相同的 RAN 或是 UPF 服務，所以 Session modification 的功能也非常重要。
