@@ -34,7 +34,7 @@ https://blog.csdn.net/hitguolu/article/details/109215507
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [5GMM Procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
-- [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
+- [Registration with AMF re-allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
 
 ### Practice
