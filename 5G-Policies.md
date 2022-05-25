@@ -30,3 +30,13 @@ SM Policy Data 存放與 PDU Session 相關的資料（QoS、計費資訊...等�
 
 ## Subscription Data
 
+### 1. AM Subscription Data
+- Subscribed Slice Info
+- Access & Mobility Policies
+  - Service Area Restrictions
+  - RFSP Index
+  - UE-AMBR
+### 2. SM Subscription Data
+- Allowed PDU Session Types
+- default 5QI & ARP
+- Session-AMBR
