@@ -11,6 +11,7 @@ Access and the Mobility-related Policies (AM Policy) 用於提供 UE 與 AMF 之
 - Restrictions
 - [RFSP (RAT/FrequencySelection Priority) Index](https://www.eda365.com/thread-426822-1-1.html)
 ### 2. UE Policy Data
+UE Policy Data 是所有透過 N1/N2 送往至 UE 的資訊集合，而這些資訊同樣也是在 Registration 時由 AMF 向 PCF（UE-PCF） 索取。
 - [URSP (UE Route Selection Policy)](https://zhuanlan.zhihu.com/p/265146451)
 
   URSP 幫助核心網路理解 Application 與網路切片的關聯性，透過 URSP，終端設備可以為不同的應用選擇不同的網路切片，滿足每個可能的應用場景。
@@ -21,6 +22,8 @@ SM Policy Data 存放與 PDU Session 相關的資料（QoS、計費資訊...等�
 - PCC Rules
 - QoS Policy
 - Charging Policy
+
+這些資訊同樣會由 SMF 在處理相關流程時向 PCF（SM-PCF）索取。
 
 ## Subscription Data
 
