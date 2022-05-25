@@ -6,9 +6,10 @@ UDR 是實際儲存 5G Policies 的 Network Function，本篇文章會大致講�
 Policy Data 涵蓋了三種子類別，分別是：
 
 ### 1. AM Policy Data
+Access and the Mobility-related Policies (AM Policy) 用於提供 UE 與 AMF 之間的 Registration，AMF 會透過與 PCF（AM-PCF）溝通取得這些資訊。
 - Service Area
 - Restrictions
-- RFSP Index
+- [RFSP (RAT/FrequencySelection Priority) Index](https://www.eda365.com/thread-426822-1-1.html)
 ### 2. UE Policy Data
 - [URSP (UE Route Selection Policy)](https://zhuanlan.zhihu.com/p/265146451)
 
