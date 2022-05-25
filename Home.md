@@ -28,7 +28,7 @@ https://blog.csdn.net/hitguolu/article/details/109215507
 - SCTP: http://ir.lib.cyut.edu.tw:8080/bitstream/310901800/9750/1/%E4%BB%A5SCTP%E6%8F%90%E6%98%87%E8%A1%8C%E5%8B%95%E5%A4%9A%E5%AA%92%E9%AB%94%E6%9C%8D%E5%8B%99%E5%93%81%E8%B3%AA%E4%B9%8B%E7%A0%94%E7%A9%B6.pdf
 - MPTCP
 - GTP-U
-- PFCP
+- [PFCP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/PFCP)
 
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
