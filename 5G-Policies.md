@@ -3,6 +3,9 @@
 UDR 是實際儲存 5G Policies 的 Network Function，本篇文章會大致講解 Policy Data 的種類、以及這些資料都被哪些 NF 存取。
 
 ## Policy Data
+
+<img width="790" alt="image" src="https://user-images.githubusercontent.com/42661015/170217278-47d081a1-b6a2-4b18-a33f-f9a4edf579af.png">
+
 Policy Data 涵蓋了三種子類別，分別是：
 
 ### 1. AM Policy Data
