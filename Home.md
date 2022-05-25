@@ -16,6 +16,13 @@
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [PDU Session](https://github.com/ianchen0119/Introduce-to-5GC/wiki/PDU-Session)
 - [5G Policies](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-Policies)
+- [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
+- [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
+- [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
+- UE
+https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/
+- 5GMM
+https://blog.csdn.net/hitguolu/article/details/109215507
 ### Protocol
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
 - SCTP: http://ir.lib.cyut.edu.tw:8080/bitstream/310901800/9750/1/%E4%BB%A5SCTP%E6%8F%90%E6%98%87%E8%A1%8C%E5%8B%95%E5%A4%9A%E5%AA%92%E9%AB%94%E6%9C%8D%E5%8B%99%E5%93%81%E8%B3%AA%E4%B9%8B%E7%A0%94%E7%A9%B6.pdf
@@ -23,24 +30,12 @@
 - GTP-U
 - PFCP
 
-### Security
-- [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
-
-### QoS
-- [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
-- [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
-
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [5GMM Procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
 - [Registration with AMF re allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
-### Timer
-- UE
-https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/
-- 5GMM
-https://blog.csdn.net/hitguolu/article/details/109215507
 
 ### Practice
 - [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
