@@ -15,7 +15,7 @@
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
 - [PDU Session](https://github.com/ianchen0119/Introduce-to-5GC/wiki/PDU-Session)
-
+- [5G Policies](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-Policies)
 ### Protocol
 - [NGAP](https://github.com/ianchen0119/Introduce-to-5GC/wiki/NGAP)
 - SCTP: http://ir.lib.cyut.edu.tw:8080/bitstream/310901800/9750/1/%E4%BB%A5SCTP%E6%8F%90%E6%98%87%E8%A1%8C%E5%8B%95%E5%A4%9A%E5%AA%92%E9%AB%94%E6%9C%8D%E5%8B%99%E5%93%81%E8%B3%AA%E4%B9%8B%E7%A0%94%E7%A9%B6.pdf
