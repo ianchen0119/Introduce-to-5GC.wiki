@@ -168,13 +168,13 @@ PDU Session ID 以及 reject cause (e.g. the S-NSSAI becomes no longer available
 如果 New AMF 在 Step 2 的 UE context transfer 收到的與 AM Policy Association Info 有包含 PCF ID(s)，並且因為 local policies 決定不使用 PCF ID(s) 所指示的 PCF。New AMF 會通知 Old AMF 這個與 AM Policy Association Info 有關的 UE context 將不會被採用，再執行 PCF selection (step 15)。Old AMF 收到通知後會在 Step 20 終止與由 PCF ID 標識的 (V-)PCF 的 AM Policy Association。
 
 #### Step 11. [Conditional] new AMF to UE: Identity Request/Response (PEI)
-若 PEI 非 UE 提供也不是從 Old AMF 獲得。New AMF 會透過發送 Identity Request message 給 UE 發起 Identity Request procedure，以獲得 PEI。PEI 應該被加密的傳送 (除非 UE 執行 s Emergency Registration 且無法被驗證)。
+若 PEI 非 UE 提供也不是從 Old AMF 獲得。New AMF 會透過發送 Identity Request message 給 UE 發起 Identity Request procedure，以獲得 PEI。PEI 應該被加密的傳送 (除非 UE 執行 Emergency Registration 且無法被驗證)。
 對於 Emergency Registration 的情況，UE 應該在 Registration Request 附上 PEI，這樣一來，PEI retrieval 就可以被跳過。
 
 #### Step 12. [Optionally]new AMF initiates ME identity check by invoking the N5g-eir_EquipmentIdentityCheck_Get
 > The PEI check is performed as described in clause 4.7.
 
-對於 Emergency Registration，若 PEI is blocked，則 operator policies 會決定是否繼續Emergency Registration 流程。
+對於 Emergency Registration，若 PEI is blocked，則 operator policies 會決定是否繼續 Emergency Registration 流程。
 #### Step 13. UDM Selection
 若 Step 14 已被執行，New AMF 會根據 SUPI 去選擇 UDM，UDM 會選擇一個 UDR Instance (See TS 23.501 [2], clause 6.3.9)。
 > The AMF selects a UDM as described in TS 23.501 [2], clause 6.3.8. 
