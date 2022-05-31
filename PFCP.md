@@ -77,3 +77,7 @@ PFCP message 由一個 message header + 零至多個 Information Element 組合�
 - 如果 UP 即將 out of service，必須告知 CP。
 - 如果 CP function 支援 e UE IP Address Usage Reporting feature 且 UE 的 IP 由 UP 所分配，UP 應該向 CP 回報 t UE IP address usage information。
 
+### 相關專案介紹
+
+[go-pfcp](https://github.com/wmnsk/go-pfcp) 是開源的 pfcp 套件，只要使用這個 Go package 就能快速的構造 PFCP 請求。
+目前 go-pfcp 已經實作了 TS 29.244 R16 提到的多數 Procedure 與 Information Element，如果想要進一步了解如何 PFCP 訊息的話，參考該專案的原始程式碼會是一個不錯的選擇！
