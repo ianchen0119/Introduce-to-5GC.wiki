@@ -1,5 +1,6 @@
-PFCP 是以 TLV 進行編碼的，主要用於 UPF 與 SMF 之間的 N4 Interface，任何與 PFCP 有關的資料都可以在 3GPP TS 29.244 找到。
+PFCP 主要用於 UPF 與 SMF 之間的 N4 Interface，任何與 PFCP 有關的資料都可以在 3GPP TS 29.244 找到。
 > 補充：
+> - PFCP 使用 TLV 進行編碼
 > - Tag + Length + Value = TLV
 > - TLV 對訊息大小的壓縮很有幫助，只要將 Protocol 定義好就不需要用額外的 message 來描述資料
 > - 處理 PFCP 時需要特別注意網路端與本地端的排序方式是否一致（大端或是小端）
@@ -79,5 +80,5 @@ PFCP message 由一個 message header + 零至多個 Information Element 組合�
 
 ### 相關專案介紹
 
-[go-pfcp](https://github.com/wmnsk/go-pfcp) 是開源的 pfcp 套件，只要使用這個 Go package 就能快速的構造 PFCP 請求。
+[go-pfcp](https://github.com/wmnsk/go-pfcp) 是一套開源的 pfcp 套件，只要使用這個 Go package 就能快速的構造 PFCP 請求。
 目前 go-pfcp 已經實作了 TS 29.244 R16 提到的多數 Procedure 與 Information Element，如果想要進一步了解如何 PFCP 訊息的話，參考該專案的原始程式碼會是一個不錯的選擇！
