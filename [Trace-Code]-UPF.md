@@ -33,7 +33,232 @@ The SEID uniquely identifies a PFCP session at an IP address of a PFCP entity. T
 
 ## 專案架構
 
-UPF 專案主要有三個子項目：
+```
+upf
+├── CMakeLists.txt
+├── LICENSE.txt
+├── config
+│   ├── upfcfg.example.yaml
+│   ├── upfcfg.test.example.yaml
+│   └── upfcfg.ulcl.example.yaml
+├── go.mod
+├── go.sum
+├── lib
+│   ├── pfcp
+│   │   ├── CMakeLists.txt
+│   │   ├── include
+│   │   │   ├── pfcp_convert.h
+│   │   │   ├── pfcp_message.h
+│   │   │   ├── pfcp_node.h
+│   │   │   ├── pfcp_path.h
+│   │   │   ├── pfcp_types.h
+│   │   │   └── pfcp_xact.h
+│   │   ├── src
+│   │   │   ├── pfcp_convert.c
+│   │   │   ├── pfcp_message.c
+│   │   │   ├── pfcp_node.c
+│   │   │   ├── pfcp_path.c
+│   │   │   ├── pfcp_types.c
+│   │   │   └── pfcp_xact.c
+│   │   └── test
+│   │       ├── CMakeLists.txt
+│   │       ├── src
+│   │       │   └── testPfcpConvert.c
+│   │       └── test.c
+│   ├── test # Unit Test
+│   │   ├── CMakeLists.txt
+│   │   ├── assets
+│   │   │   └── testconfig.yaml
+│   │   ├── include
+│   │   │   └── test_utlt.h
+│   │   ├── src
+│   │   │   ├── test3gppTypes.c
+│   │   │   ├── testBuff.c
+│   │   │   ├── testDebug.c
+│   │   │   ├── testEvent.c
+│   │   │   ├── testHash.c
+│   │   │   ├── testIndex.c
+│   │   │   ├── testList.c
+│   │   │   ├── testMq.c
+│   │   │   ├── testNetwork.c
+│   │   │   ├── testPool.c
+│   │   │   ├── testThread.c
+│   │   │   ├── testTime.c
+│   │   │   ├── testTimer.c
+│   │   │   └── testYaml.c
+│   │   └── test.c
+│   └── utlt # 通用邏輯，包含： Timer、message queue、pool 等實作。
+│       ├── CMakeLists.txt
+│       ├── include
+│       │   ├── utlt_3gppTypes.h
+│       │   ├── utlt_buff.h
+│       │   ├── utlt_debug.h
+│       │   ├── utlt_event.h
+│       │   ├── utlt_hash.h
+│       │   ├── utlt_index.h
+│       │   ├── utlt_lib.h
+│       │   ├── utlt_list.h
+│       │   ├── utlt_mq.h
+│       │   ├── utlt_netheader.h
+│       │   ├── utlt_network.h
+│       │   ├── utlt_pool.h
+│       │   ├── utlt_test.h
+│       │   ├── utlt_thread.h
+│       │   ├── utlt_time.h
+│       │   ├── utlt_timer.h
+│       │   └── utlt_yaml.h
+│       ├── logger
+│       │   └── logger.go
+│       └── src
+│           ├── utlt_3gppTypes.c
+│           ├── utlt_buff.c
+│           ├── utlt_debug.c
+│           ├── utlt_epoll.c
+│           ├── utlt_event.c
+│           ├── utlt_hash.c
+│           ├── utlt_lib.c
+│           ├── utlt_mq.c
+│           ├── utlt_sockAddr.c
+│           ├── utlt_socket.c
+│           ├── utlt_test.c
+│           ├── utlt_thread.c
+│           ├── utlt_time.c
+│           ├── utlt_timer.c
+│           ├── utlt_udp.c
+│           ├── utlt_unix_sock.c
+│           └── utlt_yaml.c
+├── readme.md
+├── src
+│   ├── CMakeLists.txt
+│   ├── n4
+│   │   ├── n4_dispatcher.c
+│   │   ├── n4_dispatcher.h
+│   │   ├── n4_pfcp_build.c # 建構 PFCP 訊息
+│   │   ├── n4_pfcp_build.h
+│   │   ├── n4_pfcp_handler.c # PFCP request handler
+│   │   ├── n4_pfcp_handler.h
+│   │   ├── n4_pfcp_path.c # PFCP Server
+│   │   └── n4_pfcp_path.h
+│   ├── up
+│   │   ├── up_match.c # rule node, rule matching
+│   │   ├── up_match.h
+│   │   ├── up_path.c # gtp msg handler
+│   │   └── up_path.h
+│   ├── upf.c
+│   ├── upf_config.c
+│   ├── upf_config.h
+│   ├── upf_context.c
+│   ├── upf_context.h
+│   ├── upf_init.c
+│   └── upf_init.h
+├── updk # 提供 Data Plane 的 Interface，幫助開發者快速抽換不同的 Data Plane 實作
+│   ├── CMakeLists.txt
+│   ├── include
+│   │   ├── linux
+│   │   │   └── list.h
+│   │   └── updk
+│   │       ├── env.h
+│   │       ├── init.h
+│   │       ├── rule.h
+│   │       ├── rule_far.h
+│   │       ├── rule_pdr.h
+│   │       └── rule_qer.h
+│   └── src
+│       ├── env.c
+│       ├── kernel
+│       │   ├── CMakeLists.txt
+│       │   ├── gtp5g_buffer.c
+│       │   ├── gtp5g_buffer.h
+│       │   ├── gtp5g_context.c
+│       │   ├── gtp5g_context.h
+│       │   ├── gtpv1
+│       │   │   ├── CMakeLists.txt
+│       │   │   ├── include
+│       │   │   │   ├── gtp_buffer.h
+│       │   │   │   ├── gtp_link.h
+│       │   │   │   ├── gtp_path.h
+│       │   │   │   └── gtp_tunnel.h
+│       │   │   └── src
+│       │   │       ├── gtp_buffer.c
+│       │   │       ├── gtp_link.c
+│       │   │       ├── gtp_path.c
+│       │   │       └── gtp_tunnel.c
+│       │   ├── init.c
+│       │   ├── knet
+│       │   │   ├── CMakeLists.txt
+│       │   │   ├── include
+│       │   │   │   └── knet_route.h
+│       │   │   ├── src
+│       │   │   │   └── route.c
+│       │   │   └── test.c
+│       │   └── rule # QoS parameters
+│       │       ├── far.c
+│       │       ├── pdr.c
+│       │       ├── qer.c
+│       │       └── rule_tools.h
+│       └── third_party
+│           └── libgtp5gnl # 用來與 gtp5g (Date Plane) 溝通
+│               ├── AUTHORS
+│               ├── COPYING
+│               ├── Make_global.am
+│               ├── Makefile.am
+│               ├── README.md
+│               ├── TODO-RELEASE
+│               ├── configure.ac
+│               ├── contrib
+│               │   └── jenkins.sh
+│               ├── debian
+│               │   ├── changelog
+│               │   ├── compat
+│               │   ├── control
+│               │   ├── libgtp5gnl-dev.install
+│               │   ├── libgtp5gnl0.install
+│               │   └── rules
+│               ├── git-version-gen
+│               ├── include
+│               │   ├── Makefile.am
+│               │   ├── libgtp5gnl
+│               │   │   ├── Makefile.am
+│               │   │   ├── gtp5g.h
+│               │   │   └── gtp5gnl.h
+│               │   └── linux
+│               │       ├── Makefile.am
+│               │       ├── gtp5g.h
+│               │       └── if_link.h
+│               ├── libgtp5gnl.pc.in
+│               ├── m4
+│               │   └── gcc4_visibility.m4
+│               ├── run.sh
+│               ├── script
+│               │   ├── aupf.sh
+│               │   ├── cleanup.sh
+│               │   ├── config
+│               │   ├── docker_ran.sh
+│               │   ├── docker_upf.sh
+│               │   ├── iupf.sh
+│               │   ├── ns_ran1_iupf1_aupf1.sh
+│               │   ├── ns_ran_upf.sh
+│               │   ├── ns_ran_upf_bridge.sh
+│               │   ├── ran.sh
+│               │   └── upf.sh
+│               ├── src
+│               │   ├── Makefile.am
+│               │   ├── genl.c
+│               │   ├── gtp5g-genl-far.c
+│               │   ├── gtp5g-genl-pdr.c
+│               │   ├── gtp5g-genl-qer.c
+│               │   ├── gtp5g-rtnl.c
+│               │   ├── gtp5g.c
+│               │   ├── internal.h
+│               │   ├── libgtp5gnl.map
+│               │   └── tools.h
+│               └── tools
+│                   ├── Makefile.am
+│                   ├── gtp5g-link.c
+│                   └── gtp5g-tunnel.c
+└── version
+    └── version.sh
+```
 
 1\. Library 
 #### `/utlt`
