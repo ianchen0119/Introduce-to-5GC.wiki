@@ -1,7 +1,17 @@
+PFCP 是以 TLV 進行編碼的，主要用於 UPF 與 SMF 之間的 N4 Interface，任何與 PFCP 有關的資料都可以在 3GPP TS 29.244 找到。
+> 補充：
+> - Tag + Length + Value = TLV
+> - TLV 對訊息大小的壓縮很有幫助，只要將 Protocol 定義好就不需要用額外的 message 來描述資料
+> - 處理 PFCP 時需要特別注意網路端與本地端的排序方式是否一致（大端或是小端）
+
+### Protocol Stack
+
+下圖為 PFCP 的 Protocol Stack：
+
 ![](https://i.imgur.com/7KDO0gC.png)
 
-PFCP 是以 TLV 進行編碼的，主要被 5GC 以及 EPC 用來傳送 Control Plane 的訊息，相關的資訊可以在 3GPP TS 29.244 查看。
-> 使用 TLV 對訊息大小的壓縮很有幫助，只要將 Protocol 定義好，我們就不需要用額外的 message 來描述資料。
+
+### PFCP Message
 
 ![](https://i.imgur.com/Ohm9GpC.png)
 
@@ -14,13 +24,13 @@ PFCP 是以 TLV 進行編碼的，主要被 5GC 以及 EPC 用來傳送 Control 
 - Bit 2 - 4: Spare part
 - Bit 5 - 7: Version 
 
-PFCP message 由一個 message header + 0 或是多個 Information Element 組合而成。
+PFCP message 由一個 message header + 零至多個 Information Element 組合而成。
 > 至於一個 PFCP message 到底會帶有多少個 IE 則取決於該訊息的用途，像是:
 > - PFCP Heartbeat Request/Response
 > - PFCP Association Setup Request/Response
 > - PFCP Session Establishment Request/Response
 > - ...
-> PFCP message 有 50 多種，不同 message 需要的 IE 都寫在 Spec 上了，自己去挖寶吧!
+> PFCP message 有 50 多種，不同 message 需要的 IE 都已經詳細定義在 TS 29.244。
 
 ### PFCP message 的種類
 主要可分為:
@@ -42,23 +52,23 @@ PFCP message 由一個 message header + 0 或是多個 Information Element 組�
 ### PFCP Association
 
 根據 TS 29.244 的定義，如果 CP Function 與 UP Function 並未建立 Association，則兩方都不應該受理未建立關係的 CP/UP 的請求。
-如果要建立 N4 Association，可以由 SMF 發送 N4 Association Setup Request 給 UPF:
+如果要建立 N4 Association，可以由 SMF 發送 N4 Association Setup Request 給 UPF：
 
 ![](https://i.imgur.com/ZmhNhHH.png)
 
 在建立 Association 後，N4 Association Release Request 與 N4 Association Update Request 可以由 SMF 或是 UPF 發起。
-> 流程圖與相關定義在 TS 23.502 Clause 4.4.3 可以查到。
+> 流程圖與相關定義在 TS 23.502 Clause 4.4.3。
 
-#### CP Behaviour
+#### SMF 行為
 > 參考 TS 29.244 Clause 5.8.2。
 
 當 Association 建立後，CP 的行為如下:
-- 必須提供 UP function 任何 node related parameters, e.g. PFDs
-- 必須提供 UP 一個 CP 支援的功能列表 (e.g. support of load and/or overload control)
+- 必須提供 UP function（UPF）任何 node related parameters, e.g. PFDs
+- 必須提供 UP 一個 CP（SMF）支援的功能列表 (e.g. support of load and/or overload control)
 - 發起 Heartbeat procedure
 - 在 UP function 建立 PFCP sessions。
 - 如果 UPF 表示它要關機了，CP 應避免建立任何新的 PFCP Session。
-#### UP Behaviour
+#### UPF 行為
 當 Association 建立後，UP 的行為如下:
 - 必須向 CP function 更新其所支援的功能
 - 如果 UP 與 CP 支援 load and/or overload control，必須向 CP function 更新其 load and/or overload control information。
