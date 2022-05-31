@@ -59,7 +59,7 @@ upf
 │   │   │   ├── pfcp_node.c
 │   │   │   ├── pfcp_path.c
 │   │   │   ├── pfcp_types.c
-│   │   │   └── pfcp_xact.c
+│   │   │   └── pfcp_xact.c # PFCP 訊息發送後會等待接收端響應，為了實作重傳機制/確定收到對方的回應，UPF 採用 Transaction 的設計。
 │   │   └── test
 │   │       ├── CMakeLists.txt
 │   │       ├── src
@@ -259,36 +259,6 @@ upf
 └── version
     └── version.sh
 ```
-
-1\. Library 
-#### `/utlt`
-把一些通用的 Library 存起來，像是 Message Queue 以及 Thread 、 Timer 等等，這些套件會在 UPF 處理 CP 或是 UP 時用到。
-
-#### `/pfcp`
-與 PFCP 有關的函式庫：
-- convert
-- message
-PFCP Header，細節定義在 TS 29.244 clause 7.2。
-- node
-可參考 TS 29.244 Clause 3.1 以及 Clause 6.2 **PFCP Node Related Procedures**。
-- path
-- types
-- xact
-PFCP transaction
-
-2\. Control plane `/N4`
-
-定義了 N4 Message 的處理方式，主要包含 TS 29.244 Clause 6.3 **PFCP Session Related Procedures** 提到的 Procedure，以及 Association、HEARTBEAT 等。
-以 PFCP Session Establishment Procedure 為例：
-#### PFCP Session Establishment Procedure
-用於設定 CP Function 與 UP Function 之間的 PFCP session 並設定 UP 的 Rule，讓 UP 知道如何處理 incoming packets。
-
-
-3\. User plane `/UP`
-
-4\. `/UPDK`
-負責處理 User Plane 的 Data，會接收 N4 Handler 設置的一些 Rule (e.g. PDR, FAR) 並儲存起來。
-等到 gtp5g kernel module 收到來自 N3、N6、與 N9 的 Packet 時，會協助他將這些 Rule 套用上去。
 
 ### 執行流程
 
