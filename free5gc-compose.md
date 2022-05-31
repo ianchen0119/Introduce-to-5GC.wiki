@@ -27,6 +27,21 @@ $ docker-compose build
 ```sh
 $ sudo docker-compose up
 ```
+
+### 使用 webconsole 新增訂閱用戶的資料
+
+<img width="1512" alt="image" src="https://user-images.githubusercontent.com/42661015/171227619-d5416173-d162-437b-90b3-5a8cde7fc83b.png">
+
+打開瀏覽器連上 `localhost:5000` 就可以看到 webconsole 的登入畫面，預設的登入帳號與密碼為：
+```
+- Account: admin
+- Password: free5gc
+```
+
+接著請依造上圖所示的樣子新增一個新的 Subscriber Data。
+> 補充：
+> Subscriber Data 的內容需要與下一個步驟 UE simulator 使用到的 configuration file 一致，如果無法看到 PDU Session 順利建立的訊息請反覆檢查兩邊的內容。
+
 ### 使用 UERANSIM 與 free5gc 互動
 當所有 NF 被啟動以後，可以使用以下命令查詢 Running Container 的資訊：
 ```sh
