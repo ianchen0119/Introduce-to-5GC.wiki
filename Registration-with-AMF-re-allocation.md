@@ -79,16 +79,16 @@ If the initial AMF has obtained the information from the NSSF as described at st
 The target AMF then updates the (R)AN with a new updated N2 termination point for the UE in the first message from target AMF to RAN in step 8. 
 #### Step 7(B). The initial AMF forwards the NAS message to the target AMF via (R)AN
 
-Initial AMF 發送 Reroute NAS message 給 (R)AN (7a)。Reroute NAS message 包含:
-- information about the target AMF and the Registration Request message carried at 
-step 1. 
-If the initial AMF has obtained the information as described at step 4b, that information is included. 
+Initial AMF 發送 Reroute NAS message 給 (R)AN (7a)，Reroute NAS message 包含:
+- Target AMF 相關資訊以及步驟一的 Registration Request 訊息。
 
-The (R)AN sends the Initial UE message to the target AMF (7b) indicating reroute due to slicing including the information from step 4b that the NSSF provided. 
+RAN 發送 Initial UE message 給 target AMF (7b)，訊息會表達因為 slicing 所以決定進行 reroute，相關的資訊會在步驟 4b 時由 NSSF 提供。
 
 #### Step 8. After receiving the Registration Request message transmitted at step 7(A)a or step 7(B)b
-- if no UE context is received from the initial AMF
-The target AMF, based on rerouting due to slicing, continues with the Registration 
-procedure from step 4 until 22 of figure 4.2.2.2.2-1.
-- If the UE context is received from the initial AMF
-The target AMF continues with the Registration procedure from step 8 or 9b (depending on whether it decides to reauthenticate the UE) until step 22 of figure 4.2.2.2.2-1, skipping step 10. If the initial AMF decides to forward the NAS message to the target AMF (step 7(A), the first message from the target AMF to RAN (either Initial Context Setup Request, or Dowlink NAS Transport) contain the AMF name of the initial AMF. 
+- 如果無法從 initial AMF 獲得 UE context
+  Target AMF 會基於 slicing 造成的 reroute 繼續執行 Registration procedure 的步驟 4 至 22。
+- 如果能從 initial AMF 獲得 UE context
+  Target AMF 會繼續執行 Registration procedure 的步驟 8 或是 9b（取決於是否進行 re-authentication）至步驟 22 並且跳過步驟 10。
+  如果 initial AMF 決定轉發 NAS 訊息給 Target AMF（步驟 7a），那麼這個訊息會包含 initial AMF 的 AMF Name，這些 NAS 訊息可能是：
+  - Initial Context Setup Request
+  - Downlink NAS Transport
