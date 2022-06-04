@@ -212,5 +212,5 @@ var routes = Routes{
 	},
 }
 ```
-觀察輸出的檔案不難發現：Code generator 已經把這個 API 會使用到的 struct、router、handler 的骨幹都產生出來了。
-有了這些基本的程式碼能夠加快每一個 API feature 的開發速度（只需要再去翻閱相關的規格書並將細節實作出來，不需要浪費時間去定義相關的成員結構以及 API 路由）。
+- 觀察輸出的檔案不難發現：Code generator 已經把這個 API 會使用到的 struct、router、handler 的骨幹都產生出來了。
+- 有了這些基本的程式碼能夠加快每一個 API feature 的開發速度（只需要再去翻閱相關的規格書並將細節實作出來，不需要浪費時間去定義相關的成員結構以及 API 路由）。
