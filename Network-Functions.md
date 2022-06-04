@@ -5,7 +5,7 @@
 
 本篇文章僅列出 free5GC (stage 3) 實作的網元:
 
-### Access and Mobility Management Function (AMF)
+## Access and Mobility Management Function (AMF)
 AMF 負責訪問與移動性管理，該部分在 EPC 中原本是由 MME 負責。
 具體功能包含:
 - Control Plane 處理
@@ -17,10 +17,16 @@ AMF 負責訪問與移動性管理，該部分在 EPC 中原本是由 MME 負責
 - Location Service Management
 - Allocate the EPS Bearer ID when interactive with EPC
 - Notice the UE movement event
+
+### 相關 SBI
+TS 29.518 的 章節 5.1 有定義 AMF 作為哪些 API 的 Producer，這些 API 又會由誰來使用：
+<img width="692" alt="image" src="https://user-images.githubusercontent.com/42661015/172011392-12b3f9a1-e1d9-4ce5-b1a5-fbedbc427ccc.png">
+
  
-### Authentication Server Function (AUSF)
+## Authentication Server Function (AUSF)
 Supports authentication for 3GPP access and untrusted non-3GPP access as specified in TS 33.501 [29]. 
-### n3iwf
+
+## n3iwf
 供 Non-Trusted 3GPP Access 服務接入。
 
 > **Info**
@@ -30,7 +36,8 @@ Supports authentication for 3GPP access and untrusted non-3GPP access as specifi
 
 TS 123 501 V15.3.0 有提到:
 > A UE simultaneously connected to the same 5G Core Network of a PLMN over a 3GPP access and a non-3GPP access shall be served by a single AMF if the selected N3IWF is located in the same PLMN as the 3GPP access.
-### Network Repository Function (NRF)
+
+## Network Repository Function (NRF)
 > **6.2.6 in 3GPP 501 R15**
 
 NRF 支援以下功能:
@@ -69,8 +76,10 @@ the NRF is configured with information belonging to an S-NSSAI.
 在 roaming 的背景下，多個 NRF 可以被部屬到不同網路:
 - the NRF(s) in the Visited PLMN (known as the vNRF) configured with information for the visited PLMN. 
 - the NRF(s) in the Home PLMN (known as the hNRF) configured with information for the home PLMN, referenced by the vNRF via the N27 interface.
-### Network Slice Selection Function (NSSF) 
-### Policy Control Function (PCF)
+
+## Network Slice Selection Function (NSSF) 
+
+## Policy Control Function (PCF)
 PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
 ### Session Management Function (SMF)
 - Session Management (Release, Modify, Establish)
@@ -83,13 +92,13 @@ Of Course, The IP Address of UE also can be allocated by UPF or External Network
 - 因為 O&M intervention 或是 Implicit Deregistration timer 到期，UDM 會觸發 Network-initiated Deregistration：
 <img width="721" alt="image" src="https://user-images.githubusercontent.com/42661015/168416622-e904e101-3464-4bec-813d-b012839785d1.png">
 
-### Unified Data Repository (UDR)
+## Unified Data Repository (UDR)
 ![](https://i.imgur.com/Z7thjTe.png)
 
 5G 架構運許 UDM, PCF, NEF 儲存資料到 UDR 之中，這些資料包含 UDM 與 PCF 存放的訂閱戶資料與策略資料、NEF 存放的 structured data for exposure 和 application data (including Packet Flow Descriptions (PFDs) for application detection, AF request information for multiple UEs)。
 UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, PCF 以及 NEF。
 
-### User Plane Function (UPF)
+## User Plane Function (UPF)
 
 類似於 EPC 中的 P-GW。
 
