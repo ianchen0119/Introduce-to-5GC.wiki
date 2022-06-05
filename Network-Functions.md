@@ -8,15 +8,16 @@
 ## Access and Mobility Management Function (AMF)
 AMF 負責訪問與移動性管理，該部分在 EPC 中原本是由 MME 負責。
 具體功能包含:
-- Control Plane 處理
-- EMM 邏輯處理
-- NAS Message
 - Encryption and Integrity Protection on NAS
 - Connection & Registration Management
-- Authentication
-- Location Service Management
-- Allocate the EPS Bearer ID when interactive with EPC
-- Notice the UE movement event
+- 參與 Authentication 流程
+- 當與 4G 核心網路互動時，負責分配 EPS Bearer ID
+- 處理與 UE、RAN 之間的 Control Plane message
+- 處理 4G-5G or 5G-5G 的 Handover
+- UE reachability
+- SMF selection（可以基於 TAC、切片或是 DNN）
+- 支援網路切片（與 NSSF 互動選擇出最佳的 Slice）
+- C-IoT 最佳化
 
 ### 相關 SBI
 TS 29.518 的 章節 5.1 有定義 AMF 作為哪些 API 的 Producer，這些 API 又會由誰來使用：
@@ -25,6 +26,9 @@ TS 29.518 的 章節 5.1 有定義 AMF 作為哪些 API 的 Producer，這些 AP
  
 ## Authentication Server Function (AUSF)
 Supports authentication for 3GPP access and untrusted non-3GPP access as specified in TS 33.501 [29]. 
+
+- implements the EAP authentication server for security procedures with AMF
+- stores keys that are retrieved by AMF for security and integrity protection
 
 ## n3iwf
 供 Non-Trusted 3GPP Access 服務接入。
@@ -83,8 +87,10 @@ the NRF is configured with information belonging to an S-NSSAI.
 PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
 ### Session Management Function (SMF)
 - Session Management (Release, Modify, Establish)
-- Mantain the channel between UPF and AN node
+- Maintain the channel between UPF and AN node
 - IP Allocation & Management on UE
+- Accesses the subscription-related information for the user (from UDR)
+- PCF supplies policy rules to the control plane function (CP) to be enforced by them
     
 Of Course, The IP Address of UE also can be allocated by UPF or External Network.
 ### Unified Data Management (UDM)
@@ -100,8 +106,15 @@ UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, P
 
 ## User Plane Function (UPF)
 
-類似於 EPC 中的 P-GW。
-
-![](https://i.imgur.com/1D2OQW9.png)
-
-![](https://i.imgur.com/hVmHLFV.png)
+類似於 EPC 中的 P-GW，負責以下內容：
+- DL/UP Data transmission
+  負責 Packet 的路由以及轉發，讓 UE 能夠通到外部網路。
+- 為 UE 分配 IP 位址
+- 連結 UE 與 PDN
+- 執行 Policy Rule
+- Usage Report
+  搜集用戶的使用資訊並交給 SMF 以達到計費需求。
+- QoS
+  控制每一個 QoS Flow 的傳輸速率
+- Downlink Data Buffering
+  根據 BAR 來決定是否需要暫存封包。
