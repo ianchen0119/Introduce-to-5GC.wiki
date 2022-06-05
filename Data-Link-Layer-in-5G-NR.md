@@ -37,9 +37,40 @@ RLC 一共有三種操作模式：
 #### Transport Mode
 在 Transport Mode 下，RLC 不會對 SDU 進行任何處理直接轉接給 MAC 子層，這個模式是三種模式裡面最高效的做法。
 
-#### Acknowledge Mode
-
 #### Unacknowledged Mode
+會為 SDU 添加 RLC 標頭，並且對資料進行重組與排序，但是不會對出錯的資料進行糾正（ARQ）。
+
+#### Acknowledge Mode
+大致上與 Unacknowledged Mode 相同，並且支援 ARQ。
+
+## MAC
+MAC 子層負責以下工作：
+- Scheduling
+- Multiplexing
+- 產生 MAC 子曾的 PDU
+- 使用 HARQ 防止 RLC PDU 遺失的情況發生
+
+### Multiplexing
+Multiplexing 的目的是讓屬於不同邏輯通道的資料可以在同一個實體通道上進行傳輸（利用 Logical Channel ID 做到），這部分的工作會由發送端進行處理。
+等到接收端收到資料時，會將這些資料進行解多工，將實體通道的資料拆分成多個邏輯通道。
+
+### Scheduling
+基地台的排程機制會在 MAC 子層上實作，排程器可以根據每個資料流的 Priority 來決定誰能被優先傳輸。
+如果對核網資料傳輸的優化有興趣，可以從這一塊下手進行排程器的研究。
+
+## 補充：ARQ (Automatic Repeat Request)
+
+ARQ 可以幫助我們檢查資料遺失，並針對遺失的部分要求重傳、進行資料重組。
+常見的 ARQ 機制有：
+- Stop-And-Wait ARQ (SAW ARQ)
+  - 收到一筆資料時會對它進行檢查，如果 SQN 是正確的，會回應發送端一個 Ack。
+  - 反之，如果在 Waiting Time 結束前都沒有收到資料，會向發送端傳送一個 Nak。
+- Go-Back-N ARQ (GBN ARQ)
+  - GBN ARQ 會以 N 個資料為一個 Frame，如果 Frame 的其中一個資料有誤，就會重新傳送整個 Frame Data（即是其他資料有正確接收）。
+  - Frame 的 N 是可變的。
+- Selective-Repeat ARQ (SR ARQ)
+  - SR ARQ 只會對發送端要求指定的資料，假設第 3 個資料塊有誤，SA ARQ 在收到重傳的第 3 塊資料之前還是可以先接收第 4, 5, 6, 7 塊資料，不會 Blocking 整個資料的收送。
+  - 當然，在提高 Throughput 的同時也是要付出代價的，SA ARQ 需要將資料進行緩存，等到所有資料都收到了以後才能進行重組並傳輸到上一個網路層或是子層。
 
 
 ## References
