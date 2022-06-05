@@ -32,6 +32,8 @@ https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/
 - UDP
 - TCP
 
+#### L2
+
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
 - [5GMM Procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
