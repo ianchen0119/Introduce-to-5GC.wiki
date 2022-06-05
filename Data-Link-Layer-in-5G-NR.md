@@ -47,7 +47,7 @@ RLC 一共有三種操作模式：
 MAC 子層負責以下工作：
 - Scheduling
 - Multiplexing
-- 產生 MAC 子曾的 PDU
+- 產生 MAC 子層的 PDU
 - 使用 HARQ 防止 RLC PDU 遺失的情況發生
 
 ### Multiplexing
