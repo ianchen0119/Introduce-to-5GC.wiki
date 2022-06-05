@@ -32,7 +32,8 @@ https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/
 - UDP
 - TCP
 
-#### L2
+#### Data Link Layer
+- [Data Link Layer in 5G NR](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Data-Link-Layer-in-5G-NR)
 
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
