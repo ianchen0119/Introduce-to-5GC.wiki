@@ -41,13 +41,45 @@ QoS Flow 是 PDU Session 裡面的最小單位，一個 Session 可以有很多�
 ### 與 PDU Session 相關的 IE
 1\. S-NSSAI
 
+用於識別該 PDU Session 屬於哪一塊網路切片。
+
 2\. PDU Session ID
+
+儲存於 UE 與核心網路之間的 Identifier。
 
 3\. Request Type
 
+在本文的最一開始有提到，PDU Session 共有：
+- IPv4
+- IPv6
+- Ethernet
+- Unstructured
+
+4 個類型，Request Type 就是用來表示 PDU Session 類別的 IE。
+
 4\. DNN
 
-5\. SM container
+表示該 PDU Session 提供連線的網路名稱。
 
-### 4G 與 5G 系統的差別
+5\. User Plane Security Information
 
+表示是否對 PDU Session 啟用加密與完整性保護。
+
+6\. SSC Mode (Service and Session Continuity mode)
+
+SSC Mode 用於保證 PDU Session 服務的連續性。
+
+5G System 支援三種不同的 SSC Mode，當 PDU Session 被建立時會被指定其中一個 SSC Mode，在整個 Session 的生命週期中 SSC Mode 都不會被改變。
+
+- Mode 1
+
+  從始至終 UE 都不會改由其他 UPF 服務。
+- Mode 2
+
+  如果 UE 要更換 Serving SMF 或是 UPF，需要先釋出當前的 PDU Session，等待釋放後才能建立新的 Session。
+  > TS 23.502 4.3.51 有針對 SSC Mode 2 下 ULCL 的流程圖。
+- Mode 3
+
+  比起 Mode 2，Mode 3 允許 UE 先建立新的 PDU Session，再將原本用來服務的 Session 釋出，在這個模式下的服務性應當是最好的。
+  > 補充：
+  > SSC Mode 3 僅支援 IP Type 的 PDU Session，接入的話可以是 3GPP 或是 Non-3GPP 類型。
