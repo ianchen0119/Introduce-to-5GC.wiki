@@ -78,7 +78,47 @@ PFCP message 由一個 message header + 零至多個 Information Element 組合�
 - 如果 UP 即將 out of service，必須告知 CP。
 - 如果 CP function 支援 e UE IP Address Usage Reporting feature 且 UE 的 IP 由 UP 所分配，UP 應該向 CP 回報 t UE IP address usage information。
 
-### 相關專案介紹
+## 相關專案介紹
 
 [go-pfcp](https://github.com/wmnsk/go-pfcp) 是一套開源的 pfcp 套件，只要使用這個 Go package 就能快速的構造 PFCP 請求。
 目前 go-pfcp 已經實作了 TS 29.244 R16 提到的多數 Procedure 與 Information Element，如果想要進一步了解如何 PFCP 訊息的話，參考該專案的原始程式碼會是一個不錯的選擇！
+
+### 使用案例
+如果要構造一個 Association Req，可以這樣做：
+```go
+import (
+	"time"
+
+	"github.com/wmnsk/go-pfcp/ie"
+	"github.com/wmnsk/go-pfcp/message"
+)
+
+req := message.NewAssociationSetupRequest(seq,
+  ie.NewNodeID("", "", "go-pfcp.epc.3gppnetwork.org"),
+  ie.NewRecoveryTimeStamp(time.Now()),
+  ie.NewUserPlaneIPResourceInformation(0x71, 15, "127.0.0.1", "", "some.instance.example", ie.SrcInterfaceAccess),
+)
+```
+以 Association Req 中的 IE `User Plane IP Resource Information` 來看，從 `NewUserPlaneIPResourceInformation()` 函式來觀察每一個參數分別代表什麼：
+```go
+func NewUserPlaneIPResourceInformation(flags uint8, tRange uint8, v4, v6, ni string, si uint8) *IE {
+	fields := NewUserPlaneIPResourceInformationFields(flags, tRange, v4, v6, ni, si)
+	b, err := fields.Marshal()
+	if err != nil {
+		return nil
+	}
+
+	return New(UserPlaneIPResourceInformation, b)
+}
+```
+上面的函式需要傳入 flags、tRange、v4、v6、ni 以及 si 這些 payload，我們可以對照 3GPP TS 29.244 中的說明理解每一個 payload 的意義：
+
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/42661015/173589993-58666e03-4a8b-41f2-9d3d-7b3f238cca28.png">
+
+- flags 代表上圖中 Octets 5 的資料，將 `0x71` 轉為二進制為 `01110001` 後，我們可以逐一對照每個 Bit 所代表的意義：
+  - Bit 8 為 Spare Part，所以為 0。
+  - Bit 7 表示 ASSOSI，如果我們會在這個 IE 中表示 Associated Source Interface，那麼則設定為 1。
+  - Bit 6 表示 ASSONI，如果我們會在這個 IE 中表示 Network Instance，那麼則設定為 1。
+  - Bit 3 到 5 表示 TEID Range，上面的程式範例中該值為 `100`，即為 4。
+  - Bit 2 表示是否包含 IPv6，上面的程式範例中不會傳入 IPv6 位址，所以該值為 0。
+  - Bit 1 表示是否包含 IPv4，上面的程式範例中包含 IPv4 位址，所以該值為 1。
