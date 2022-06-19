@@ -8,6 +8,9 @@
 早期的 EPC（4G CN）並沒有分流的概念，而 5GC 提出了 Uplink Classifier 的架構，讓核心網路可以針對不同的業務區隔不同類型的流量。
 以上圖來說，充當 Uplink Classifier 的 Branching UPF 會識別來自 N3 的資料流，依據自身的設定將流量透過 N9 接口轉發給不同的 Anchor UPF。
 
+### 下行資料流如何被處理？
+當 Anchor UPF 收來來自 N6 接口的 DL Data flow 會將它轉發到 Branching UPF，等到 Branching UPF 從 N9 接口收到資料流後，會將所有資料流匯整在一起發送給 RAN。
+
 ## 小試身手：使用 free5gc-compose 模擬 ULCL 場景
 - [Patch File](https://github.com/ianchen0119/free5gc-compose/blob/feat/ulcl/0001-update-ulcl-example-for-free5gc-v3.1.1.patch)
 
