@@ -48,3 +48,5 @@ docker-compose rm
 ```
 ## References
 - [【一望5G】技术专题 | 5G极致业务体验之幕后功臣---UL CL分流方案解读](https://zhuanlan.zhihu.com/p/371312881)
+- TS 23.501
+- free5gc-compose
