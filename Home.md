@@ -9,6 +9,7 @@
 ## 相關資源
 - [ONF - SD Core](https://docs.sd-core.opennetworking.org/master/index.html)
 - [Awesome5G](https://github.com/calee0219/awesome-5g)
+- [TelecomHall Forum](https://www.telecomhall.net/)
 
 ## 目錄
 
