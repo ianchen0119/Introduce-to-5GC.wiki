@@ -7,7 +7,7 @@
 - 同樣感謝我的女朋友支持我再度參賽，因為寫稿、內容編排調整花費的都是原本可以用來約會相處的時間，感恩女朋友、讚嘆女朋友！
 
 ## 相關論文
-- [Paper List](#)
+- [Paper List](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E7%9B%B8%E9%97%9C%E8%AB%96%E6%96%87)
 
 ## 相關資源
 - [ONF - SD Core](https://docs.sd-core.opennetworking.org/master/index.html)
