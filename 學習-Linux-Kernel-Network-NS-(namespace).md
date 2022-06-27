@@ -4,10 +4,18 @@
 ## 名詞解說
 
 ### 什麼是 namespace？
+許多程式語言、開發工具都有提供 namespace 的功能，像是：
+- Kubernetes 提供 Namespace 區隔不同的資源
+- C++ 提供 Namespace 避免變數、函數名稱的重複以及混淆
 
+Linux 同樣提供 Network namespace 讓開發者將網路環境獨立出來以便測試，本章會以 free5GC 的測試腳本示範 Network namespace 的威力！
 ### 什麼是 bridge？
+Linux bridge 可以讓兩個不相同的網段相連，當兩個分開的網段使用橋接器相連後，彼此之間就能夠互相溝通了！
+其工作原理是利用 Data link layer 的封包轉發，當電腦收到資料時，會根據它的 MAC 訊息進行轉發、廣播或是丟棄。
 
 ### 什麼是 veth？
+
+veth（Virtual Ethernet）是 Linux kernel 提供的虛擬網路裝置，它的兩端可以在不同的 Network namespace 上面工作。利用這個特性，我們可以使主機與容器端之間的網路相通。
 
 ## 進入正題
 本篇文章會以 free5GC v3.1.1 的 [test_multiUPF 腳本](https://github.com/free5gc/free5gc/blob/main/test_multiUPF.sh)做介紹，帶大家理解 free5GC 如何利用 network ns 在一台 Host 上面啟動多個 UPF：
