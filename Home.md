@@ -11,6 +11,7 @@
 
 ## 相關資源
 - [3GPP 會議報告](https://std-share.itri.org.tw/report/?p=1)
+  - 工研院資訊與通訊研究所參與 3GPP 會議的會議紀錄，如果想關注最新的發展，可以閱讀這些會議報告。
 - [ONF - SD Core](https://docs.sd-core.opennetworking.org/master/index.html)
 - [Awesome5G](https://github.com/calee0219/awesome-5g)
 - [TelecomHall Forum](https://www.telecomhall.net/)
