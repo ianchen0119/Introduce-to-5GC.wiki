@@ -10,6 +10,7 @@
 - [Paper List](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E7%9B%B8%E9%97%9C%E8%AB%96%E6%96%87)
 
 ## 相關資源
+- [3GPP 會議報告](https://std-share.itri.org.tw/report/?p=1)
 - [ONF - SD Core](https://docs.sd-core.opennetworking.org/master/index.html)
 - [Awesome5G](https://github.com/calee0219/awesome-5g)
 - [TelecomHall Forum](https://www.telecomhall.net/)
