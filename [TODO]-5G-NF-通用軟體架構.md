@@ -3,3 +3,5 @@
 > 注意！本篇文章指的架構為“free5GC NF 的軟體架構”而非”NF 的通用架構“！
 
 ## 軟體架構
+![nf-sa](https://user-images.githubusercontent.com/42661015/176926177-9cb9f810-89bd-42f2-a037-5f91a08230c8.png)
+
