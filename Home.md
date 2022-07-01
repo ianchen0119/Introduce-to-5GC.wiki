@@ -29,6 +29,7 @@
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
 - [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
+- [Policy and Charging Control](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Policy-and-Charging-Control)
 - UE
 https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/
 ### Protocol
