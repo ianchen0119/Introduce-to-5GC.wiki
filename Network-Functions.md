@@ -3,11 +3,11 @@
 ![](https://i.imgur.com/FbfV0UN.png)
 > ref: TS 123 501 V15.3.0
 
-本篇文章僅列出 free5GC (stage 3) 實作的網元:
+本篇文章僅列出 free5GC (stage 3) 實作的 Network Functions。
 
 ## Access and Mobility Management Function (AMF)
-AMF 負責訪問與移動性管理，該部分在 EPC 中原本是由 MME 負責。
-具體功能包含:
+AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計中，MME 需要負責更多 Control Plane 的處理。
+在 5GS 中，AMF 僅需要注重在訪問與移動性管理，具體功能包含:
 - Encryption and Integrity Protection on NAS
 - Connection & Registration Management
 - 參與 Authentication 流程
