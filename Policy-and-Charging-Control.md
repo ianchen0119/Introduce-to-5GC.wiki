@@ -42,7 +42,7 @@ Nudr interface 提供以下功能：
 
 ## PCC Model
 以下程式碼取自 free5GC [OpenAPI](https://github.com/free5gc/openapi/blob/main/models/model_pcc_rule.go) 專案：
-```go=
+```go
 /*
  * Npcf_SMPolicyControl
  *
@@ -82,7 +82,7 @@ type PccRule struct {
 
 在之前的章節中已經向大家介紹 OpenAPI 以及如何使用 OpenAPU Generator 產生 3GPP 定義的 model，從這些 pre-defined 的 model 我們可以清楚地知道 PCC Rule 應該包含什麼資料。
 再以其中的 `FlowInfos []FlowInformation` 為例，如果我們想要知道這個 data type 包含了什麼資料，同樣也能夠在專案內部找到定義：
-```go=
+```go
 /*
  * Npcf_SMPolicyControl
  *
