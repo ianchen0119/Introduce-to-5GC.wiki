@@ -77,6 +77,6 @@
 - [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
 - [ULCL 實作](https://github.com/ianchen0119/Introduce-to-5GC/wiki/ULCL-%E5%AF%A6%E4%BD%9C)
 - [學習 Linux Kernel Network NS (namespace)](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%AD%B8%E7%BF%92-Linux-Kernel-Network-NS-(namespace))
-- [[TODO] 5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-NF-%E9%80%9A%E7%94%A8%E8%BB%9F%E9%AB%94%E6%9E%B6%E6%A7%8B)
+- [5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-NF-%E9%80%9A%E7%94%A8%E8%BB%9F%E9%AB%94%E6%9E%B6%E6%A7%8B)
 - [upf](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-UPF)
 - [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
