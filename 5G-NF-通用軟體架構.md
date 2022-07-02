@@ -7,6 +7,98 @@
 
 ### App
 
+App 即 Network Function 本身，它會把所有的子模組彙整起來，參考 AMF 的原始程式碼：
+```go
+// Source: https://github.com/free5gc/amf/blob/main/cmd/main.go
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime/debug"
+
+	"github.com/asaskevich/govalidator"
+	"github.com/urfave/cli"
+
+	"github.com/free5gc/amf/internal/logger"
+	"github.com/free5gc/amf/internal/util"
+	"github.com/free5gc/amf/pkg/service"
+	"github.com/free5gc/util/version"
+)
+
+var AMF = &service.AMF{}
+
+func main() {
+	defer func() {
+		if p := recover(); p != nil {
+			// Print stack for panic to log. Fatalf() will let program exit.
+			logger.AppLog.Fatalf("panic: %v\n%s", p, string(debug.Stack()))
+		}
+	}()
+
+	app := cli.NewApp()
+	app.Name = "amf"
+	app.Usage = "5G Access and Mobility Management Function (AMF)"
+	app.Action = action
+	app.Flags = AMF.GetCliCmd()
+	if err := app.Run(os.Args); err != nil {
+		logger.AppLog.Errorf("AMF Run error: %v\n", err)
+		return
+	}
+}
+
+func action(c *cli.Context) error {
+	if err := initLogFile(c.String("log"), c.String("log5gc")); err != nil {
+		logger.AppLog.Errorf("%+v", err)
+		return err
+	}
+
+	if err := AMF.Initialize(c); err != nil {
+		switch err1 := err.(type) {
+		case govalidator.Errors:
+			errs := err1.Errors()
+			for _, e := range errs {
+				logger.CfgLog.Errorf("%+v", e)
+			}
+		default:
+			logger.CfgLog.Errorf("%+v", err)
+		}
+
+		logger.CfgLog.Errorf("[-- PLEASE REFER TO SAMPLE CONFIG FILE COMMENTS --]")
+		return fmt.Errorf("Failed to initialize !!")
+	}
+
+	logger.AppLog.Infoln(c.App.Name)
+	logger.AppLog.Infoln("AMF version: ", version.GetVersion())
+
+	AMF.Start()
+
+	return nil
+}
+
+func initLogFile(logNfPath, log5gcPath string) error {
+	AMF.KeyLogPath = util.AmfDefaultKeyLogPath
+
+	if err := logger.LogFileHook(logNfPath, log5gcPath); err != nil {
+		return err
+	}
+
+	if logNfPath != "" {
+		nfDir, _ := filepath.Split(logNfPath)
+		tmpDir := filepath.Join(nfDir, "key")
+		if err := os.MkdirAll(tmpDir, 0o775); err != nil {
+			logger.InitLog.Errorf("Make directory %s failed: %+v", tmpDir, err)
+			return err
+		}
+		_, name := filepath.Split(util.AmfDefaultKeyLogPath)
+		AMF.KeyLogPath = filepath.Join(tmpDir, name)
+	}
+
+	return nil
+}
+```
+
 ### Protocol
 每一個 Network Function 在不同的 Reference Point 上都有不同的 Protocol Stack，以 AMF 為例，它必須要有能力解析 NGAP & NAS protocol 的訊息。
 至於下層的 SCTP 我們可以交給外部已經實作的 package 處理（如果沒有的話仍須自己實作）。
@@ -23,6 +115,9 @@
   3GPP 有定義一個特殊的 Network Function，它叫做 Unstructured Data Store Function（UDSF），透過將 Context 存放在 UDSF 可以將原本 Stateful NF 的設計轉移成 Stateless NF。
 
 ### Logger
+
+一個追求穩定的服務都應該要有日誌紀錄與管理的機制，核心網路也不例外！
+NF 的工作日誌可以幫助我們進行除錯、數據統計與分析。
 
 ### Sbi
 ```
@@ -62,4 +157,14 @@ func SendSearchNFInstances(nrfUri string, targetNfType, requestNfType models.NfT
 ```
 ### Pkg
 
+Pkg module 負責：
+- 定義 Configuration file 的 Data type。
+- yaml 的 unmarshal
+- cli 相關實作
+
 ### Util
+Util 一般用來存放一些通用邏輯，例如：
+- Linked-list
+- Thread pool
+- Timer
+- Message converter
