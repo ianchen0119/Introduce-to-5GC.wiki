@@ -25,11 +25,41 @@
 ### Logger
 
 ### Sbi
-
+```
+情境：
+每個 NF 在啟動時都需要向 NRF 進行註冊，這樣其他 NF 才能夠過詢問 NRF 知道每個 NF 的網路位址，例如：
+PCF 需要向 UDR 存取 Policies Data，在進行這個動作之前 PCF 會先向 NRF 詢問 UDR 的資訊。
+```
 Sbi module 又可以再分成兩類，分別是：
-- Producer
-- Consumer
-  每個 NF 在啟動時都需要向 NRF 進行註冊，這樣其他 NF 才能夠過詢問 NRF 知道每個 NF 的網路位址，以這個例子來說：**註冊**與**詢問**NRF 的邏輯都需要實作在 Consumer
+
+1\. Producer
+
+以上述情境來看，我們可以參考 PCF [原始程式碼](https://github.com/free5gc/pcf/blob/main/internal/sbi/producer/smpolicy.go)中的 `createSMPolicyProcedure()`。
+
+2\. Consumer
+
+以上述情境來看，**註冊**與**詢問**NRF 的邏輯都需要實作在 Consumer：
+```go
+// Source: https://github.com/free5gc/amf/blob/a3bd5358ec55215e2b2f86f7744609f17bbc6991/internal/sbi/consumer/nf_discovery.go
+func SendSearchNFInstances(nrfUri string, targetNfType, requestNfType models.NfType,
+	param *Nnrf_NFDiscovery.SearchNFInstancesParamOpts) (models.SearchResult, error) {
+	// Set client and set url
+	configuration := Nnrf_NFDiscovery.NewConfiguration()
+	configuration.SetBasePath(nrfUri)
+	client := Nnrf_NFDiscovery.NewAPIClient(configuration)
+
+	result, res, err := client.NFInstancesStoreApi.SearchNFInstances(context.TODO(), targetNfType, requestNfType, param)
+	if res != nil && res.StatusCode == http.StatusTemporaryRedirect {
+		err = fmt.Errorf("Temporary Redirect For Non NRF Consumer")
+	}
+	defer func() {
+		if bodyCloseErr := res.Body.Close(); bodyCloseErr != nil {
+			err = fmt.Errorf("SearchNFInstances' response body cannot close: %+w", bodyCloseErr)
+		}
+	}()
+	return result, err
+}
+```
 ### Pkg
 
 ### Util
