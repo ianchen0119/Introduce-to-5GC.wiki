@@ -17,7 +17,7 @@
 - QoS Control
 - Policy and Charging Control
 - 5GC Development
-- Practice by using free5GC
+- 5GC Network Internals & Operations
 
 ## 寫在開始之前
 在去年寫完兩個系列的挑戰賽後，我以為就讀碩士期間是不可能再參與 IT 邦幫忙鐵人賽了，這次還能順利參賽需要感謝兩個人：
