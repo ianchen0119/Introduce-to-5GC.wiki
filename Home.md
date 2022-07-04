@@ -37,6 +37,8 @@
 ## 目錄
 
 ### Basics
+- [核心網路的演進](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E6%A0%B8%E5%BF%83%E7%B6%B2%E8%B7%AF%E7%9A%84%E6%BC%94%E9%80%B2)
+- [什麼是 5G NR？](#)
 - [Network Functions Overview](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Functions)
 - [SBI 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Service-Based-Interface)
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
