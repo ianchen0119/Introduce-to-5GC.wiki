@@ -44,6 +44,7 @@
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
 - [CM & RM](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CM-&-RM)
+- [5GMM and Related procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
 - [PDU Session](https://github.com/ianchen0119/Introduce-to-5GC/wiki/PDU-Session)
 - [5G Policies](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-Policies)
 - [5G Authentication](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-authentication)
@@ -70,7 +71,6 @@
 
 ### Procedures
 - [常見流程](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Common-procedures-in-5G)
-- [5GMM Procedures](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5GMM-Procedures)
 - [General Registration](https://github.com/ianchen0119/Introduce-to-5GC/wiki/General-Registration)
 - [Registration with AMF re-allocation](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Registration-with-AMF-re-allocation)
 
