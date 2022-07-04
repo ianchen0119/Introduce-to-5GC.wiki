@@ -34,8 +34,8 @@ The SEID uniquely identifies a PFCP session at an IP address of a PFCP entity. T
 
 
 ## References
+- [aps-upf-doc](https://github.com/khirono/aps-upf-doc)
 - [【5G核心网】Packet Forwarding Model 数据包转发模型](https://blog.csdn.net/zhonglinzhang/article/details/107715355)
-- [【5G核心网】free5GC UPF源码分析](https://blog.csdn.net/zhonglinzhang/article/details/107554365)
 - [【5G核心网】PFCP Message PFCP 消息](https://blog.csdn.net/zhonglinzhang/article/details/107542866)
 - 3GPP Spec
     - TS 23.501
