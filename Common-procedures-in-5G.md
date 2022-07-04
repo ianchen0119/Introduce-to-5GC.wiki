@@ -4,20 +4,20 @@
 
 ## 進入正題
 3GPP TS 23.502 針對了核心網路中大量不同的流程做出定義以適應所有場景，其中有四個 Procedure 是在核心網路中觸發次數最頻繁的。
-了解這四個主要流程可以幫助我們建立核心網路的大概念:
+了解這四個主要流程可以幫助我們建立核心網路的大概念：
 ### Registration
-Registration procedure 是 UE 啟動後一定會發起的流程 (Initial Registration)，UE 必須向核網端完成註冊才能順利的使用以下功能:
+Registration procedure 是 UE 啟動後一定會發起的流程 (Initial Registration)，UE 必須向核網端完成註冊才能順利的使用以下功能：
 - Authorized
 - Services
 - Mobility tracking
 - Reachability
 
-除了 Initial Registration 以外，還有針對不同場景需要觸發的 Registration procedure，像是:
+除了 Initial Registration 以外，還有針對不同場景需要觸發的 Registration procedure，像是：
 - 當 UE 與 RAN 停止連線 (CM-IDLE)，但需要定期向核心網路回報自身位置的 Periodic Registration。
 - 當 UE 離開核網分配的 Registration Area 並抵達新的 Tracking Area，需要更新 UE Mobility 時所發起的 Mobility Registration。
 - 當 UE 需要使用緊急服務時發起的 Emergency Registraion。
 ### Session Management
-5G 核心網路提供 UE 與 Data Network 連線的能力，包含:
+5G 核心網路提供 UE 與 Data Network 連線的能力，包含：
 - IMS
 - Internet
 
