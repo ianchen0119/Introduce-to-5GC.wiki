@@ -32,6 +32,22 @@ The SEID uniquely identifies a PFCP session at an IP address of a PFCP entity. T
 至於為什麼要有 QoS 這樣的東西出現，道理也非常簡單：就是為了**流量控制**，像是現在台灣最低的 4G 吃到飽方案已經下探到 200 左右，電信商不可能提供給 299、499 甚至是 999 月租費的用戶一樣的網路品質，這時候他們就可以透過 OAM 去設定像是 AMBR、MBR、GBR 等參數去限制每一個用戶能獲得什麼樣的連線品質囉。
 
 
+## 原始程式碼解說
+<img width="733" alt="image" src="https://user-images.githubusercontent.com/42661015/178142763-609899dc-23b7-45fb-bb79-86c98d4eb131.png">
+
+> 架構圖取自：https://github.com/khirono/aps-upf-doc
+
+透過先前的“5G NF 通用框架”章節的內容，我們可以快速的鎖定 Network Function 中不同功能分別實作在何處，GO-UPF 由 5 個子模組所組成：
+
+1\. forwarder
+
+2\. gtpv1
+
+3\. logger
+
+4\. pfcp
+
+5\. report
 
 ## References
 - [aps-upf-doc](https://github.com/khirono/aps-upf-doc)
