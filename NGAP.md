@@ -23,13 +23,27 @@ NG-U, that use **GTP-U protocol**, connects the CU-UP to one or more UPF.
 - NGAP supports Warning message transmission for emergency services
 
 ### Types of Services over NGAP
-
 - Non UE-associated Service
 這類的 NGAP Services 與 RAN 有關 (NGAP Signaling connection)，負責處理一些超載的狀態以及交換 gNB 與 AMF 的 configuration data。
 - UE-associated services
 這類的 NGAP Services 與 UE 有關，像是: Registration, PDU Session Establishment, Deregistration etc。
 
 ### Types of NGAP Procedures
+
+Elementary Procedure: NGAP consists of Elementary Procedures (EPs). An Elementary Procedure is a unit of
+interaction between the NG-RAN node and the AMF. These Elementary Procedures are defined separately and are
+intended to be used to build up complete sequences in a flexible manner. If the independence between some EPs is
+restricted, it is described under the relevant EP description. Unless otherwise stated by the restrictions, the EPs may be
+invoked independently of each other as standalone procedures, which can be active in parallel. The usage of several
+NGAP EPs together or together with EPs from other interfaces is specified in stage 2 specifications (e.g., TS 38.401 [2],
+TS 38.410 [3] and TS 38.300 [8]). 
+
+根據 3GPP TS 38.413 定義 NGAP Procedures 能夠被分為兩大類：
+
+<img width="481" alt="image" src="https://user-images.githubusercontent.com/42661015/178766015-40998175-17e8-437a-9f69-acbd1acf80d7.png">
+<img width="481" alt="image" src="https://user-images.githubusercontent.com/42661015/178766078-64e108cd-ee3d-4f02-86d0-10c01e006a39.png">
+
+兩者最大的差別是前者需要被接收端回覆，而後者不需要。
 
 - Request Response  Procedure
  In this types of procedures, the initiator gets a response from the receiver of the request, indicating whether the request was successfully handled or not or a failure response.
