@@ -11,9 +11,9 @@ NG-U, that use **GTP-U protocol**, connects the CU-UP to one or more UPF.
 - NGAP 同樣支援執行於 UE 與 AMF 之間的 NAS procedures 傳輸。
 - NGAP 可以向上與向下兼容，版本與版本之間並不會有衝突 (包含 IE Set 以及標準格式編碼的 ID 和 criticality fields)。
 - NGAP 能夠讓 3GPP access 與 non-3GPP access 與核心網路互動 (defined in 3GPP TS 38.413 specification)。
-- NGAP relies on a reliable transport mechanism and is designed to run on top of SCTP.
+- NGAP 依賴可靠的傳輸機制（NGAP 設計在 SCTP 協定上）
 - NGAP 與 S1AP 不同，後者並不允許 non-3GPP accesses。
-- N2 interface between gNB and AMF performs management functions, for example NG Setup, Reset, Error Indication, and Load Balancing
+- N2 interface 提供了管理功能，舉例來說：NG Setup、Reset、Error Indication 以及 Load Balancing
 - NGAP supports Initial UE Context Setup functionality for establishment of an initial UE context at gNB
 - NGAP Provides the UE capability information to the AMF during UE capability exchange
 - It also support PDU Session Setup, modification, and release for user plane resources
