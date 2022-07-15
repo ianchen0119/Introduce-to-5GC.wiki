@@ -18,11 +18,13 @@ Network Slicing（網路切片）是 5G 網路推出的全新概念，5G 核心�
 3GPP TR 38.801 規格書提到 RAN 應在 5G 系統上實作功能拆分：
 
 ![image](https://user-images.githubusercontent.com/42661015/179146966-538def09-f831-4b8b-af21-ceb80a09da99.png)
+
 > 上圖取自：https://www.sharetechnote.com/html/5G/5G_RAN_Architecture.html
 
 根據上圖所示，3GPP 允許 RAN 將 PDCP 以及更高層的網路協定駐留在 CU，而其他下層協定則遷移至 DU，CU 與 DU 之間使用 F1 interface 進行溝通，CU 與 CU 之間則是使用 E1 interface 進行溝通：
 
 ![image](https://user-images.githubusercontent.com/42661015/179147412-161e7cdb-a125-4531-8c31-a5661f9c3ef9.png)
+
 > 上圖取自：https://moniem-tech.com/2021/12/10/functional-decomposition-of-the-5g-ran-split-architecture/
 
 2\. Core Network Domain
@@ -41,5 +43,34 @@ TN 負責提供 RU 與 DN 之間的連結，為了能夠區隔多變的使用場
 
 <img width="638" alt="image" src="https://user-images.githubusercontent.com/42661015/179144604-4f5b1f17-1d46-4621-bec5-ce62df22ed24.png">
 
+> 上圖取自論文：On the Rollout of Network Slicing in Carrier Networks: A Technology Radar
 
+上圖提供了 OSS layer 以及 Network layer 的架構，我們可以根據架構圖知道每一個部分分別負責哪些工作，像是：
+- RU 負責 RAN 的管理（包含切片管理），相關內容定義在 3GPP TS 28.5xx [31/32/45/50]
+- Core Network 的切片功能則由多個 NF 合作（AMF、SMF、PCF、UPF、NSSF）
+
+此外，圖中列舉了三個不同的切片，分別是：
+1. mIoT
+2. eMBB
+3. uRLLC
+
+這三個切片的 control plane signaling 皆由同一個 CU 負責（RRC protocol），而網路切片最大的特色（根據不同的應用服務提供特製的連線管道）則是利用多個獨立的 CU-UP 負責個別的 user plane data flow，這些資料流會進入到不同的 UPF，每一個切片的 session 也都由不同的 SMF 進行管理（policy decision 交給共同的 PCF）。
+
+## Slice 實體管理
+
+網路切片最初在 3GPP release 15 時提出，網路切片這項功能除了 NG-RAN 的演進，更需要核心網路的支持，在 5G 系統中使用 S-NSSAI（ Single Network Slice Selection Assistance
+Information）以及 NSSAI（Network Slice Selection Assistance Information）進行切片的管理。
+如果讀者已經閱讀過之前的文章，或許會記得一個 S-NSSAI 是由兩個 feild 所組成的：
+- SST（Slice/Service Type），不同的 SST 表示著不同的應用場景，像是 1 為 eMBB、2 表示 uRLLC、3 表示 mIoT、4 表示車載網路以及 5 表示 HMTC（High-Performance Machine-Type Communications）。
+- SD（Slice Differentiator）用來細分同一個場景下的功能，包含：移動網路或是固定的無線存取網路、計費、切片優先權、tenancy。
+
+NSSAI 為 S-NSSAI 的集合，在 5G 網路中定義了多種不同的 NSSAI，分別是：
+- Subscribed NSSAI，儲存在 UDM 之中（包含在 subscriber information 裡面）。
+- Configured NSSAI，儲存在 UE 內。
+- Requested NSSAI，在 UE 對核心網路註冊時，可以根據不同需求從 Configured NSSAI 希望使用的切片，並且將這個訊息夾帶在 registration request 內。
+- Allowed NSSAI，核網會根據 UDM 之中的資訊來決定 UE 完成註冊後可以在哪些切片上建立 PDU Session，決定後核心網路會將 Allowed NSSAI 放入回覆 UE 註冊成功的消息。
+
+<img width="612" alt="image" src="https://user-images.githubusercontent.com/42661015/179154292-c631635b-5bd9-4a8d-852a-0a5bdd5e4ca8.png">
+
+> 上圖取自論文：On the Rollout of Network Slicing in Carrier Networks: A Technology Radar
 
