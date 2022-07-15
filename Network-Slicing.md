@@ -31,6 +31,11 @@ Network Slicing（網路切片）是 5G 網路推出的全新概念，5G 核心�
 
 3\. Transport Network Domain
 
+TN 負責提供 RU 與 DN 之間的連結，為了能夠區隔多變的使用場境，TN 必須將不同切片的連線通道以實體分割的方式分離，其中包含了：
+- 前段 RU 與 DU 的連結（實作 O-RAN fronthaul interface）。
+- 中段為 DU 與 CU 之間的 data path，這個部分定義在 3GPP F1 interface（spilt 2）中，也就是剛剛在 RAN Domain 提出的網路子層分層。
+- 後段為 CU 與 UPF 之間的通道，這部分包含了 3GPP 的 N3 Interface 與 N9 Interface，前者是 RAN 接入至 UPF 的接口，後者為 UPF 與 UPF 傳送 user plane 封包的接口。
+- DN 段，UPF 透過 3GPP 的 N6 接口將 uplink data flow 傳送至 Data Network（DN）。
 
 ### 系統架構
 
