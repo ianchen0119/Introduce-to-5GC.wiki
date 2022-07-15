@@ -74,3 +74,10 @@ NSSAI 為 S-NSSAI 的集合，在 5G 網路中定義了多種不同的 NSSAI，�
 
 > 上圖取自論文：On the Rollout of Network Slicing in Carrier Networks: A Technology Radar
 
+上圖清楚的表示在核心網路運作時，不同的 Network Function 是如何參與網路切片功能的運作、分別持有哪一些 NSSAI。
+
+## References
+- On the Rollout of Network Slicing in Carrier Networks: A Technology Radar
+- [Functional Decomposition of the 5G RAN “Split Architecture”](https://moniem-tech.com/2021/12/10/functional-decomposition-of-the-5g-ran-split-architecture/)
+- [5G/NR - RAN Architecture](https://www.sharetechnote.com/html/5G/5G_RAN_Architecture.html)
+- [What Is a 5G Transport Network?](https://info.support.huawei.com/info-finder/encyclopedia/en/5G+Transport+Network.html)
