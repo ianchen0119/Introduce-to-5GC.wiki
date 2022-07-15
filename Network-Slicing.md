@@ -1,5 +1,40 @@
-Network Slicing（網路切片）是 5G 網路推出的全新概念，5G 核心網路能夠利用切片滿足不同的場景的需求，例如：
+## 網路切片概念
+
+Network Slicing（網路切片）是 5G 網路推出的全新概念，5G 核心網路能夠利用切片滿足不同的場景的需求，根據不同的應用服務提供特製的連線管道，例如：
 - VR 或是 8K 影片需要很大的 Throughput，但是對 latency 的需求相對不嚴格
 - 車載網路、視訊傳流等場景需要非常低的延遲
 - ...
+
+要做到以上功能，會涉及到終端裝置到應用服務之間的所有領域，包含：RAN、Core Network 以及 5G Transport Network。
+
+1\. RAN Domain
+
+要做到 Network Slicing，RAN 必須能夠讓使用者的終端裝置以各種不同的接入技術存取應運商的網路，5G 提出的 NR-RAN（Next Generation RAN）由多個 gNB 組成，它們提供了終端裝置到核心網路的連結性（也就是所謂的 5G NR 技術）。
+在最新的規格書中提出了全新的 RAN 架構，它將 gNB 的邏輯分成三大類，分別是：
+- radio unit (RU)
+- distributed unit (DU)
+- centralized unit (CU)
+
+3GPP TR 38.801 規格書提到 RAN 應在 5G 系統上實作功能拆分：
+
+![image](https://user-images.githubusercontent.com/42661015/179146966-538def09-f831-4b8b-af21-ceb80a09da99.png)
+> 上圖取自：https://www.sharetechnote.com/html/5G/5G_RAN_Architecture.html
+
+根據上圖所示，3GPP 允許 RAN 將 PDCP 以及更高層的網路協定駐留在 CU，而其他下層協定則遷移至 DU，CU 與 DU 之間使用 F1 interface 進行溝通，CU 與 CU 之間則是使用 E1 interface 進行溝通：
+
+![image](https://user-images.githubusercontent.com/42661015/179147412-161e7cdb-a125-4531-8c31-a5661f9c3ef9.png)
+> 上圖取自：https://moniem-tech.com/2021/12/10/functional-decomposition-of-the-5g-ran-split-architecture/
+
+2\. Core Network Domain
+
+對於核心網路來說，為了支援上述功能，它需要有能力針對不同的切片服務，將屬於不同切片的 session 交由不同的 SMF 以及 UPF 處理（或是一個 SMF 對應多個 UPF）。
+
+3\. Transport Network Domain
+
+
+### 系統架構
+
+<img width="638" alt="image" src="https://user-images.githubusercontent.com/42661015/179144604-4f5b1f17-1d46-4621-bec5-ce62df22ed24.png">
+
+
 
