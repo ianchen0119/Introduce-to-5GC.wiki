@@ -16,6 +16,7 @@
 - PDU Session
 - QoS Control
 - Policy and Charging Control
+- [Network Slicing](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Slicing)
 - 5GC Development
 - 5GC Network Internals & Operations
 
