@@ -16,7 +16,7 @@
 - PDU Session
 - QoS Control
 - Policy and Charging Control
-- [Network Slicing](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Slicing)
+- Network Slicing
 - 5GC Development
 - 5GC Network Internals & Operations
 
@@ -52,6 +52,7 @@
 - [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
 - [Policy and Charging Control](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Policy-and-Charging-Control)
+- [Network Slicing](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Slicing)
 - UE
  <!-- https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/></-->
 
