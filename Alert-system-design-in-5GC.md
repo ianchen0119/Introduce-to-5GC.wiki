@@ -12,7 +12,7 @@
 
 對於一個 Cloud Native 應用來說，如何搜集運作在不同節點上的系統資訊、錯誤偵測與告警系統的建置就會是一個挑戰。幸運的是，CNCF（Cloud Native Computing Foundation）啟動了孵化器的計畫，在 CNCF 孵化器下也產出了很多知名的專案，如：Argo、Helm、Prometheus... 等等，本章的重點就會圍繞在 Prometheus 以及 Grafana 的介紹。
 
-### Prometheus
+## Prometheus
 
 ![image](https://user-images.githubusercontent.com/42661015/179158260-b9376faa-7bb9-43ce-b8cc-26efa585ae05.png)
 
@@ -28,3 +28,13 @@ open-source monitoring solution.
 - 使用 pulling 的方式向 application 蒐集資訊
 - 提供多種圖形和儀表板
 - 超容易設定
+
+### metrics
+- Counter：累加的資料，重設值為 0，常用於 HTTP request 錯誤的出現次數或是 error exception 出現次數。
+- Gauge：與 Counter 不同，Gauge 類型的 metric 是可以增減的，可以用來記錄像是 CPU、Memory 的使用量。
+- Histogram：主要使用在表示一段時間範圍內的資料蒐集，以長條圖呈現。
+- Summary：表示一段時間內的資料蒐集的總結。
+
+## References
+- [prometheus-book](https://yunlzheng.gitbook.io/prometheus-book/parti-prometheus-ji-chu/quickstart/prometheus-quick-start/use-node-exporter)
+- [使用 Prometheus 和 Grafana 打造 Flask Web App 監控預警系統](https://blog.techbridge.cc/2019/08/26/how-to-use-prometheus-grafana-in-flask-app/)
