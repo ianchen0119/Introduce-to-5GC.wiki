@@ -35,6 +35,17 @@ open-source monitoring solution.
 - Histogram：主要使用在表示一段時間範圍內的資料蒐集，以長條圖呈現。
 - Summary：表示一段時間內的資料蒐集的總結。
 
+### Exporter & PromQL
+Exporter 用於匯出應用程式採集的 metrics，我們會將這些 exporter 新增到 prometheus 的設定檔案，讓 prometheus 定期的向這些 exporter 取得資料。
+常見的 exporter 有：
+- 用於蒐集作業系統和硬體相關資料的 Node exporter
+- 搜集 Container 資訊的 [cadvisor](https://github.com/google/cadvisor)
+
+此外，我們也可以通過 prometheus 提供的[函式庫](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#section-readme)在應用程式中客製化自己的 exporter，以 Network Function 為例，我們可以在它啟動時使用一個 goroutine 進行資料的採集（Collector），並且利用函式庫實作（Exporter）。這樣一來，我們就能夠讓 prometheus 採集到來自 Network Function 提供的訊息。
+
+而 PromQL 則是 prometheus 提供給使用者查詢資料庫內容的語法，我們可以利用 http request 呼叫 prometheus 的 [web api](https://prometheus.io/docs/prometheus/latest/querying/api/) 得到我們想要查詢的資料。
+有了這些資料以後，我們可以自己撰寫後台應用，或是使用成熟的開源專案將 prometheus 採集到的資訊圖表化。
+
 ## References
 - [prometheus-book](https://yunlzheng.gitbook.io/prometheus-book/parti-prometheus-ji-chu/quickstart/prometheus-quick-start/use-node-exporter)
 - [使用 Prometheus 和 Grafana 打造 Flask Web App 監控預警系統](https://blog.techbridge.cc/2019/08/26/how-to-use-prometheus-grafana-in-flask-app/)
