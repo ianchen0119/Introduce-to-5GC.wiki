@@ -46,6 +46,36 @@ Exporter 用於匯出應用程式採集的 metrics，我們會將這些 exporter
 而 PromQL 則是 prometheus 提供給使用者查詢資料庫內容的語法，我們可以利用 http request 呼叫 prometheus 的 [web api](https://prometheus.io/docs/prometheus/latest/querying/api/) 得到我們想要查詢的資料。
 有了這些資料以後，我們可以自己撰寫後台應用，或是使用成熟的開源專案將 prometheus 採集到的資訊圖表化。
 
+## 整合 Prometheus 與 free5GC
+
+本節將示範如何在現有的 free5GC 專案上將 Prometheus 整合進去，為了方便環境的模擬，這是的實驗一樣使用了 docker compose 進行。
+在這次的實驗中，我希望在 AMF 內部計算 init registration 的成功率，為了達到目的，我們需要考慮以下事項：
+- 為 AMF 實作 Prometheus exporter
+- 安裝與設定 Prometheus
+
+### 實作 Prometheus exporter
+
+### 安裝與設定 Prometheus
+
+### 結果
+首先必須確定我們已經將 subscriber data 新增到核網端：
+![image](https://user-images.githubusercontent.com/42661015/179402977-7eff5c8a-cfcf-494a-bcde-09826b1bbc6b.png)
+
+接著，一樣打開 ueransim container 的終端機進行註冊：
+```sh
+$ docker exec -it <container_id> bash
+$ ./nr-ue -c config/uecfg.yaml
+```
+
+當修改過的 free5gc-compose 成功啟動後，我們可以使用瀏覽器訪問 Prometheus 提供的頁面：
+```
+http://127.0.0.1:9090/graph
+```
+並且找到我們註冊的 registration_metric：
+![image](https://user-images.githubusercontent.com/42661015/179403052-44baf1c5-ccb6-45a4-8f43-139c3ae4e807.png)
+
+> 訪問 http://127.0.0.1:3000/metrics 同樣可以看到 AMF collector 回傳的 metrics 資訊。
+
 ## References
 - [prometheus-book](https://yunlzheng.gitbook.io/prometheus-book/parti-prometheus-ji-chu/quickstart/prometheus-quick-start/use-node-exporter)
 - [使用 Prometheus 和 Grafana 打造 Flask Web App 監控預警系統](https://blog.techbridge.cc/2019/08/26/how-to-use-prometheus-grafana-in-flask-app/)
