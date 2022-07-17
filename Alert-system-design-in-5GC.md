@@ -55,7 +55,114 @@ Exporter 用於匯出應用程式採集的 metrics，我們會將這些 exporter
 
 ### 實作 Prometheus exporter
 
+1\. 實作 monitor package：
 
+```
++++ b/internal/monitor/monitor.go
+@@ -0,0 +1,23 @@
++package monitor
++
++import "github.com/free5gc/amf/internal/context"
++
++func GetAmountOfSuccessRegistration() float64 {
++	return context.AMF_Self().RegisSuccess
++}
++
++func GetAmountOfReceivedRegistration() float64 {
++	return context.AMF_Self().RegisTry
++}
++
++func IncAmountOfSuccessRegistration() {
++	context.AMF_Self().Lock.Lock()
++	context.AMF_Self().RegisSuccess++
++	context.AMF_Self().Lock.Unlock()
++}
++
++func IncAmountOfReceivedRegistration() {
++	context.AMF_Self().Lock.Lock()
++	context.AMF_Self().RegisTry++
++	context.AMF_Self().Lock.Unlock()
++}
+```
+
+```
++++ b/internal/monitor/exporter.go
+@@ -0,0 +1,38 @@
++package monitor
++
++import (
++	"net/http"
++
++	"github.com/free5gc/amf/internal/logger"
++	"github.com/prometheus/client_golang/prometheus"
++	"github.com/prometheus/client_golang/prometheus/promhttp"
++)
++
++type regisCollector struct {
++	regisDetail *prometheus.Desc
++}
++
++func NewRegistrationCollector() *regisCollector {
++	return &regisCollector{
++		regisDetail: prometheus.NewDesc("registration_metric",
++			"Amount of successful registration & received regis req",
++			nil, nil),
++	}
++}
++
++func (collector *regisCollector) Describe(ch chan<- *prometheus.Desc) {
++	ch <- collector.regisDetail
++}
++
++func (collector *regisCollector) Collect(ch chan<- prometheus.Metric) {
++	regisSuccess := GetAmountOfSuccessRegistration()
++	regisTry := GetAmountOfReceivedRegistration()
++	ch <- prometheus.MustNewConstMetric(collector.regisDetail, prometheus.CounterValue, regisSuccess/regisTry)
++}
++
++func (collector *regisCollector) Start() {
++	prometheus.MustRegister(collector)
++	http.Handle("/metrics", promhttp.Handler())
++	logger.HttpLog.Infoln("Monitor service is listening on 3000 port")
++	logger.HttpLog.Errorln(http.ListenAndServe(":3000", nil))
++}
+```
+
+這邊簡單講解一下程式碼：
+- `prometheus.NewDesc()` 用於新增一個 metric descriptor，如果這個 metric 有 label，也需要在新增的時候帶上。
+- `prometheus.MustRegister(collector)` 用於註冊 metric。
+- `Collect()` 用於搜集 metric，所以我們可以看到這邊將 `prometheus.MustNewConstMetric()` 建立的資訊傳進 ch 當中。
+- `http.Handle("/metrics", promhttp.Handler())` 用來註冊 prometheu 的處理函式。
+
+2\. 修改 init registration handler：
+
+```
++++ b/internal/gmm/handler.go
+@@ -17,6 +17,7 @@ import (
+ 
+ 	"github.com/free5gc/amf/internal/context"
+ 	gmm_message "github.com/free5gc/amf/internal/gmm/message"
++	"github.com/free5gc/amf/internal/monitor"
+ 	ngap_message "github.com/free5gc/amf/internal/ngap/message"
+ 	"github.com/free5gc/amf/internal/sbi/consumer"
+ 	"github.com/free5gc/amf/internal/sbi/producer/callback"
+@@ -571,6 +572,7 @@ func IdentityVerification(ue *context.AmfUe) bool {
+ 
+ func HandleInitialRegistration(ue *context.AmfUe, anType models.AccessType) error {
+ 	ue.GmmLog.Infoln("Handle InitialRegistration")
++	monitor.IncAmountOfReceivedRegistration()
+ 
+ 	amfSelf := context.AMF_Self()
+ 
+@@ -715,6 +717,7 @@ func HandleInitialRegistration(ue *context.AmfUe, anType models.AccessType) erro
+ 
+ 	if anType == models.AccessType__3_GPP_ACCESS {
+ 		gmm_message.SendRegistrationAccept(ue, anType, nil, nil, nil, nil, nil)
++		monitor.IncAmountOfSuccessRegistration()
+ 	} else {
+ 		// TS 23.502 4.12.2.2 10a ~ 13: if non-3gpp, AMF should send initial context setup request to N3IWF first,
+ 		// and send registration accept after receiving initial context setup response
+```
 
 ### 安裝與設定 Prometheus
 
