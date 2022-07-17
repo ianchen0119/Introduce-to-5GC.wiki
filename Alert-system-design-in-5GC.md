@@ -48,6 +48,10 @@ Exporter 用於匯出應用程式採集的 metrics，我們會將這些 exporter
 
 ## 整合 Prometheus 與 free5GC
 
+> 完整程式碼可以參考：
+> - [free5gc-prometheus](https://github.com/ianchen0119/free5gc-prometheus)
+> - [Modified AMF](https://github.com/ianchen0119/amf/tree/feat/prom)
+
 本節將示範如何在現有的 free5GC 專案上將 Prometheus 整合進去，為了方便環境的模擬，這是的實驗一樣使用了 docker compose 進行。
 在這次的實驗中，我希望在 AMF 內部計算 init registration 的成功率，為了達到目的，我們需要考慮以下事項：
 - 為 AMF 實作 Prometheus exporter
