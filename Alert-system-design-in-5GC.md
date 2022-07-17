@@ -55,7 +55,66 @@ Exporter 用於匯出應用程式採集的 metrics，我們會將這些 exporter
 
 ### 實作 Prometheus exporter
 
+
+
 ### 安裝與設定 Prometheus
+
+1\. 於專案內新增 `prometheus.yaml`：
+
+```yaml
++global:
++   scrape_interval: 5s
++   external_labels:
++       monitor: 'demo-monitor'
++scrape_configs:
++  - job_name: 'prometheus'
++    static_configs:
++      - targets: ['localhost:9090']
++  - job_name: 'api_monitor'
++    scrape_interval: 5s
++    static_configs:
++      - targets: ['prom.free5gc.org']
+```
+
+2\. 在 `docker-compose.yaml` 內新增 prometheus 服務：
+```yaml
++  prometheus:
++    image: prom/prometheus:v2.1.0
++    volumes:
++       - ./prometheus.yaml:/etc/prometheus/prometheus.yaml
++    command:
++     - '--config.file=/etc/prometheus/prometheus.yaml'
++    ports:
++     - '9090:9090'
++    networks:
++      privnet:
++        aliases:
++        - prom.free5gc.org
+```
+讓 amf 的 3000 port 對應到本機的 3000 port：
+```yaml
+     command: ./amf -c ./config/amfcfg.yaml
+     expose:
+       - "8000"
++    ports:
++     - '3000:3000'
+     volumes:
+       - ./config/amfcfg.yaml:/free5gc/config/amfcfg.yaml
+```
+
+3\. 修改 base 的 docker image：
+
+```yaml
+ RUN cd $GOPATH/src \
+     && git clone --recursive -b v3.2.1 -j `nproc` https://github.com/free5gc/free5gc.git
+ 
++# prometheus branch of AMF
++RUN cd $GOPATH/src/free5gc/NFs/amf \
++    && git remote add ian https://github.com/ianchen0119/amf.git \
++    && git fetch ian \
++    && git checkout ian/feat/prom
+```
+這個步驟的目的是將 amf 的 branch 切換到剛剛我們修改過的版本上。
 
 ### 結果
 首先必須確定我們已經將 subscriber data 新增到核網端：
