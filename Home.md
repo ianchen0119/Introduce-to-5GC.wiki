@@ -85,3 +85,14 @@
 - [DevOps in 5GC](https://github.com/ianchen0119/Introduce-to-5GC/wiki/DevOps-in-5GC)
 - [GO-UPF](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-Go-UPF)
 - [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
+
+
+## 關於作者
+- [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/)
+- Google DSC Lead @NCTU 2021
+- 超愛寫文章：[[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)、[Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
+- COSCUP 2021 IT Team lead
+- SITCON/COSCUP/GDG DevFest/六角學院 講者
+- 寫 PHP 入門，莫名其妙摸了好多技術，但又是什麼都不熟的軟體工程師 QQ
+
+文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com`。
