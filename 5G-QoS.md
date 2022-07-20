@@ -35,6 +35,7 @@ QFI 會被封裝在 GTP-U 封包的 Header 當中（也就是 N3 與 N9 這兩�
 - ARP (Allocation and Retention Priority)
   - ARP 代表 QoS Flow 的搶佔能力，從最高到最低為 1 到 15。
   - ARP 通常會用於 GBR QoS Flow 上（為了保證一定的 QoS）。
+
 對 Non-GBR QoS Flow 來說，它可能會包含：
 - RQA (Reflective QoS Attribute)
   
