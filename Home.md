@@ -19,7 +19,7 @@
 - Network Slicing
 - 5GC Development
 - 5GC Network Internals & Operations
-- 結合 5GC 與雲原生開發
+- Cloud-native with 5GC
 
 ## 寫在開始之前
 在去年寫完兩個系列的挑戰賽後，我以為就讀碩士期間是不可能再參與 IT 邦幫忙鐵人賽了，這次還能順利參賽需要感謝兩個人：
