@@ -10,7 +10,7 @@
 讓核心網路運作在公有雲或是私有雲平台其實也就實踐了 Cloud Native 的設計概念：
 > 雲端原生架構和技術是設計、建構和操作工作負載的方法，這些工作負載是在雲端中建置，並充分利用雲端運算模型。
 
-對於一個 Cloud Native 應用來說，如何搜集運作在不同節點上的系統資訊、錯誤偵測與告警系統的建置就會是一個挑戰。幸運的是，CNCF（Cloud Native Computing Foundation）啟動了孵化器的計畫，在 CNCF 孵化器下也產出了很多知名的專案，如：Argo、Helm、Prometheus... 等等，本章的重點就會圍繞在 Prometheus 以及 Grafana 的介紹。
+對於一個 Cloud Native 應用來說，如何搜集運作在不同節點上的系統資訊、錯誤偵測與告警系統的建置就會是一個挑戰。幸運的是，CNCF（Cloud Native Computing Foundation）啟動了孵化器的計畫，在 CNCF 孵化器下也產出了很多知名的專案，如：Argo、Helm、Prometheus... 等等，本章的重點就會圍繞在 Prometheus 進行介紹。
 
 ## Prometheus
 
@@ -266,6 +266,9 @@ http://127.0.0.1:9090/graph
 ![image](https://user-images.githubusercontent.com/42661015/179403052-44baf1c5-ccb6-45a4-8f43-139c3ae4e807.png)
 
 > 訪問 http://127.0.0.1:3000/metrics 同樣可以看到 AMF collector 回傳的 metrics 資訊。
+
+## 總結
+本篇文章帶大家在 AMF 上實作一個簡易的 prometheus collector，並且利用先前介紹過的 free5gc-compose 專案將整個核心網路與 prometheus 運作在 container 上，如果筆者有興趣還可以繼續深入實作更多資訊的 monitor 並且結合 Grafana 實作一個核心網路的監控系統！
 
 ## References
 - [prometheus-book](https://yunlzheng.gitbook.io/prometheus-book/parti-prometheus-ji-chu/quickstart/prometheus-quick-start/use-node-exporter)
