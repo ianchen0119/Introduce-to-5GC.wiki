@@ -96,5 +96,9 @@ Maclvan 允許使用者能將實體網卡設定多個 mac address，並將這些
 
 ![](https://ithelp.ithome.com.tw/upload/images/20200923/20129737FJSrqZI9xC.png)
 
-https://docs.docker.com/network/macvlan/
+> 關於設定 Maclvan 的方式可以參考：https://docs.docker.com/network/macvlan/。
+
+## 總結
+本篇文章介紹了 Docker 的網路模型，有了 Docker Network 我們就能將多個運作中的 Container 相連，使多個元件可以在分離的執行環境中互相溝通。
+不過，當整個專案的網路拓墣來到一定的規模時，要啟動每一個 Container 並且設定 Docker Network 就顯得有些沒效率了，因此，之後的文章會使用 docker-compose 這個專案快速的幫我們建置理想的執行環境，所有實驗或是實作都可以基於 docker-compose 專案進行修改，大大的提升開發效率～！
 
