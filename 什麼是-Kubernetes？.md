@@ -1,7 +1,7 @@
 ![](https://i.imgur.com/CZOxhOw.png)
 
 最近半年，我因為修課與相關專案接觸了許多 container 相關的技術，其中就包含了 `docker`、`docker-compose` 以及 `K8s`。
-再談什麼是 K8s（Kubernetes）之前，我想先分享一下我對於 container 技術的理解：
+在談什麼是 K8s（Kubernetes）之前，我想先分享一下我對於 container 技術的理解：
 ### Docker
 以 docker 為例，其實 docker 並不是 container 的唯一代表，它與其他容器化技術的解決方案基本上都是遵照 Open Container Initiative (OCI) 的實作。
 ### Why containerize?
