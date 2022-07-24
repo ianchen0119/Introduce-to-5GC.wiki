@@ -23,21 +23,34 @@ AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計�
 TS 29.518 的 章節 5.1 有定義 AMF 作為哪些 API 的 Producer，這些 API 又會由誰來使用：
 <img width="692" alt="image" src="https://user-images.githubusercontent.com/42661015/172011392-12b3f9a1-e1d9-4ce5-b1a5-fbedbc427ccc.png">
 
- 
+
+### Session Management Function (SMF)
+- Session 管理，包含：建立、釋放與修改 session。
+- 維護 UPF 與基地台之間的通道，該通道用來傳輸 user plane data。
+- 負責分配與管理 UE 的 IP 位址（也可以由外部網路或是 UPF 負責）。
+- 存取 subscription-related info
+- 套用 PCF 提供的 policy rules 至 UPF，UPF 會根據這些規則執行 QoS。
+
+### User Plane Function (UPF)
+
+類似於 EPC 中的 P-GW，負責以下內容：
+- DL/UP Data transmission
+  負責 Packet 的路由以及轉發，讓 UE 能夠通到外部網路。
+- 為 UE 分配 IP 位址
+- 連結 UE 與 PDN
+- 執行 Policy Rule
+- Usage Report
+  搜集用戶的使用資訊並交給 SMF 以達到計費需求。
+- QoS
+  控制每一個 QoS Flow 的傳輸速率
+- Downlink Data Buffering
+  根據 BAR 來決定是否需要暫存封包。
+
 ### Authentication Server Function (AUSF)
 Supports authentication for 3GPP access and untrusted non-3GPP access as specified in TS 33.501 [29]. 
 
 - implements the EAP authentication server for security procedures with AMF
 - stores keys that are retrieved by AMF for security and integrity protection
-
-### Non-3GPP Interworking Function (N3IWF)
-
-![](https://i.imgur.com/uDpCyx8.png)
-
-N3IWF 提供 Non-Trusted 3GPP Access 服務接入（例如：透過 wifi 接入核心網路），一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
-- 建立 IPsec tunne
-- 處理 NAS/NGAP 訊息
-- IPsec/N3 封包的封裝與解封裝
 
 ### Network Repository Function (NRF)
 > **6.2.6 in 3GPP 501 R15**
@@ -91,14 +104,6 @@ NSSF 的主要職責為：
 PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
 舉例來說：當 PDU Session 在建立或是修改階段，SMF 收到相關請求時會向 PCF 詢問 policy decision 以套用適當的 QoS 策略。
 
-### Session Management Function (SMF)
-- Session Management (Release, Modify, Establish)
-- Maintain the channel between UPF and AN node
-- IP Allocation & Management on UE
-- Accesses the subscription-related information for the user (from UDR)
-- PCF supplies policy rules to the control plane function (CP) to be enforced by them
-    
-Of Course, The IP Address of UE also can be allocated by UPF or External Network.
 ### Unified Data Management (UDM)
 類似於 EPC 中 HSS 的邏輯功能，UDM 負責用戶標識、簽約數據、鑒權數據的管理、用戶的服務網元註冊管理：
 - 因為 O&M intervention 或是 Implicit Deregistration timer 到期，UDM 會觸發 Network-initiated Deregistration：
@@ -110,17 +115,12 @@ Of Course, The IP Address of UE also can be allocated by UPF or External Network
 5G 架構運許 UDM, PCF, NEF 儲存資料到 UDR 之中，這些資料包含 UDM 與 PCF 存放的訂閱戶資料與策略資料、NEF 存放的 structured data for exposure 和 application data (including Packet Flow Descriptions (PFDs) for application detection, AF request information for multiple UEs)。
 UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, PCF 以及 NEF。
 
-### User Plane Function (UPF)
+### Non-3GPP Interworking Function (N3IWF)
 
-類似於 EPC 中的 P-GW，負責以下內容：
-- DL/UP Data transmission
-  負責 Packet 的路由以及轉發，讓 UE 能夠通到外部網路。
-- 為 UE 分配 IP 位址
-- 連結 UE 與 PDN
-- 執行 Policy Rule
-- Usage Report
-  搜集用戶的使用資訊並交給 SMF 以達到計費需求。
-- QoS
-  控制每一個 QoS Flow 的傳輸速率
-- Downlink Data Buffering
-  根據 BAR 來決定是否需要暫存封包。
+![](https://i.imgur.com/uDpCyx8.png)
+
+N3IWF 提供 Non-Trusted 3GPP Access 服務接入（例如：透過 wifi 接入核心網路），一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
+- 建立 IPsec tunne
+- 處理 NAS/NGAP 訊息
+- IPsec/N3 封包的封裝與解封裝
+
