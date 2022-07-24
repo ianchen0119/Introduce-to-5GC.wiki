@@ -30,13 +30,11 @@ Supports authentication for 3GPP access and untrusted non-3GPP access as specifi
 - implements the EAP authentication server for security procedures with AMF
 - stores keys that are retrieved by AMF for security and integrity protection
 
-## n3iwf
-供 Non-Trusted 3GPP Access 服務接入。
-
-> **Info**
-> 一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
+## Non-3GPP Interworking Function (N3IWF)
 
 ![](https://i.imgur.com/uDpCyx8.png)
+
+N3IWF 提供 Non-Trusted 3GPP Access 服務接入，一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
 
 TS 123 501 V15.3.0 有提到:
 > A UE simultaneously connected to the same 5G Core Network of a PLMN over a 3GPP access and a non-3GPP access shall be served by a single AMF if the selected N3IWF is located in the same PLMN as the 3GPP access.
