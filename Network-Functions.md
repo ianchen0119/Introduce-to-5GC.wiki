@@ -5,7 +5,7 @@
 
 本篇文章僅列出 free5GC (stage 3) 實作的 Network Functions。
 
-## Access and Mobility Management Function (AMF)
+### Access and Mobility Management Function (AMF)
 AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計中，MME 需要負責更多 Control Plane 的處理。
 在 5GS 中，AMF 僅需要注重在訪問與移動性管理，具體功能包含:
 - Encryption and Integrity Protection on NAS
@@ -19,27 +19,27 @@ AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計�
 - 支援網路切片（與 NSSF 互動選擇出最佳的 Slice）
 - C-IoT 最佳化
 
-### 相關 SBI
+#### 相關 SBI
 TS 29.518 的 章節 5.1 有定義 AMF 作為哪些 API 的 Producer，這些 API 又會由誰來使用：
 <img width="692" alt="image" src="https://user-images.githubusercontent.com/42661015/172011392-12b3f9a1-e1d9-4ce5-b1a5-fbedbc427ccc.png">
 
  
-## Authentication Server Function (AUSF)
+### Authentication Server Function (AUSF)
 Supports authentication for 3GPP access and untrusted non-3GPP access as specified in TS 33.501 [29]. 
 
 - implements the EAP authentication server for security procedures with AMF
 - stores keys that are retrieved by AMF for security and integrity protection
 
-## Non-3GPP Interworking Function (N3IWF)
+### Non-3GPP Interworking Function (N3IWF)
 
 ![](https://i.imgur.com/uDpCyx8.png)
 
 N3IWF 提供 Non-Trusted 3GPP Access 服務接入（例如：透過 wifi 接入核心網路），一般的 UE 無法與 N3IWF 連線，只有 N3UE 可以使用該功能，通常這個網元會被用在智慧工廠上。
+- 建立 IPsec tunne
+- 處理 NAS/NGAP 訊息
+- IPsec/N3 封包的封裝與解封裝
 
-TS 123 501 V15.3.0 有提到:
-> A UE simultaneously connected to the same 5G Core Network of a PLMN over a 3GPP access and a non-3GPP access shall be served by a single AMF if the selected N3IWF is located in the same PLMN as the 3GPP access.
-
-## Network Repository Function (NRF)
+### Network Repository Function (NRF)
 > **6.2.6 in 3GPP 501 R15**
 
 NRF 支援以下功能:
@@ -79,10 +79,17 @@ the NRF is configured with information belonging to an S-NSSAI.
 - the NRF(s) in the Visited PLMN (known as the vNRF) configured with information for the visited PLMN. 
 - the NRF(s) in the Home PLMN (known as the hNRF) configured with information for the home PLMN, referenced by the vNRF via the N27 interface.
 
-## Network Slice Selection Function (NSSF) 
+### Network Slice Selection Function (NSSF) 
 
-## Policy Control Function (PCF)
+NSSF 幫助 AMF 針對不同的使用場景選擇一個合適的網路切片（NSSelection），網路切片的概念會在後面的章節提到。
+NSSF 的主要職責為：
+- 選擇一個切片集合用於服務 UE
+- 決定 allowed NSSAI & configured NSSAI
+- 依據訂閱用戶的資料與地點為 UE 選擇 AMF set
+
+### Policy Control Function (PCF)
 PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
+
 ### Session Management Function (SMF)
 - Session Management (Release, Modify, Establish)
 - Maintain the channel between UPF and AN node
@@ -96,13 +103,13 @@ Of Course, The IP Address of UE also can be allocated by UPF or External Network
 - 因為 O&M intervention 或是 Implicit Deregistration timer 到期，UDM 會觸發 Network-initiated Deregistration：
 <img width="721" alt="image" src="https://user-images.githubusercontent.com/42661015/168416622-e904e101-3464-4bec-813d-b012839785d1.png">
 
-## Unified Data Repository (UDR)
+### Unified Data Repository (UDR)
 ![](https://i.imgur.com/Z7thjTe.png)
 
 5G 架構運許 UDM, PCF, NEF 儲存資料到 UDR 之中，這些資料包含 UDM 與 PCF 存放的訂閱戶資料與策略資料、NEF 存放的 structured data for exposure 和 application data (including Packet Flow Descriptions (PFDs) for application detection, AF request information for multiple UEs)。
 UDR 可以部屬在每一個 PLMN 且他可以服務同一個 PLMN 下的 UDM, PCF 以及 NEF。
 
-## User Plane Function (UPF)
+### User Plane Function (UPF)
 
 類似於 EPC 中的 P-GW，負責以下內容：
 - DL/UP Data transmission
