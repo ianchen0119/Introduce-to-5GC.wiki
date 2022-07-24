@@ -89,6 +89,7 @@ NSSF 的主要職責為：
 
 ### Policy Control Function (PCF)
 PCF 就像是 EPC 中的 PCRF，會向 UDR 索取訂閱用戶的資料以制定 QoS & Charging rules。
+舉例來說：當 PDU Session 在建立或是修改階段，SMF 收到相關請求時會向 PCF 詢問 policy decision 以套用適當的 QoS 策略。
 
 ### Session Management Function (SMF)
 - Session Management (Release, Modify, Establish)
