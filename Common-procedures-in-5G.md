@@ -37,6 +37,6 @@ UE 為了連線到 Data Network（資料上下行），會發起 PDU Session 的
 
 <img width=500 src="https://user-images.githubusercontent.com/42661015/177142503-95e9c18f-1ec8-4989-a333-8d93ec1426be.png"/>
 
-參考上圖，當 UE 處於 CM-IDLE 的狀態，但在網路端這邊有要傳送給 UE 的 Packet，核心網路就必須透過 Paging (尋呼) 的方式通知 UE。等到 UE 收到通知，便會向核心網路發起 Service Request 以建立 PDU Session。
+參考上圖，當 UE 處於 CM-IDLE 的狀態，但在網路端這邊有要傳送給 UE 的 Packet，核心網路就必須透過 Paging（尋呼）的方式通知 UE。等到 UE 收到通知，便會向核心網路發起 Service Request 以建立 PDU Session。
 > 考慮到能源管理，UE 會在 CM-CONNECTED 與 CM-IDLE 之間做切換已漸少能量消耗。
 > 對核心網路與 RAN 來說，減少非必要的持續連線也可以降低負擔。
