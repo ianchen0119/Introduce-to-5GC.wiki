@@ -24,7 +24,6 @@ veth（Virtual Ethernet）是 Linux kernel 提供的虛擬網路裝置，它的�
 # Setup bridge
 sudo ip link add veth0 type veth peer name br-veth0
 sudo ip link set veth0 up
-# sudo ip addr add 10.60.0.1 dev lo
 sudo ip addr add 10.200.200.1/24 dev veth0
 sudo ip addr add 10.200.200.2/24 dev veth0
 
@@ -35,6 +34,16 @@ sudo ip link set br-veth0 master free5gc-br
 
 sudo iptables -I FORWARD 1 -j ACCEPT
 ```
+- `sudo ip link add veth0 type veth peer name br-veth0` 表示新增一對類型為 `veth` 的裝置到 link layer 上，其中一個裝置的名稱為 `veth0`、另一個為 `br-veth0`。
+- `sudo ip link set veth0 up` 喚醒 `veth0` 裝置。
+- `sudo ip addr add 10.200.200.1/24 dev veth0` 為 `vet0` 新增 ip 位址。
+- `sudo ip link add free5gc-br type bridge` 表示新增一個類型為 `bridge` 的裝置到 link layer 上，該裝置的名稱為 `free5gc-br`。
+- `sudo ip link set free5gc-br up` 用於啟動我們剛剛新增的 `free5gc-br` 裝置。
+- `sudo ip link set br-veth0 up` 喚醒 `br-veth0` 裝置。
+- `sudo ip link set br-veth0 master free5gc-br` 設定 `br-veth0` 為 slave、`free5gc-br` 為 master。
+
+腳本的上半部分建立了 `veth0` 裝置，並且為它增加了 ip `10.200.200.2`，目的是讓 N3 Interface 可以跟 RAN 的網路環境隔離，這個設定在 free5GC 的其他測試腳本中也都可以看到。
+而下半部分則是因為該腳本有多個 UPF，為了讓每一個 UPF 的網路環境區隔起來，所以做了類似於上半部的設定：
 
 ```shell
 # Setup network namespace
@@ -47,7 +56,6 @@ for i in $(seq -f "%02g" 1 $UPF_NUM); do
 
     sudo ip netns exec "${UPFNS}${i}" ip link set lo up
     sudo ip netns exec "${UPFNS}${i}" ip link set "veth${i}" up
-#    sudo ip netns exec "${UPFNS}${i}" ip addr add "10.60.0.1${i}" dev lo
     sudo ip netns exec "${UPFNS}${i}" ip addr add "10.200.200.1${i}/24" dev "veth${i}"
 
     sudo ip link set "br-veth${i}" master free5gc-br
@@ -62,3 +70,11 @@ for i in $(seq -f "%02g" 1 $UPF_NUM); do
     sleep 1
 done
 ```
+- `sudo ip netns add "${UPFNS}${i}"` 為每一個 UPF 建立 network namespace。
+- `sudo ip link add "veth${i}" type veth peer name "br-veth${i}"` 設定一對 veth 裝置。
+- `sudo ip link set "veth${i}" netns "${UPFNS}${i}"` 將 `veth{i}` 移動到對應的 namespace 下方。
+- `sudo ip netns exec "${UPFNS}${i}" ip link set "veth${i}" up` 喚醒 namespace 下的 `veth{i}` 裝置。
+- `sudo ip netns exec "${UPFNS}${i}" ip addr add "10.200.200.1${i}/24" dev "veth${i}"` 為 `veth{i}` 裝置新增 ip 位址，做到這裡 local 端與新建立的 namespace 下的 veth 裝置就可以使用 ping 打通了。
+- `sudo ip link set "br-veth${i}" master free5gc-br` 設定 master 與 slave。
+- `sudo ip netns exec "${UPFNS}${i}" tcpdump -i any -w "${UPFNS}${i}.pcap" & sleep 1` 使用 `tcpdump` 錄製 UPF 的封包。
+- `sudo -E ip netns exec "${UPFNS}${i}" ./bin/upf -c "${CONF_DIR}/multiUPF/upfcfg${i}.yaml" & sleep 1` 於新建立的 namespace 下執行 upf。
