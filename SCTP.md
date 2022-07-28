@@ -25,7 +25,7 @@ SCTP（Stream Control Transmission Protocol）相關的定義可以在 RFC4960 �
 
 ### Multi-homing
 
-Multi-homing 的特性允許端點與端點之間的連線可以透過多個網路裝置進行傳遞，當一個 SCTP 連線具有多路徑時（應在 init ack 訊息中表示），SCTP 會選擇其中一個路徑做為資料傳輸的 primary path，其它的路徑作為 backup path。
+Multi-homing 的特性允許端點與端點之間的連線透過多個網路裝置進行傳遞，當一個 SCTP 連線具有多路徑時（應在 init ack 訊息中表示），SCTP 會選擇其中一個路徑做為資料傳輸的 primary path，其它的路徑作為 backup path。
 SCTP 利用 heartbeat 定期檢測各個線路是否存活，當 primary path 中斷或是發生故障時，backup path 便能夠頂替上來加速故障轉移。
 
 <img width="881" alt="image" src="https://user-images.githubusercontent.com/42661015/181486409-6d826309-f19d-4939-8faf-cec070ff9440.png">
@@ -33,3 +33,11 @@ SCTP 利用 heartbeat 定期檢測各個線路是否存活，當 primary path �
 上圖為 SCTP init ack 的訊息內容，注意紅匡處的部分，我們可以發現在訊息中帶有多個 ip 位址。
 
 ### Multi-streaming
+
+![image](https://user-images.githubusercontent.com/42661015/181487007-b75bd2d8-76f6-406a-a4fb-076eba2d4366.png)
+
+SCTP multi-streaming 的特性可以大大的提高傳輸速率，在端點之間建立連線時，必須先協調好串流數量，將不同類型的資料分開使用不同的串流進行傳輸。
+如果有某一個資料流發生阻塞，其他的資料流也不會受到任何影像，在每一個資料流中的 data chunk 都有各自的 stream sequence number，所以每一個資料流可以分開來管理封包的重送機制。想像一下，如果 http 協定可以基於 SCTP 重新設計，那麼瀏覽網站之前瀏覽器可以讓不同的檔案透過個別的資料流傳輸，大大的降低傳輸時間。
+
+### SACK（selective acknowledgement）機制
+
