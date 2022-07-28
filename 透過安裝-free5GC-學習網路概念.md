@@ -5,7 +5,7 @@ sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
 sudo systemctl stop ufw
 ```
 透過上面所列出的命令將運行核心網路的機器變成一台 Linux router，這樣核心網路才有能力轉送來自 UE 的 uplink data。
-
+對於沒有網路概念的人來說可能會難以理解上面這些設定的目的，為此，筆者特別整理了一篇文章簡單的介紹網路概念。
 ## 進入正題
 
 ### 複習：IP 與 netmask
@@ -24,6 +24,17 @@ IP 位址是由 Internet Assigned Numbers Authority（IANA）分配各個國家�
 - Class A（10.X.X.X）
 - Class B（172.16.0.0 - 172.31.255.255）
 - Class C（192.168.0.0 - 192.168.255.255）
+#### Classless Inter-Domain Routing (CIDR)
+考量到 IPv4 的數量有限，Class C 對於大部分使用者來說仍是過多，因此無類別域間路由 CIDR 的概念被提出了。
+以 10.10.1.32/27 為例：
+```
+00001010.00001010.00000001.00100000
+```
+如果要驗證一個 IP 是否屬於這個網路下，我們可以將 IP 也轉為二進制，並且檢查兩者的前 27 的位元是否相同。
+換句話說，10.10.1.32/27 這個網路範圍內一個共有 2^5 - 2 個 IP 可供分配，需要扣除 2 的原因是要預留網路位址（5 個位元皆為 0）與廣播位址（5 個位元皆為 1）。
+### NAT (Network Address Translation)
+
+
 ### 觀察路由表
 在 Linux 作業系統上，我們可以使用以下命令去觀察系統的 kernel routing table：
 ```
@@ -32,9 +43,9 @@ route -n
 
 如果要新增一個路由表，可以使用 `route`：
 ```
-sudo route add -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev enp01
+sudo route add -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev ens01
 ```
 
 ```
-sudo route del -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev enp01
+sudo route del -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev ens01
 ```
