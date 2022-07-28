@@ -58,4 +58,4 @@ SCTP multi-streaming 的特性可以大大的提高傳輸速率，在端點之�
 
 ## References
 - [SCTP 通訊協定簡介](https://applezulab.netdpi.net/network/sctp_introduction)
-- Using wireshark in LTE, and 5G networks
+- [Using wireshark in LTE, and 5G networks](https://www.youtube.com/watch?v=uNmcGNzJ2xc)
