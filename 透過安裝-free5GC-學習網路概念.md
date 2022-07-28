@@ -104,4 +104,16 @@ Linux kernel 提供了網路封包的過濾機制（netfilter），可以利用 
 sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
 ```
 來看，它其實就是新增了一個 SNAT（MASQUERADE）規則，使 UE 送來的封包可以透過核心網路進行轉送（參考上圖 POSTROUTING 的部分），轉送的過程中會修改 UE 的 Source IP。
+而 `sudo systemctl stop ufw` 則是關閉防火牆以避免轉送的過程中受到干擾。
 
+## 總結
+本篇文章大致解釋了為何每次在啟動 free5GC 時都需要下達那些命令，實際上，`route` 以及 `iptables` 都是相當複雜的網路工具，實在很難用短短的一篇文章涵蓋這麼多內容！
+如果有興趣可以參考鳥哥的教學網站：
+- [第八章、路由觀念與路由器設定](https://linux.vbird.org/linux_server/centos6/0230router.php)
+- [第九章、防火牆與 NAT 伺服器](https://linux.vbird.org/linux_server/centos6/0250simple_firewall.php)
+
+## References
+- [無類別區隔路由CIDR技術 依需求善用有限IP位址](https://www.netadmin.com.tw/netadmin/zh-tw/technology/0B9B631F987A45439061B6629F63DD07)
+- [鳥哥的首頁](https://linux.vbird.org/)
+- [Wikipedia](https://zh.m.wikipedia.org/zh-tw/%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2)
+- [twbsd.org](https://www.twbsd.org/cht/book/ch05.htm)
