@@ -1,3 +1,4 @@
+> 目前 gtp5g 經過 refactor 後，檔案數量與部分原始程式碼可能與本文提到的地方不盡相同，還請讀者們多包涵。
 
 ## Abbreviations
 - ndo: network device operations 
