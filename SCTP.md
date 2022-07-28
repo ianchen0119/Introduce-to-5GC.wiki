@@ -41,3 +41,21 @@ SCTP multi-streaming 的特性可以大大的提高傳輸速率，在端點之�
 
 ### SACK（selective acknowledgement）機制
 
+- 接收端會發送 sack 訊息給發送端，sack 訊息會乘載所有已經收到的 Transmission Sequence Number（TSN）。
+- Cumulative TSN ack 欄位表示所有資料已經正確的在接收端重組。
+- Gap block 用於表示哪些 data chunk 已經送達、哪些 data chunk 遺失了。
+
+![image](https://user-images.githubusercontent.com/42661015/181501673-2f3b6ed6-565d-4551-a83f-7730d26a4436.png)
+
+以上圖為例：
+- TSN Ack = 29 表示截至 29 為止的 data chunk 都已經正確的被接收。
+- block 1 的 start 以及 end 分別是 3 和 4，表示接收端有收到 TSN 為 32（29+3）與 33（29+4）的 data chunk。
+- block 2  的 start 以及 end 都是 6，表示接收端有收到 TSN 為 35（29+6）的 data chunk。
+
+### Path MTU Discovery
+
+### Ordered/Unordered 傳輸機制
+
+## References
+- [SCTP 通訊協定簡介](https://applezulab.netdpi.net/network/sctp_introduction)
+- Using wireshark in LTE, and 5G networks
