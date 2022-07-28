@@ -53,12 +53,55 @@ IP 位址是由 Internet Assigned Numbers Authority（IANA）分配各個國家�
 ```
 route -n
 ```
+查詢結果如下：
 
-如果要新增一個路由表，可以使用 `route`：
+![image](https://user-images.githubusercontent.com/42661015/181434915-b0442f48-4b9e-4937-98c4-d05fdf6eebb2.png)
+
+參考上圖：
+- 第一條為預設路由，所有要送往外部網路的封包都會經由外部的 Gateway（10.10.0.1 的主機）送出。
+- 第二條路由表示在該區域網路下，送往其他封包的主機會從 local 送出。
+- 第三條路由表示 Gateway 主機的路由，其優先權（metric）較第二條路由更高。
+
+如果要新增一個路由表，可以使用 `route add`：
 ```
 sudo route add -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev ens01
 ```
 
+相對的，如果要移除建立好的路由表，可以使用 `route del`：
 ```
 sudo route del -net 0.0.0.0 gw 192.168.0.33 netmask 128.0.0.0 dev ens01
 ```
+
+### Linux kernel 的封包轉送
+
+要將封包從當前主機送往不同網域下的主機時，我們需要依靠 Router 的幫忙，Router 最主要的用途就是**封包轉發**。
+一般來說，要取得一台 Router 可以透過兩種方式：
+1. 直接購買網路硬體公司生產的 Router，並且設定它的路由表
+2. 利用軟體功能實作 Router 機制
+
+Linux kernel 就內建了封包轉送的能力，要開啟該功能需要在開機時下達以下命令：
+```
+sudo sysctl -w net.ipv4.ip_forward=1
+```
+
+此外，也可以修改 `/etc/sysctl.conf` 讓系統每次啟動時都套用這項設定：
+```
+$ sudo vim /etc/sysctl.conf
+net.ipv4.ip_forward = 1
+$ sudo sysctl -p
+```
+
+### iptables
+
+Linux kernel 提供了網路封包的過濾機制（netfilter），可以利用 MAC、IP、TCP、UDP 等 L2 至 L4 的資訊進行過濾。
+而 iptables 就是一個利用封包過濾機制開發出的工具，它可以幫助我們設定 Linux 主機上的網路資料該如何接收、傳出或是轉送：
+
+![image](https://user-images.githubusercontent.com/42661015/181439014-576d4d2b-3ac3-430c-8e31-4b988ba750c4.png)
+> 上圖取自 https://medium.com/@ebuschini/iptables-and-docker-95e2496f0b45
+
+以本篇文章最初提到的指令：
+```
+sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
+```
+來看，它其實就是新增了一個 SNAT（MASQUERADE）規則，使 UE 送來的封包可以透過核心網路進行轉送（參考上圖 POSTROUTING 的部分），轉送的過程中會修改 UE 的 Source IP。
+
