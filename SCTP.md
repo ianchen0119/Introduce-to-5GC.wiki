@@ -7,7 +7,6 @@ SCTP（Stream Control Transmission Protocol）相關的定義可以在 RFC4960 �
 - SACK（selective acknowledgement）機制
 - Path MTU Discovery
 - Ordered/Unordered 傳輸機制
-- SCTP API
 
 本篇文章會依據上面列出的特點一一做介紹。
 
@@ -54,8 +53,24 @@ SCTP multi-streaming 的特性可以大大的提高傳輸速率，在端點之�
 
 ### Path MTU Discovery
 
+MTU（傳輸單元最大值）代表一個裝置可以接受的最大資料封包的大小，如果超過 MTU 限制，那個封包會被切分成多個 segment，等到接收端收到這些被拆分的段落時再進行重組。
+而 SCTP 支援 Path MTU discovery 的功能，這樣就可以確保封包在經過 IP layer 時不被分割。
+
+![image](https://user-images.githubusercontent.com/42661015/181504548-b4c10c2f-d6e7-47ff-9968-681125be14ca.png)
+> 圖片出處：https://techhub.hpe.com/eginfolib/networking/docs/switches/5130ei/5200-3942_l3-ip-svcs_cg/content/483572500.htm
+
+上圖為傳統的 MTU discovery 流程圖，相比 TCP 協定，由於 SCTP 還具有 Multi-homing 的特性，在經過每一個 path 時都會取得 PMTU，因此，SCTP 可以從所有蒐集到的 PMTU 選擇一個最小值作為 sMPTU，並且在 SCTP layer 就先行調整 data chunk 的大小再傳入 IP layer，這樣的做法也帶來了更大的傳輸率，因為在 IP layer 進行分割之後，若碰到封包的某一個部分遺失，那麼就會需要將整個 segment 進行重傳。
+
 ### Ordered/Unordered 傳輸機制
+
+SCTP 支援 Ordered 與 Unordered 的傳輸機制，比起前者，後者不需要依序傳輸，這很好的避免了 Head-of-line blocking 的問題。
+Head-of-line blocking 是指當一列的第一個封包在傳輸時受到阻礙，會導致整列的封包受到影響，這個狀況比較常出現在具有 buffering 機制的交換機、或是傳送端的傳輸順序錯亂。
+
+## 總結
+本篇文章簡單的介紹了 SCTP 協定，並且順帶講解了一些網路封包傳輸的概念和專有名詞，會特別介紹這個協定是因為在 EPC 中 MME 與 eNB（S1 interface）以及 5GC 中的 AMF 與 gNB（N2 interface）皆是使用 SCTP 協定進行傳輸。
+有意思的是 SCTP 除了電信領域外，幾乎沒有在其他地方被使用，背後的原因主要是 SCTP 比起 TCP 和 UDP 複雜，而且沒有被整合至 TCP/IP 當中，但我們日常使用手機上網時其實會以極高的頻率觸發 SCTP 訊息的傳輸，算是一個為大家默默付出不吭聲的網路協定（？）
 
 ## References
 - [SCTP 通訊協定簡介](https://applezulab.netdpi.net/network/sctp_introduction)
 - [Using wireshark in LTE, and 5G networks](https://www.youtube.com/watch?v=uNmcGNzJ2xc)
+- [什麽是 MTU(傳輸單元最大值)?](https://www.cloudflare.com/zh-tw/learning/network-layer/what-is-mtu/)
