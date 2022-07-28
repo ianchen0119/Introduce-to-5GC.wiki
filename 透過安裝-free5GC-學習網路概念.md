@@ -33,7 +33,20 @@ IP 位址是由 Internet Assigned Numbers Authority（IANA）分配各個國家�
 如果要驗證一個 IP 是否屬於這個網路下，我們可以將 IP 也轉為二進制，並且檢查兩者的前 27 的位元是否相同。
 換句話說，10.10.1.32/27 這個網路範圍內一個共有 2^5 - 2 個 IP 可供分配，需要扣除 2 的原因是要預留網路位址（5 個位元皆為 0）與廣播位址（5 個位元皆為 1）。
 ### NAT (Network Address Translation)
+前面有提到：
+- IPv4 的數量有限
+- 部分 IP 為私人網路專用
 
+那麼當私人網路的主機需要接入到網際網路該怎麼做呢？假設有 2 組子網路遮罩為 255.255.255.0 的子網路，在沒有 NAT 的情況下，對外的 router 需要保留 500 個外部 I，才能確保所有主機都可以連線至網際網路。
+為了解決 IP 數量有限的問題，網路位址轉換（NAT）被提出，功能是當 IP 封包通過防火牆或是 router 時，可以將來源或是目標 IP 改寫（外部網路與私人網路的轉換）：
+
+![image](https://user-images.githubusercontent.com/42661015/181429088-44237060-1f56-45c6-ab2d-97c3470ce4ae.png)
+> 上圖取自 [wikipedia](https://en.wikipedia.org/wiki/Network_address_translation)。
+
+- SNAT：當封包從內網主機送往 Router，帶有 NAT 功能的 Router 會將當前為內網 IP 的 Source IP 修改成內部持有的外部 IP。
+- DNAT：當封包從外部網路送回 Router，Router 會根據先前的紀錄將目前為外網 IP 的 Destination IP 轉換為內網 IP。
+
+如此一來，多台內部網路的主機就可以共用一或多個外部網路 IP 囉！
 
 ### 觀察路由表
 在 Linux 作業系統上，我們可以使用以下命令去觀察系統的 kernel routing table：
