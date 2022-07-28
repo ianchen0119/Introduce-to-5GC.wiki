@@ -78,3 +78,12 @@ done
 - `sudo ip link set "br-veth${i}" master free5gc-br` 設定 master 與 slave。
 - `sudo ip netns exec "${UPFNS}${i}" tcpdump -i any -w "${UPFNS}${i}.pcap" & sleep 1` 使用 `tcpdump` 錄製 UPF 的封包。
 - `sudo -E ip netns exec "${UPFNS}${i}" ./bin/upf -c "${CONF_DIR}/multiUPF/upfcfg${i}.yaml" & sleep 1` 於新建立的 namespace 下執行 upf。
+
+## 總結
+要了解核心網路是如何運作，除了閱讀原始程式碼，也可以觀察測試腳本甚至是每一個 NF 的設定檔，以本篇文章來說，我們透過觀察 `test_multiUPF` 腳本學習了 `ip-link` tool 的使用技巧，也了解到 free5GC 是利用這個方式讓基本的流程測試可以在同一台 host 上進行。
+
+## References
+- [free5GC](https://github.dev/free5gc/free5gc/blob/main/test/ngsetup.go)
+- [Linux man page](https://man7.org/linux/man-pages/man8/ip-link.8.html)
+- [[Linux] 內核虛擬Bridge, veth原理與實作 | Hands on Linux Kernel: bridge, veth
+](https://joehuang-pop.github.io/2020/04/26/Linux-%E5%85%A7%E6%A0%B8%E8%99%9B%E6%93%ACBridge-veth%E5%8E%9F%E7%90%86%E8%88%87%E5%AF%A6%E4%BD%9C-Hands-on-Linux-Kernel-bridge-veth/)
