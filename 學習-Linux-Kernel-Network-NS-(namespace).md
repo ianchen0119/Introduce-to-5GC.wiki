@@ -79,6 +79,32 @@ done
 - `sudo ip netns exec "${UPFNS}${i}" tcpdump -i any -w "${UPFNS}${i}.pcap" & sleep 1` 使用 `tcpdump` 錄製 UPF 的封包。
 - `sudo -E ip netns exec "${UPFNS}${i}" ./bin/upf -c "${CONF_DIR}/multiUPF/upfcfg${i}.yaml" & sleep 1` 於新建立的 namespace 下執行 upf。
 
+## 相關專案介紹：netns5g
+
+前陣子在 review `free5gc 專案`的 [Issue](https://github.com/free5gc/free5gc/issues/376) 時，看到了有一位熱心的貢獻者參考了測試腳本中 Linux NS 的應用，開發了一套專案可以讓我們在同一台 Host 執行 free5GC 與 UERANSIM。
+netns5g 在使用上也非常簡單，首先將專案 clone 到本地端：
+```
+git clone https://github.com/konradkar2/netns5g.git
+```
+接著執行兩份腳本：
+```
+# 環境設定
+sudo ./env-init.sh
+# 部署 free5GC
+sudo ./deploy.sh
+```
+部署核心網路後，我們將 UERANSIM 在剛剛建立好的 network namespace 上啟動：
+```
+sudo ip netns exec gnb <UERANSIM gNB executable> -c ./config/free5gc-gnb.yaml
+sudo ip netns exec ue <UERANSIM ue executable> -c ./config/free5gc-ue.yaml
+```
+- `<UERANSIM gNB executable>` 與 `<UERANSIM ue executable>` 請帶上編譯後的執行檔案路徑。
+
+最後，等到 GTP-U Tunnel 建立完成，我們就可以透過核心網路連線至 Internet 了！
+```
+sudo ip netns exec ue ping 10.0.130.1 -I uesimtun0
+```
+
 ## 總結
 要了解核心網路是如何運作，除了閱讀原始程式碼，也可以觀察測試腳本甚至是每一個 NF 的設定檔，以本篇文章來說，我們透過觀察 `test_multiUPF` 腳本學習了 `ip-link` tool 的使用技巧，也了解到 free5GC 是利用這個方式讓基本的流程測試可以在同一台 host 上進行。
 
