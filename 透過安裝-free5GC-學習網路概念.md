@@ -99,12 +99,19 @@ Linux kernel 提供了網路封包的過濾機制（netfilter），可以利用 
 ![image](https://user-images.githubusercontent.com/42661015/181439014-576d4d2b-3ac3-430c-8e31-4b988ba750c4.png)
 > 上圖取自 https://medium.com/@ebuschini/iptables-and-docker-95e2496f0b45
 
-以本篇文章最初提到的指令：
+參考上圖，iptables 有 5 個 chain 和 4 個 table，它們分別是：
+- Chain: PREROUTING, INPUT, FORWARD, OUTPUT, POSTROUTING
+- Table: filter, nat, mangle, raw
+  - 優先級：raw > mangle > nat > filter
+
+而我們使用到的是 nat 的功能，以本篇文章最初提到的指令：
 ```
 sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
 ```
 來看，它其實就是新增了一個 SNAT（MASQUERADE）規則，使 UE 送來的封包可以透過核心網路進行轉送（參考上圖 POSTROUTING 的部分），轉送的過程中會修改 UE 的 Source IP。
 而 `sudo systemctl stop ufw` 則是關閉防火牆以避免轉送的過程中受到干擾。
+
+> 作者的話：對 iptables 有興趣的話推薦看看這篇[文章](https://lyt0112.pixnet.net/blog/post/319947973-iptables%E5%9B%9B%E5%80%8B%E8%A1%A8%E8%88%87%E4%BA%94%E5%80%8B%E9%8F%88%E9%96%93%E7%9A%84%E9%97%9C%E4%BF%82)，它對每一個 Chain 和 Table 的使用說明還蠻清楚的～
 
 ## 總結
 本篇文章大致解釋了為何每次在啟動 free5GC 時都需要下達那些命令，實際上，`route` 以及 `iptables` 都是相當複雜的網路工具，實在很難用短短的一篇文章涵蓋這麼多內容！
