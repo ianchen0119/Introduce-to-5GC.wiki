@@ -93,6 +93,9 @@
 
 
 ## 關於作者
+
+<img src="https://user-images.githubusercontent.com/42661015/183124128-e20bb4b4-5de9-4a23-9f35-15f05d343e6d.jpeg" width=500 />
+
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/)
 - Google DSC Lead @NCTU 2021
 - 超愛寫文章：[[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)、[Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
