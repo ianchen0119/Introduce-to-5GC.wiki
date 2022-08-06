@@ -157,11 +157,11 @@ affinity: {}
 使用 `helm install` 命令，Helm 會幫我們部署專案描述的資源並且在 Kubernetes 上執行：
 ```
 $ cd <YOUR_PROJECT>
-$ helm install <RELEASE_NAME> <PATH>
+$ helm install <RELEASE_NAME> .
 ```
 部署完畢後，使用 `helm list` 可以查詢當前已部署的專案。
 
-#### 2. 其他操作
+#### 2. 其他基礎操作
 
 解除安裝已部署的資源：
 ```
@@ -170,10 +170,51 @@ $ helm uninstall <RELEASE_NAME>
 
 檢查 Chart 的語法是否正確：
 ```
+$ cd <YOUR_PROJECT>
 $ helm lint .
 ```
 
+更新已部署的 Helm 專案：
+```
+$ cd <YOUR_PROJECT>
+$ helm upgrade <RELEASE_NAME> .
+```
 
+#### 3. 管理 Helm 專案
+
+Docker 能夠讓我們發布自己的 Image 到 Repository，同理，Helm 也提供了 repository 讓我們可以自由的拉取、發佈 Helm 專案供其他人使用。
+使用 `helm package` 可以將 Helm Chart 打包：
+```
+$ cd <YOUR_PROJECT>
+$ helm package <PACKAGE_NAME>
+```
+
+將 Helm Chart 打包後，使用 `helm repo index` 產生 index.yaml：
+```
+$ cd <YOUR_PROJECT>
+$ helm repo index --url <GITHUB_REPO> .
+```
+輸入以上指令後，會產出一個 `index.yaml` 檔案，這時就可以將整個專案資料夾 push 至 GitHub 上了！
+```
+$ cd <YOUR_PROJECT>
+$ git init
+$ git remote add origin <GITHUB_REPO>
+$ git commit -a -m "init commit"
+$ git push origin master
+```
+完成這一步驟後，其他人可以透過以下方式存取到你的 Helm Chart：
+```
+$ helm repo add <REPO_NAME> <GITHUB_REPO>
+```
+如果需要查詢本機有哪些 Repository，或是查詢某個 Repo 包含了哪些 Chart，可以這麼做：
+```
+# 查詢本機的 repository
+$ helm repo list
+# 查詢某個 Repo 包含了哪些 Chart
+$ helm search <REPO_NAME>
+# 拉取最新的 repo
+$ helm repo update
+```
 ## 部署 free5GC
 筆者用了數篇文章介紹 Kubernetes 與 Docker Container 技術，其實就是為了將 free5GC 部署至 Kubernetes 上鋪程。
 本篇文章使用 [towards5gs-helm](https://github.com/Orange-OpenSource/towards5gs-helm) 專案部署 free5GC，該專案已經為我們準備好所有 NF 的 Chart，甚至
