@@ -1,7 +1,8 @@
 
 ![](https://user-images.githubusercontent.com/42661015/176919038-2b7fc344-203f-4abb-a0c2-7fea088defd2.png)
 
-
+> **INFO**
+> 本系列文為 IThome 鐵人賽第十三屆參賽作品：[5G 核心網路與雲原生開發之亂彈阿翔 系列文](https://ithelp.ithome.com.tw/users/20110850/ironman/4961)的初稿。
 
 本系列文介紹 5GS 的概念與部分實作，核心網路的實作部分使用開放原始程式碼專案 free5GC 結合 container 技術進行解說。
 本系列文預計探討以下主題：
