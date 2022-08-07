@@ -81,14 +81,14 @@
 - [安裝 free5GC 也能學習網路概念！](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%AE%89%E8%A3%9D-free5GC-%E4%B9%9F%E8%83%BD%E5%AD%B8%E7%BF%92%E7%B6%B2%E8%B7%AF%E6%A6%82%E5%BF%B5%EF%BC%81)
 - [學習 Linux Kernel Network NS (namespace)](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%AD%B8%E7%BF%92-Linux-Kernel-Network-NS-(namespace))
 - [5G NF 通用架構](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5G-NF-%E9%80%9A%E7%94%A8%E8%BB%9F%E9%AB%94%E6%9E%B6%E6%A7%8B)
-- [GO-UPF](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-Go-UPF)
-- [gtp5g](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
-- [DevOps in 5GC](https://github.com/ianchen0119/Introduce-to-5GC/wiki/DevOps-in-5GC)
+- [GO-UPF 原始程式碼解說](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-Go-UPF)
+- [gtp5g 原始程式碼解說](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%5BTrace-Code%5D-gtp5g)
+- [5G 核心網路與 DevOps](https://github.com/ianchen0119/Introduce-to-5GC/wiki/DevOps-in-5GC)
 - [使用 Docker 建構容器](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BD%BF%E7%94%A8-Docker-%E5%BB%BA%E6%A7%8B%E5%AE%B9%E5%99%A8)
 - [Docker Network 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Docker-network-%E4%BB%8B%E7%B4%B9)
 - [使用 free5GC-compose 進行測試](https://github.com/ianchen0119/Introduce-to-5GC/wiki/free5gc-compose)
-- [ULCL 實作](https://github.com/ianchen0119/Introduce-to-5GC/wiki/ULCL-%E5%AF%A6%E4%BD%9C)
-- [Alert system design in 5GC](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Alert-system-design-in-5GC)
+- [使用 free5gc-compose 模擬 ULCL 拓墣](https://github.com/ianchen0119/Introduce-to-5GC/wiki/ULCL-%E5%AF%A6%E4%BD%9C)
+- [使用 Prometheus 結合 free5GC 實作告警系統](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Alert-system-design-in-5GC)
 - [為什麼需要 Kubernetes？](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81-Kubernetes%EF%BC%9F)
 - [什麼是 Kubernetes？](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BB%80%E9%BA%BC%E6%98%AF-Kubernetes%EF%BC%9F)
 - [使用 Helm 管理 Kubernetes 資源](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BD%BF%E7%94%A8-Helm-%E7%AE%A1%E7%90%86-Kubernetes-%E8%B3%87%E6%BA%90)
@@ -103,6 +103,6 @@
 - 超愛寫文章：[[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)、[Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
 - COSCUP 2021 IT Team lead
 - 曾在 SITCON、COSCUP、GDG DevFest、六角學院 擔任講者
-- 寫 PHP 入門，莫名其妙摸了好多技術，但又是什麼都不熟的軟體工程師 QQ
+- 寫 PHP 入門，莫名其妙摸了好多技術，但是什麼都不熟的軟體工程師 QQ
 
 文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com`。
