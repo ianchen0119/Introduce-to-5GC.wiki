@@ -1,9 +1,20 @@
-> TS 123 501 V15.3.0 Section 6.2 介紹每一個 NF 的用途。
-
 ![](https://i.imgur.com/FbfV0UN.png)
 > ref: TS 123 501 V15.3.0
 
-本篇文章僅列出 free5GC (stage 3) 實作的 Network Functions。
+上圖為 5G 核心網路的架構圖，參考該架構圖我們可以發現一些細節：
+
+1\. 除了 N1、N2、N3、N4、N6 與 N9，每一個 Network Function 都使用 SBI 溝通。
+
+2\. 這些不經由 SBI 的 Reference Points，分別使用了以下協定進行資料的傳輸：
+
+- N1 使用 NAS Protocol，NAS（Non-access stratum）的訊息並非像是圖片中直接連上核心網路，而是會送往 RAN 後由 RAN 進行轉發（NAS 也就是非直接接入的意思）。
+- N2 使用 NGAP Protocol。
+- N3 與 N9 使用 GTP-I Protocol。
+- N4 使用 PFCP Protocol。
+
+## Network Functions 介紹
+
+3GPP 將 5G 核心網路根據不同的功能拆分出多個 Network Function（網路功能），本文會簡單的帶大家認識一些常見的 Network Function（以 free5GC 有實作的為主）。
 
 ### Access and Mobility Management Function (AMF)
 AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計中，MME 需要負責更多 Control Plane 的處理。
