@@ -227,6 +227,37 @@ $ helm repo update
 - 安裝 kubectl
 - 安裝 helm
 
+### 安裝與部署 towards5gs-helm
+> 本節參考並修改自 [Deploying 5G core network with Free5GC, Kubernetes and Helm
+](https://medium.com/rahasak/deploying-5g-core-network-with-free5gc-kubernets-and-helm-charts-29741cea3922)。
+
+在取得 Helm repo 之前，我們先為待會的實驗環境建立一個 Kubernetes namespace：
+```
+$ kubectl create namespace free5gc
+```
+接著，使用 `helm repo add` 取得 towards5gs-helm：
+```
+$ helm repo add towards5gs 'https://raw.githubusercontent.com/Orange-OpenSource/towards5gs-helm/main/repo/'
+$ helm repo update
+```
+取得 towards5gs-helm 後，我們將它部署至 Kubernetes 的 free5gc namespace 上：
+```
+$ helm install -n free5gc install free5gc-deploy towards5gs/free5gc
+```
+等到上面提到的命令由 Helm 處理完畢，我們就可以看到 Network Functions 以 Pod 的形式運作在 Kubernetes 上：
+```
+$ kubectl get pods -n free5gc
+```
+### 新增訂閱用戶
+```
+$ kubectl get svc -n free5gc
+```
+Webconsole 同樣以 Pod 的形式運作在 Kubernetes 上，為了能夠註冊訂閱用戶，我們需要讓本機能夠存取到 Webconsole：
+```
+$ kubectl port-forward --namespace free5gc svc/webui-service 5000:5000
+```
+完成這一步驟後，我們只要打開瀏覽器並輸入 `localhost:5000` 就能夠訪問 webconsole 了！
+
 ## References
 - [Deploying 5G core network with Free5GC, Kubernetes and Helm
 ](https://medium.com/rahasak/deploying-5g-core-network-with-free5gc-kubernets-and-helm-charts-29741cea3922)
