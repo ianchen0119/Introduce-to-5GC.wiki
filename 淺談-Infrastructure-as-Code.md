@@ -171,7 +171,7 @@ $ terraform apply
 
 ## 總結
 本篇文章簡單介紹了 IaC 的概念以及 Terraform 的使用方法，內容涵蓋了 IaC 大部分的觀念與實作，但如果讀者想要部署一個比較複雜的架構，那麼可能要把[變數](https://ithelp.ithome.com.tw/articles/10235550)也加入到組態設定檔案之中。
-如果筆者之後有學到 Terraform 的進階技巧，我會再找時間把內容補上。
+如果筆者之後有機會碰到 Terraform 的進階技巧（像是 [TerraSpace](https://terraspace.cloud/) 之類的），我會再找時間把內容補上。
 
 ## References
 - [What is Infrastructure as Code with Terraform?](https://learn.hashicorp.com/tutorials/terraform/infrastructure-as-code)
