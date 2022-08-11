@@ -92,7 +92,7 @@
 - [為什麼需要 Kubernetes？](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81-Kubernetes%EF%BC%9F)
 - [什麼是 Kubernetes？](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BB%80%E9%BA%BC%E6%98%AF-Kubernetes%EF%BC%9F)
 - [使用 Helm 管理 Kubernetes 資源](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BD%BF%E7%94%A8-Helm-%E7%AE%A1%E7%90%86-Kubernetes-%E8%B3%87%E6%BA%90)
-
+- [淺談 Infrastructure as Code](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E6%B7%BA%E8%AB%87-Infrastructure-as-Code)
 
 ## 關於作者
 
@@ -103,6 +103,6 @@
 - 超愛寫文章：[[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)、[Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
 - COSCUP 2021 IT Team lead
 - 曾在 SITCON、COSCUP、GDG DevFest、六角學院 擔任講者
-- 寫 PHP 入門，莫名其妙摸了好多技術，但是什麼都不熟的軟體工程師 QQ
+- 菜鳥軟體工程師
 
 文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com`。
