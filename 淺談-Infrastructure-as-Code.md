@@ -38,3 +38,17 @@ HashiCorp 的[官方網站](https://learn.hashicorp.com/tutorials/terraform/inst
 $ brew tap hashicorp/tap
 $ brew install hashicorp/tap/terraform
 ```
+
+執行完上述命令後，在終端機輸入 `terraform` 就能看到以下訊息：
+
+![image](https://user-images.githubusercontent.com/42661015/184102459-e655bd1f-cb7b-4463-921e-df110d006f89.png)
+
+如果相關訊息有正常顯示，那麼就代表 terraform 已經順利的安裝在你的個人環境上囉。
+
+> 補充：啟用自動補齊
+> Terraform 支援命令的自動補齊，使用者可以在終端機輸入以下命令啟用它：
+> ```
+> $ terraform -install-autocomplete
+> ```
+
+### 建置 Terraform 專案
