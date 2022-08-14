@@ -101,7 +101,9 @@
 
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/)
 - Google DSC Lead @NCTU 2021
-- 超愛寫文章：[[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)、[Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
+- 技術文章寫手：
+  - [[獲鐵人賽佳作肯定]微自幹的作業系統輕旅行](https://github.com/ianchen0119/AwesomeCS/wiki)
+  - [Deno 入門指南](https://ianchen0119.gitbook.io/deno/)
 - COSCUP 2021 IT Team lead
 - 曾在 SITCON、COSCUP、GDG DevFest、六角學院 擔任講者
 - 菜鳥軟體工程師
