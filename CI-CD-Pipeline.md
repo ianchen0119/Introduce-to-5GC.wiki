@@ -165,3 +165,21 @@ jobs:
 > 補充：
 > - 這個腳本在本地測試之前，必須確保主機已經安裝了 gtp5g。
 > - 實際放上 GitHub 上面使用時，需要將 runner 的環境從 `ubuntu-latest` 替換成我們自架的 Self-hosted runner。
+
+### 如何自架 GitHub Actions runner
+
+這部分可以參考官方提供的[文件](https://docs.github.com/en/actions/hosting-your-own-runners/about-self-hosted-runners)，其實 GitHub 已將把這一塊弄的非常完善，要在公有雲或是私有雲上建立一個 runner 不會花費超過 10 分鐘的時間。
+
+## 總結
+本文使用 Act 快速的撰寫了一個 free5GC 能用的 CI workflow，之後有任何的 pull request，我們只要請提交者更新 submodule hash 並且提交一份 PR 到 free5GC main repository，GitHub Actions 就可以幫我們驗證基本的功能性是否正確囉！
+
+但這份腳本其實也還有一些缺點，像是 ULCL 的測試項目就必須把 docker-compose 也整合進來才能測試，而商業使用上，我們可能還需要在新版本釋出時自動的將通過測試的程式部署到客戶端。
+這邊我們可以參考 Erricson 的實作方法：
+
+<img width="741" alt="image" src="https://user-images.githubusercontent.com/42661015/185791291-5cf480b4-3516-4d82-ac1a-2e2e1adafd98.png">
+
+簡單來說，Erricson 使用的 solution 多了部署與部署後的測試，新版本 release 會先經過 Acceptance tests，確認沒問題以後，可以使用任何你想得到的方式部署新版本的軟體到客戶端（之前提到的 Infrastructure as Code、Event Notify、GitOps 等方法），部署完成後再對客戶端的核心網路執行 Acceptance test，確保這次的軟體交付是沒有問題的。
+
+## References
+- [GitHub Actions Docs]((https://docs.github.com/en/actions/hosting-your-own-runners/about-self-hosted-runners))
+- [Network automation: the journey to zero-touch- A guide to automating and orchestrating 5G networks and services](#)
