@@ -95,6 +95,7 @@
 - [什麼是 Kubernetes？](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BB%80%E9%BA%BC%E6%98%AF-Kubernetes%EF%BC%9F)
 - [使用 Helm 管理 Kubernetes 資源](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BD%BF%E7%94%A8-Helm-%E7%AE%A1%E7%90%86-Kubernetes-%E8%B3%87%E6%BA%90)
 - [淺談 Infrastructure as Code](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E6%B7%BA%E8%AB%87-Infrastructure-as-Code)
+- [為 free5GC 導入 CI workflow](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CI-CD-Pipeline)
 
 ## 關於作者
 
