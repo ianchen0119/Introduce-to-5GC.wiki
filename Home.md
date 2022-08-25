@@ -96,7 +96,7 @@
 - [使用 Helm 管理 Kubernetes 資源](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E4%BD%BF%E7%94%A8-Helm-%E7%AE%A1%E7%90%86-Kubernetes-%E8%B3%87%E6%BA%90)
 - [淺談 Infrastructure as Code](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E6%B7%BA%E8%AB%87-Infrastructure-as-Code)
 - [為 free5GC 導入 CI workflow](https://github.com/ianchen0119/Introduce-to-5GC/wiki/CI-CD-Pipeline)
-
+- [軟體設計雜談](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E8%BB%9F%E9%AB%94%E8%A8%AD%E8%A8%88%E9%9B%9C%E8%AB%87)
 ## 關於作者
 
 <img src="https://user-images.githubusercontent.com/42661015/183124128-e20bb4b4-5de9-4a23-9f35-15f05d343e6d.jpeg" width=500 />
