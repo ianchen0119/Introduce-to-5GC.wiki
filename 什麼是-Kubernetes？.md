@@ -84,6 +84,13 @@ kubectl get namespace
 kubectl config set-context -current -namespace=ian
 ```
 
+### Pod 資源管理
+
+- Request 代表請求的最小資源
+- Limit 代表最大上限
+
+如果一個 pod 要求 500m CPU，並且主機有 2 CPU，那麼這一個 pod 可以獲得 2 CPU 的硬體資源
+
 ### 補充二：Labels & Selector
 
 Labels 是一對可辨識的 key/value 形式的標籤，像是：
