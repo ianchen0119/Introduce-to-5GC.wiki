@@ -181,32 +181,22 @@ spec:
 
 ## Deployment
 
-[K8s中的resource object(一) - Pod、Deployment](https://ithelp.ithome.com.tw/articles/10235286)
+- 部屬多個 Pod 的方式
 
-```yaml=
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx
-  labels:
-    app: nginx
-spec:
-  replicas: 4
-  selector:
-    matchLabels:
-      app: nginx
-  strategy: {}
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
+### 新增 Deployment
 
+```
+kubectl run web-depl --image="<image>" --replicas=2 --labels="ver=1, app=web, env=production"
+```
+
+### 移除 Deployment
+
+```
+kubectl delete deployment --all
+```
+或是使用 selector:
+```
+kubectl delete deployment --selector="<cond>"
 ```
 
 ## Ingress
