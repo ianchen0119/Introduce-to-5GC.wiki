@@ -173,12 +173,16 @@ jobs:
 ## 總結
 本文使用 Act 快速的撰寫了一個 free5GC 能用的 CI workflow，之後有任何的 pull request，我們只要請提交者更新 submodule hash 並且提交一份 PR 到 free5GC main repository，GitHub Actions 就可以幫我們驗證基本的功能性是否正確囉！
 
-但這份腳本其實也還有一些缺點，像是 ULCL 的測試項目就必須把 docker-compose 也整合進來才能測試，而商業使用上，我們可能還需要在新版本釋出時自動的將通過測試的程式部署到客戶端。
+但這份腳本其實也還有一些缺點，像是 Non3gpp 的測試項目受限於 container 與 sandbox 的環境無法正常運作。此外，對於商業使用上，我們可能還需要在新版本釋出時自動的將通過測試的程式部署到客戶端。
 這邊我們可以參考 Erricson 的實作方法：
 
 <img width="741" alt="image" src="https://user-images.githubusercontent.com/42661015/185791291-5cf480b4-3516-4d82-ac1a-2e2e1adafd98.png">
 
 簡單來說，Erricson 使用的 solution 多了部署與部署後的測試，新版本 release 會先經過 Acceptance tests，確認沒問題以後，可以使用任何你想得到的方式部署新版本的軟體到客戶端（之前提到的 Infrastructure as Code、Event Notify、GitOps 等方法），部署完成後再對客戶端的核心網路執行 Acceptance test，確保這次的軟體交付是沒有問題的。
+
+目前這份 CI workflow 已經整合到 free5GC 專案內，有興趣的朋友可以參考：
+- [Test result](https://github.com/free5gc/free5gc/runs/7949941247?check_suite_focus=true)
+- [[Merged] pull request](https://github.com/free5gc/free5gc/pull/385)
 
 ## References
 - [GitHub Actions Docs]((https://docs.github.com/en/actions/hosting-your-own-runners/about-self-hosted-runners))
