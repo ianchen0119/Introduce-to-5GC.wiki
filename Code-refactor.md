@@ -88,7 +88,13 @@ func NewTransaction() {
 
 #### 1. 繼續使用 mutex lock，但是設計一個 worker pool 去限制 goroutine 的數量
 
+![image](https://user-images.githubusercontent.com/42661015/187082469-2e20d94b-6369-42c8-9875-89863182db15.png)
+> - [圖片來源](https://www.vivasoftltd.com/worker-pool-in-golang)
+
 #### 2. 不要使用 goroutine，把新增這個 transaction 交給一個 goroutine 來執行
+
+<img width="861" alt="image" src="https://user-images.githubusercontent.com/42661015/187082672-7bb930f3-0de3-483a-a13b-acf84c10dd9e.png">
+
 
 ### 案例二：套件過於龐大，將它拆分後產生模組之間的循環依賴
 
