@@ -90,4 +90,52 @@ func NewTransaction() {
 
 #### 2. 不要使用 goroutine，把新增這個 transaction 交給一個 goroutine 來執行
 
-### 案例二：模組過於龐大，將它拆分後又產生循環依賴
+### 案例二：套件過於龐大，將它拆分後產生模組之間的循環依賴
+
+
+#### 解法：使用 interface 抽象多個 API
+
+```go
+package main
+
+import "fmt"
+
+type Server interface {
+	Handler
+	Sender
+}
+
+type Handler interface {
+	HandleMsg() error
+}
+
+type Sender interface {
+	SendMsg() error
+}
+
+type pfcpServer struct {
+}
+
+var _ Server = (*pfcpServer)(nil)
+
+func NewPfcpServer() *pfcpServer {
+	return &pfcpServer{}
+}
+
+func (s *pfcpServer) HandleMsg() error {
+	fmt.Println("Handling msg...")
+	return nil
+}
+
+func (s *pfcpServer) SendMsg() error {
+	fmt.Println("Sending msg...")
+	return nil
+}
+
+func main() {
+	server := NewPfcpServer()
+	server.SendMsg()
+	server.HandleMsg()
+}
+
+```
