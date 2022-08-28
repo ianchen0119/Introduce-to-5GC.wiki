@@ -89,3 +89,5 @@ func NewTransaction() {
 #### 1. 繼續使用 mutex lock，但是設計一個 worker pool 去限制 goroutine 的數量
 
 #### 2. 不要使用 goroutine，把新增這個 transaction 交給一個 goroutine 來執行
+
+### 案例二：模組過於龐大，將它拆分後又產生循環依賴
