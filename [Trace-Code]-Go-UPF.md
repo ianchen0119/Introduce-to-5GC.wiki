@@ -5,7 +5,9 @@ UPF、AMF、SMF 是整個核心網路最為重要的 NFs，UPF 負責了所有 U
 UPF 一共有 N3、N4、N6、N9 四個 Interface，它們的作用分別是：
 - N3 用於建立與 RAN 之間的聯繫，任何上下行封包都會經過 N3 (Based on GTP protocol)。
 - N4 用來負責與 SMF 溝通，任何與 PDU Session、QoS 有關的東西都由 SMF 建立 PFCP Procedure 告訴 UPF（N4 is Based on PFCP protocol）。
-- N6 用來將封包傳送給 Public Data Network，也就是外部網路。
+- N6 用來將封包傳送給 Public Data Network（外部網路）：
+  - 當 UPF 收到來自 N3/N9 的 GTP 封包時，它會將封包進行解封裝與 SNAT 再轉發到外部網路。
+  - 當 UPF 收到來自外部網路的 IP 封包，它需要將封包的目標 IP 轉換回正確的 UE IP。
 - N9 用於連結其他 UPF，供 [ULCL](https://www.free5gc.org/installations/stage-3-smf-config/) 的場景使用。
 ## Packet processing flow
 
@@ -36,6 +38,8 @@ The SEID uniquely identifies a PFCP session at an IP address of a PFCP entity. T
 <img width="733" alt="image" src="https://user-images.githubusercontent.com/42661015/178142763-609899dc-23b7-45fb-bb79-86c98d4eb131.png">
 
 > 架構圖取自：https://github.com/khirono/aps-upf-doc
+
+本篇文章探討的是 UPF 的 control-plane，它負責處理來自 SMF 的控制訊號，並且轉換為 data-plane 模組看得懂的 flow rule（概念有點像是 SDN）。
 
 透過先前的“5G NF 通用框架”章節的內容，我們可以快速的鎖定 Network Function 中不同功能分別實作在何處，GO-UPF 由 5 個子模組所組成：
 
