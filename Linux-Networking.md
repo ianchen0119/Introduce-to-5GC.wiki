@@ -17,4 +17,34 @@ Control plane 的部分就像是之前介紹的那樣，有各式各樣的網路
 
 ![linux_net](https://user-images.githubusercontent.com/42661015/188310599-fdf9d733-4829-4dd6-87f1-3ed2bb5bce0b.png)
 
+- nic 也就是我們常見的網卡，這邊的網卡可以是實體網卡，也可以是虛擬網卡。
+- kernel module 是經過編譯的可執行檔案，我們可以使用 `insmod` 或是 `modprobe` 將模組載入到 kernel，free5gc 的 gtp5g 專案（Data plane of UPF）就屬於 kernel module。
+- device driver 是硬體的驅動程式，它可以作為一個靜態檔案存在於 kernel，也可以像 kernel module 一樣，在作業系統運作時動態的載入模組。
+- networking subsystem 包含常見的 tc（traffic control）和 netfilter，細節會在後面補充。
+- xdp 是一項可以提高系統吞吐量的技術，細節同樣會在稍後補充。
+
+### traffic control
+
+Traffic control 包含了幾個重要的功能：
+- SHAPING，控制輸出的傳送效率，可以用來改善 traffic burst 的問題。
+- SCHEDULING，為每個 packets transmission 排程，保證某些資料流的頻寬。
+- POLICING，與 shaping 類似，不過它只會在 ingress 上執行。
+- DROPPING，丟棄 ingress 或是 egress 的封包。
+
+簡單來說，tc 的這些功能是透過 filter + queuing disciplines（qdisc）組成的：
+
+<img width="272" alt="image" src="https://user-images.githubusercontent.com/42661015/188312367-ffaad6e9-7f1b-4476-9b3d-e36daa894e42.png">
+
+> 圖片來源：https://www.cnblogs.com/charlieroro/p/13993695.html
+
+上圖是一個最基本的 queuing disciplines：pfifo，我們可以看到它由多個 queue 所組成：
+- queue 是有優先權之分的（排序為從左至右）
+- 將封包放到 queue 的動作稱為 **enqueue**，將封包從 queue 取出為 **dequeue**。
+- 永遠從優先權較高的 queue 取出封包
+
+而 filter 則是決定哪些封包能夠被放入 queue，而 filter 有多個[種類](https://man7.org/linux/man-pages/man8/tc.8.html#filters)可供使用者挑選。
+
+
+
+
 
