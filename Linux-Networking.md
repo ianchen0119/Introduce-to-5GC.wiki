@@ -33,7 +33,7 @@ Traffic control 包含了幾個重要的功能：
 
 簡單來說，tc 的這些功能是透過 filter + queuing disciplines（qdisc）組成的：
 
-<img width="272" alt="image" src="https://user-images.githubusercontent.com/42661015/188312367-ffaad6e9-7f1b-4476-9b3d-e36daa894e42.png">
+![](https://user-images.githubusercontent.com/42661015/188312367-ffaad6e9-7f1b-4476-9b3d-e36daa894e42.png)
 
 > 圖片來源：https://www.cnblogs.com/charlieroro/p/13993695.html
 
@@ -44,7 +44,19 @@ Traffic control 包含了幾個重要的功能：
 
 而 filter 則是決定哪些封包能夠被放入 queue，而 filter 有多個[種類](https://man7.org/linux/man-pages/man8/tc.8.html#filters)可供使用者挑選。
 
+### eBPF
 
+在談 eBPF 之前，我們需要來聊聊 BPF（Berkeley Packet Filter）這項技術，BPF 最初由 berkeley 提出，是一項用於過濾封包的機制。
+雖著 Linux kernel 的演進，BPF 被採納到核心中並且逐步擴充為 eBPF（Extended BPF），成為 Linux kernel 內建的內部行為分析工具，功能包含：
+- 動態追蹤
+- 靜態追蹤
+- 效能分析
+
+![](https://user-images.githubusercontent.com/42661015/188312935-f8e7162e-d789-48a5-be03-9249bf29e25c.png)
+
+### XDP
+
+![](https://user-images.githubusercontent.com/42661015/188312961-0f199801-9e61-4209-9ff2-6bf6bbcd20fd.png)
 
 
 
