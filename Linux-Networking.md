@@ -12,3 +12,9 @@ Control plane 的部分就像是之前介紹的那樣，有各式各樣的網路
 - networking subsystem (tc, netfilter, etc)
 - kernel module
 - socket
+
+## 進入正題
+
+![linux_net](https://user-images.githubusercontent.com/42661015/188310599-fdf9d733-4829-4dd6-87f1-3ed2bb5bce0b.png)
+
+
