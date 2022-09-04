@@ -54,9 +54,13 @@ Traffic control 包含了幾個重要的功能：
 
 ![](https://user-images.githubusercontent.com/42661015/188312935-f8e7162e-d789-48a5-be03-9249bf29e25c.png)
 
+> 圖片來源：https://speakerdeck.com/johnlin/ebpf-based-container-networking
+
 ### XDP
 
 ![](https://user-images.githubusercontent.com/42661015/188312961-0f199801-9e61-4209-9ff2-6bf6bbcd20fd.png)
+
+> 圖片來源：https://sematext.com/blog/ebpf-and-xdp-for-processing-packets-at-bare-metal-speed/
 
 XDP（eXpress Data Path）是以 eBPF 為基礎的高性能、可編程的網路路徑技術，它可以讓網路封包在不經過作業系統的 networking stack 的情況下完成封包的處理（轉發或是丟棄），它常見於：
 - 建立可以抵抗 DDOS 的防火牆工具
