@@ -2,35 +2,32 @@
 
 ## 1. Introduce to device
 
-In the Linux kernel, if we want to access or manipulate the connected devices, we must install the device driver in advance.
+在 Linux kernel 中，如果需要存取、操作裝置，必須事先安裝裝置的驅動程式（device driver）。
 
 ![](https://i.imgur.com/tlWvSfe.png)
 
-
-Refer to the picture above, we can find that Linux divided all the devices into 2 types:
+參考上圖，我們不難發現 Linux 將裝置分成了兩大類，分別是：
 - Block Devices
 - Character Devices
 
 ## 2. Types of Devices
 
-we have already mentioned above, Linux has two major types of devices: Block Devices and Character Devices.
+在上面我們已經提到，Linux 將裝置分成了兩大類：`Block Devices` 以及 `Character Devices`。
 
 ### 2.1 Block Devices
 
-The difference in data transmission between Block devices and Character devices is that Block devices use the fixed-length data frame for transmission and the latter use the non-fixed length data frame.
-As for their operation methods of them, it's the same in the user space.
+兩者最主要的差異在於 `Block Devices` 使用固定長度的方式傳輸資料，而 `Character devices` 可接受非固定長度的資料。
+對於兩者的操作方式，在 user space 並沒有差異。
 
 ### 2.2 Character Devices
 
-Character devices could be seen as a stream of bytes, it can be accessed just like a file;
-Therefore, the Character device driver needs to be responsible for the following operations at least:
-
+Character Devices 可以視為一個資料流，它可以像是檔案一樣被存取。因此，Character device driver 至少需要負責以下工作：
 - open
 - close
 - read
 - write
 
-In the special cases, it also needs to provide the operation method for ioctl, for the commonly used cases, it has: Text Console and the Serial Ports, those all belong to the streaming structure.
+對於某些特殊案例，它還需要提供 ioctl 操作，比較常見的場景是 text console 以及 serial ports，兩者皆屬於 streaming structure。
 
 2.3 Check the sample code!
 
@@ -58,15 +55,15 @@ module_exit(dev_drv_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Ian Chen");
 ```
-The sample code above is a very simple kernel module.
-when this module was loaded, It will print the information Initializing the module.
-Upon this module was unloaded, it will print the information Unloading the module.
+上方程式碼是一個非常簡易的 kernel module。
+當 kernel module 被載入後，它會印出 `Initializing the module` 訊息（需要使用 dmesg 工具查看）。
+反之，當 kernel module 被移除，它會印出 `Unloading the module`。
 
-- `module_init()` is used to register the initializer of the module.
-- `module_exit()` will wrap the driver clean-up code with cleanup_module() when used with rmmod when the driver is a module.
-- `MODULE_LICENSE()` is a macro that allows loadable kernel modules to declare their license to the world.
-- `MODULE_AUTHOR()` declares the module's author.
-- `pr_info()` would put the message in the system log, which specific path is `/var/log/messages`.
+- `module_init()` 用於註冊模組的 initializer。
+- `module_exit()` 當使用者使用 `rmmod` 移除模組，它會調用 `cleanup_module()` 將與模組相關的程式碼從 kernel space 清除。
+- `MODULE_LICENSE()` 是一個特別的巨集，它用來表示模組的 license。
+- `MODULE_AUTHOR()` 用於宣告模組的開發者。
+- `pr_info()` 會將訊息寫入系統的日誌當中，其路徑為 `/var/log/messages`。
 
 2.4 Compile the sample code
 
