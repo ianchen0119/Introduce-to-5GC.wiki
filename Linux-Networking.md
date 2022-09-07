@@ -56,6 +56,24 @@ Traffic control 包含了幾個重要的功能：
 
 > 圖片來源：https://speakerdeck.com/johnlin/ebpf-based-container-networking
 
+- 開發者能夠藉由 C 語言與 bpf 套件開發需要注入至 kernel space 的程式，在注入之前，原始碼必須經過 LLVM 編譯成 eBPF VM 能理解的 eBPF bytecode。
+- 待注入的 bytecode 都需要經過 Verifier 驗證，這麼做確保了程式的安全性。
+- 注入後的程式碼會與 kernel 的 hook 關聯，並且在特定情況（比如說：某個系統呼叫被調用時）下觸發程式。
+
+#### 與 user space 溝通
+eBPF 提供了一種特別的資料結構：map，讓我們可以在 user space 與 kernel space 存取它：
+```c
+struct bpf_map_def SEC("maps") stat_map = {
+	.type        = BPF_MAP_TYPE_ARRAY,
+	.key_size    = sizeof(__u32),
+	.value_size  = sizeof(struct datarec),
+	.max_entries = 10,
+};
+```
+
+參考上方程式碼，它宣告了 `BPF_MAP_TYPE_ARRAY` 類型的 map，key 的大小為 4 bytes，每個 value 能容下一個 datarec structure。
+`stat_map` 可容納 10 筆資料，超過以後便會出錯。
+
 ### XDP
 
 ![](https://user-images.githubusercontent.com/42661015/188312961-0f199801-9e61-4209-9ff2-6bf6bbcd20fd.png)
@@ -65,6 +83,10 @@ Traffic control 包含了幾個重要的功能：
 XDP（eXpress Data Path）是以 eBPF 為基礎的高性能、可編程的網路路徑技術，它可以讓網路封包在不經過作業系統的 networking stack 的情況下完成封包的處理（轉發或是丟棄），它常見於：
 - 建立可以抵抗 DDOS 的防火牆工具
 - 平衡負載器
-- 高性能路由器（也有人拿它開發 upf） 
+- 高性能路由器
+
+除此之外，也有開發者使用 xdp 技術開發 5G UPF 並且發表了論文：
+- [upf-bpf](https://github.com/navarrothiago/upf-bpf)
+- [An In-Kernel Solution Based on XDP for 5G UPF: Design, Prototype and Performance Evaluation](https://github.com/navarrothiago/upf-bpf/blob/master/docs/Paper___An_In_Kernel_Solution_Based_on_XDP__Design__Prototype_and_Performance_Evaluation.pdf)
 
 
