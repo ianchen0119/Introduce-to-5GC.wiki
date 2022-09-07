@@ -92,4 +92,11 @@ XDP（eXpress Data Path）是以 eBPF 為基礎的高性能、可編程的網路
 - [upf-bpf](https://github.com/navarrothiago/upf-bpf)
 - [An In-Kernel Solution Based on XDP for 5G UPF: Design, Prototype and Performance Evaluation](https://github.com/navarrothiago/upf-bpf/blob/master/docs/Paper___An_In_Kernel_Solution_Based_on_XDP__Design__Prototype_and_Performance_Evaluation.pdf)
 
+XDP 之所以能夠這麼快，最大的原因是：它能夠在作業系統分配 socket buffer 就將封包處理完畢（也可以理解是網路封包將不會經過系統的網路堆疊處理）：
+
+![](https://user-images.githubusercontent.com/42661015/188912989-625fbbe4-a5f7-4586-a5e7-5e5cd72fb827.png)
+
+上圖取自 Securing Linux with a Faster and Scalable Iptables，它比較了傳統 iptables 以及 bpf-iptables 之間的效能差異。
+雖然造成差異如此巨大的原因有很多（匹配演算法、連線追蹤實作），但最根本的原因仍離不開 kernel bypass。
+
 
