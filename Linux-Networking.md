@@ -15,7 +15,7 @@ Control plane 的部分就像是之前介紹的那樣，有各式各樣的網路
 
 ## 進入正題
 
-![linux_net](https://user-images.githubusercontent.com/42661015/188310599-fdf9d733-4829-4dd6-87f1-3ed2bb5bce0b.png)
+![linux_net](https://user-images.githubusercontent.com/42661015/188916087-7ff1076e-4877-45bb-8412-943c19479e08.png)
 
 - nic 也就是我們常見的網卡，這邊的網卡可以是實體網卡，也可以是虛擬網卡。
 - kernel module 是經過編譯的可執行檔案，我們可以使用 `insmod` 或是 `modprobe` 將模組載入到 kernel，free5gc 的 gtp5g 專案（Data plane of UPF）就屬於 kernel module。
