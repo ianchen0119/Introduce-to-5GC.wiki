@@ -99,4 +99,8 @@ XDP 之所以能夠這麼快，最大的原因是：它能夠在作業系統分�
 上圖取自 Securing Linux with a Faster and Scalable Iptables，它比較了傳統 iptables 以及 bpf-iptables 之間的效能差異。
 雖然造成差異如此巨大的原因有很多（匹配演算法、連線追蹤實作），但最根本的原因仍離不開 kernel bypass。
 
+因為這個優秀的效能表現，在 kubernetes 生態圈也能夠見到相關的應用：[Cilium](https://cilium.io/)：
 
+![image](https://user-images.githubusercontent.com/42661015/188914540-998d05b8-fb89-4a77-ad4c-5dbdd6757833.png)
+
+Cilium 可以直接取代 kube-proxy，接手原本由 kube-proxy 負責的：`均衡附載`、`封包路由`、`服務探索`...等工作。
