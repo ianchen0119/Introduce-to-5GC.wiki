@@ -81,8 +81,11 @@ struct bpf_map_def SEC("maps") stat_map = {
 > 圖片來源：https://sematext.com/blog/ebpf-and-xdp-for-processing-packets-at-bare-metal-speed/
 
 XDP（eXpress Data Path）是以 eBPF 為基礎的高性能、可編程的網路路徑技術，它可以讓網路封包在不經過作業系統的 networking stack 的情況下完成封包的處理（轉發或是丟棄），它常見於：
-- 建立可以抵抗 DDOS 的防火牆工具
+- 建立可以抵抗 DDOS 的防火牆工具：
+  - [bpf-iptables](https://github.com/mbertrone/bpf-iptables)
+  - 利用 ebpf 加速 iptables 的匹配效率：[eBPF技術實踐：高效能ACL](https://www.gushiciku.cn/pl/pBG2/zh-tw)
 - 平衡負載器
+  - 由臉書發展的 L4 load balancer：[katran](https://github.com/facebookincubator/katran)
 - 高性能路由器
 
 除此之外，也有開發者使用 xdp 技術開發 5G UPF 並且發表了論文：
