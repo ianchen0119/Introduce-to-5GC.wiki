@@ -67,7 +67,7 @@ MODULE_AUTHOR("Ian Chen");
 
 2.4 Compile the sample code
 
-Let's create the makefile for building your module automatically:
+使用 Make 可以幫助我們提高每次修改程式碼後的測試效率，Make 會根據我們自定義的 makefile 自動化的**編譯**原始程式碼：
 ```make
 KERNEL_DIR := /lib/modules/$(shell uname -r)/build
 
@@ -79,66 +79,61 @@ all:
 clean:
         make -C $(KERNEL_DIR) M=$(shell pwd) clean
 ```
-After the Makefile was created successfully, we can use the following command for generating your kernel module file sample.ko:
+建立 Makefile 後，我們使用以下命令即可產生 kernel module 的 kernel object 檔案 `sample.ko`：
 ```shell
 $ make all
 ```
-Once you changed the source code of the sample module, please remember to clean the kernel module file before re-compilation:
+當你修改了模組的原始程式碼，可以使用以下命令清除先前編譯產出的檔案：
 ```shell
 $ make clean
 ```
 ## 3. Network Device Driver Development
 
-The simplest way for the Network Device Driver development is to allocate the network device by invoking alloc_netdev() or alloc_etherdev and create the structure data net_device_ops for hook functions registration.
-Upon the device driver was loaded into the Linux kernel, the kernel can manipulate the network devices by invoking the hook functions, that you have written in the module file.
+開發一個  Network Device Driver development 最快的方式就是調用 `alloc_netdev()` 或是 `alloc_etherdev()` 讓 OS 分配一個 network device，並且建立 `net_device_ops` structure 註冊裝置的 hook functions。
 
-The fundamental network device operations include:
-
+當 device driver 載入到 Linux kernel，kernel 會根據不同的時機調用我們註冊的 hook function 操作 network device 的行為，基本的 network device operations 包含了：
 - `ndo_init()` is called once when a network device is registered.
 - `ndo_open()`  is called when a network device transitions to the up state.
 - `ndo_validate_addr()` is called for testing if the Media Access Control address is valid for the device.
 - `ndo_stop()` is called when a network device transitions to the down state.
 - `ndo_start_xmit()` is called when a packet needs to be transmitted.
-
     - NETDEV_TX_OK
     - NETDEV_TX_BUSY
-
 - `ndo_change_mtu()` is called when a user wants to change the Maximum Transfer Unit of a device.
 - `ndo_set_mac_address()` is called when the Media Access Control address needs to be changed.
-
-If this interface is not defined, the MAC address can not be changed.
+  If this interface is not defined, the MAC address can not be changed.
 
 ### 3.1 Dummy module
 
-The Dummy module was built in the Linux kernel by default, dummy interface can be used to create a virtual network environment for an end to end testing.
-For example, In the disconnected network environment, It only has a loopback address 127.0.0.1 that can be analyzed correctly, other IP addresses are not useable.
-Thus, the dummy interface was born for solving this kind of problem.
+Dummy module 內建於 Linux kernel，它可以用於建立虛擬的網路環境，讓開發者使用它進行端對端的測試。
+舉例來說，對於封閉的網路環境，主機僅有 loopback address `127.0.0.1` 可以用於分析，其餘的 IP 都是不可用的。
+因此，dummy interface 為了解決這個問題誕生了！
 
 3.1.1 Usage
 
-Use the following command to create the dummy interface nodelocaldns:
+使用下方的命令建立 dummy interface `nodelocaldns`：
 ```shell
 # ip link adds: add virtual link DEVICE specifies the physical device to act operate on. 
 $ sudo ip link add nodelocaldns type dummy
 ```
-The following commands are used to assign an IP Address to a specific interface nodelocaldns:
+以下命令會為 `nodelocaldns` 分配 IP：
 ```shell
 $ sudo ip addr add 168.254.10.10 dev nodelocaldns
 $ sudo ip addr add 10.20.0.10 dev nodelocaldns
 ```
-After we create the dummy interface successfully, Let's try to ping the IP address which is assigned to the nodelocaldns:
+當我們成功建立 dummy interface 並且為它分配 IP，我們就可以使用 ping 向它發送 icmp echo request：
 ```shell
 ping 10.20.0.10
 ```
-When the dummy interface is no longer needed, we can use the following command to delete it:
+當我們不再需要 dummy interface，可以使用以下命令移除它：
 ```shell
 $ sudo ip link delete nodelocaldns
 ```
 ### 3.1.2 Code Analysis
 
-The source code of the dummy module can be found in the Linux kernel.
+Dummy module 的原始程式碼可以在 Linux kernel 專案找到。
 
-In this chapter, we will go through the source code of the dummy module to understand how to develop a network device driver.
+在這個小節中，我們會藉由閱讀 Dummy module 的原始程式碼學習如何開發 network device driver：
 ```c
 module_init(dummy_init_module);
 module_exit(dummy_cleanup_module);
@@ -187,15 +182,14 @@ static void __exit dummy_cleanup_module(void)
 	rtnl_link_unregister(&dummy_link_ops);
 }
 ```
-- Line 9 & 28: using the semaphore to clear the race condition.
-- Line 14 & 27: Netlink mutex lock, which is used to protect the list of network devices.
-- Line 15: Register dummy_link_ops into rtnl_link.
-    - Rtnetlink allows the kernel's routing tables to be read and altered.
-    - Rtnetlink maintains the linked list of link_ops, each node can be identified by kind.
-    - netdev is just like a customer, it uses a member rtnl_link_ops to establish an association with dummy_link_ops.
-    - If any rtnl_link_ops has been deleted within the linked list, and the Linux kernel needs to process every module associated with this operation.
-
-- Line 19 - 22: Dummy module allows users to create several dummies at once:
+- Line 9 & 28：使用 semaphore 避免 race condition。
+- Line 14 & 27：Netlink mutex lock，用於保護 network devices 列表。
+- Line 15: 將 dummy_link_ops 註冊到 rtnl_link。
+    - Rtnetlink 允許 kernel's routing tables 被存取或是替換。
+    - Rtnetlink 維護了記載 link_ops 的 linked-list，其中的每一個節點可以使用 kind 識別。
+    - netdev 就像是 rtnl_link 的客戶，它使用 rtnl_link_ops 與 dummy_link_ops 建立關聯。
+    - 如果有任何 rtnl_link_ops 從 linked-list 被移除，Linux kernel 需要處理每一個與該操作有關連的模組。
+- Line 19 - 22: Dummy module 允許使用者一口起建立多個 dummies。
 ```c
 /* Number of dummy devices to be set up by this module. */
 module_param(numdummies, int, 0);
@@ -221,14 +215,11 @@ err:
     return err;
 }
 ```
-Using `alloc_netdev()` to allocate the resources for a network device.
+使用 `alloc_netdev()` 以分配 network device 需要使用的資源。
+當分配工作完成，調用 `register_netdevice()` 將 device 註冊到 kernel 之中。
 
-After Allocation succeeds, `register_netdevice()` will be invoked to register the device to the kernel.
-
-Moreover, it also lets dev_dummy create the association with dummy_link_ops.
-
-While we're at it, we have already understood how to allocate and register a network device into the kernel.
-Let's continue to trace the function pointers setup and validate:
+此外，它同時讓 dev_dummy 建立了 dummy_link_ops 的關聯。
+到這裡，我們已經大致了解如何分配並且註冊一個網路裝置到 Linux kernel 上，讓我們繼續追蹤 dummy 的 setup 與 validate 函式：
 ```c
 static void dummy_setup(struct net_device *dev)
 {
@@ -266,7 +257,7 @@ static int dummy_validate(struct nlattr *tb[], struct nlattr *data[],
 	}
 	return 0;
 }
-
+```
 dummy_setup() initialize the netdev_ops, dummy_ethtool_ops, and fill the ethernet-generic values.
 
 eth_hw_addr_random() is used to generate a random Ethernet address (MAC) to be used by a net device and set addr_assign_type so the state can be read by sysfs and be used by userspace.
@@ -274,7 +265,7 @@ eth_hw_addr_random() is used to generate a random Ethernet address (MAC) to be u
 IFLA_ADDRESS is the interface L2 address.
 
 Besides, In the dummy_setup() function, it register the dummy_netdev_ops as operations of netdevice:
-
+```c
 static const struct net_device_ops dummy_netdev_ops = {
 	.ndo_init		= dummy_dev_init,
 	.ndo_uninit		= dummy_dev_uninit,
@@ -285,9 +276,9 @@ static const struct net_device_ops dummy_netdev_ops = {
 	.ndo_get_stats64	= dummy_get_stats64,
 	.ndo_change_carrier	= dummy_change_carrier,
 };
-
+```
 net_device_ops structure illustrates all the operations that can be used when the network device run, worthy of a special mention is the dummy_xmit:
-
+```c
 static netdev_tx_t dummy_xmit(struct sk_buff *skb, struct net_device *dev)
 {
 	dev_lstats_add(dev, skb->len);
