@@ -13,14 +13,13 @@ NG-U, that use **GTP-U protocol**, connects the CU-UP to one or more UPF.
 - NGAP 能夠讓 3GPP access 與 non-3GPP access 與核心網路互動 (defined in 3GPP TS 38.413 specification)。
 - NGAP 依賴可靠的傳輸機制（NGAP 設計在 SCTP 協定上）
 - NGAP 與 S1AP 不同，後者並不允許 non-3GPP accesses。
-- N2 interface 提供了管理功能，舉例來說：NG Setup、Reset、Error Indication 以及 Load Balancing
-- NGAP supports Initial UE Context Setup functionality for establishment of an initial UE context at gNB
-- NGAP Provides the UE capability information to the AMF during UE capability exchange
-- It also support PDU Session Setup, modification, and release for user plane resources
-- Paging over NGAP, providing the functionality to page UE within 5GC
-- NGAP allows Trace of active UEs.
-- UE location reporting and positioning protocol support.
-- NGAP supports Warning message transmission for emergency services
+- N2 interface 提供了管理功能，舉例來說：NG Setup、Reset、Error Indication 以及 Load Balancing。
+- NGAP 支援 Initial UE Context Setup，使 gNB 建立 initial UE context（UE 相關的內文資料）。
+- NGAP 使基地台能夠提供 UE capability information 給 AMF。
+- 支援 PDU Session Setup, modification 以及 release，這些訊息用於管理 Data plane 的資源（如果 UE 要建立 PDU Session，從基地台到核網之間也需要為接下來的資料流事先分配資源）。
+- Paging 功能用於尋找處於 CM-IDLE 狀態的 UE，相關訊息也實作在 NGAP 上。
+- 追蹤 UE 的 mobility（包含 location reporting）。
+- 支援警告訊息（適用於 emergency services）。
 
 ### Types of Services over NGAP
 - Non UE-associated Service
