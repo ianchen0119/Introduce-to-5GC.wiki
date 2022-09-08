@@ -29,13 +29,17 @@ NG-U, that use **GTP-U protocol**, connects the CU-UP to one or more UPF.
 
 ### Types of NGAP Procedures
 
-Elementary Procedure: NGAP consists of Elementary Procedures (EPs). An Elementary Procedure is a unit of
+Elementary Procedure: NGAP 由數個 Elementary Procedures（EPs）組成，每一個 Elementary Procedure is a unit of
 interaction between the NG-RAN node and the AMF. These Elementary Procedures are defined separately and are
 intended to be used to build up complete sequences in a flexible manner. If the independence between some EPs is
 restricted, it is described under the relevant EP description. Unless otherwise stated by the restrictions, the EPs may be
 invoked independently of each other as standalone procedures, which can be active in parallel. The usage of several
 NGAP EPs together or together with EPs from other interfaces is specified in stage 2 specifications (e.g., TS 38.401 [2],
 TS 38.410 [3] and TS 38.300 [8]). 
+
+Elementary Procedure：NGAP由數個 Elementary Procedures（EPs）組成，每個 Elementary Procedure 是 NG-RAN Node 和 AMF 之間互動的基本單位。
+這些程序皆是單獨定義的，目的是希望利用這些程序靈活構建完整的流程。
+> 如果某些 EP 之間的獨立性受到限制，則在相關 EP 描述下進行描述。除非限制另有說明，否則 EP 可以作為獨立過程相互獨立地調用，這些過程可以並行發起。在第 2 階段規範（例如，TS 38.401 [2]、TS 38.410 [3] 和 TS 38.300 [8]）中規定了幾個 NGAP EP 一起使用或與來自其他接口的 EP 一起使用。
 
 根據 3GPP TS 38.413 定義 NGAP Procedures 能夠被分為兩大類：
 
