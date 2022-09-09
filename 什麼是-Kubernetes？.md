@@ -32,6 +32,8 @@ Kubernetes 可以由多個 worker node 組合成一個 cluster，為部署在 Ku
 
 ![image](https://user-images.githubusercontent.com/42661015/189387931-68b4768d-9228-4b2a-8075-651821f76b6f.png)
 
+> 上圖取自 [Kubernetes 官方文件](https://kubernetes.io/docs/concepts/overview/components/)。
+
 參考上圖，我們可以將它拆成兩個面向來看：
 - Master node (control plane)
 - Worker node
@@ -64,6 +66,11 @@ Kubernetes 的內部會有多個 controller，它們分別負責不同的任務�
 Scheduler 負責管理哪些 Pod 能夠獲得 cpu 資源。
 - 當它收到來自 API server 的請求，如果有 Pod 需要分配到資源，它會請求目標 target node 上的 kubelet 執行這個 Pod。
 
+
+Worker node 可以是實體機器或是虛擬機器，它是應用程式的執行者，每個 Worker node 會運作：
+1. Container runtime
+2. kubelet
+3. kube-proxy
 
 ## 如何使用 Kubernetes
 
