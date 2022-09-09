@@ -1,18 +1,18 @@
-- A container orchestration tool
-- Developed by Google
-- Written on Go
+Kubernetes（或是 K8s）用於管理、部署、擴充容器化的應用程式，該專案最初由 Google 設計，並捐贈給 CNCF 維護。
+本篇文章並不會詳細的介紹如何建構 Kubernetes 環境或是基於 Kubernetes 的應用程式，而是盡可能的加深讀者對於 Kubernetes 的認知。
 
-![](https://i.imgur.com/JT9VGyv.png)
+## 了解 Kubernetes
 
-## Pod
+在真正了解 Kubernetes 之前，我們必須定義一下什麼是 image：
+- Image 是一個囊括依賴套件與設定檔的套件（它是靜態的，而非處於執行狀態的程式）
 
-K8s 中的最小單位，可以包含一個以上的 Container，但實務上通常只會包含一個 Container。
+而 Pod 是 K8s 中的最小單位，它可以包含一個以上的 Container，但實務上通常只會包含一個 Container：
 
 ```yaml=
 apiVersion: v1
 kind: Pod
 metadata:
-  namespace: ian
+  namespace: default
   name: bastion
 spec:
   containers:
@@ -23,22 +23,49 @@ spec:
       - -c
       - while true; do sleep 60; done
 ```
+- 上方程式碼描述了一個運作著 centos 的 pos，它會運作在 default 命名空間。 
+- Kubernetes 的物件皆可以使用 yaml 檔案描述，提供一個通用、標準化的開發方式，這麼做還能夠降低物件與物件之間的耦合度。
 
-```yaml=
-apiVersion: v1
-kind: Pod
-metadata:
-  namespace: ian
-  name: nginx-1
-  labels:
-    app: nginx
-spec:
-  containers:
-    - name: nginx
-      image: nginx:latest
-      ports:
-      - containerPort: 80
-```
+### 架構圖
+
+Kubernetes 可以由多個 worker node 組合成一個 cluster，為部署在 Kubernetes 上的服務增加保障，下圖是 Kubernetes 的架構圖：
+
+![image](https://user-images.githubusercontent.com/42661015/189387931-68b4768d-9228-4b2a-8075-651821f76b6f.png)
+
+參考上圖，我們可以將它拆成兩個面向來看：
+- Master node (control plane)
+- Worker node
+
+Master node 負責調度所有的 worker node，在 Master node 上會運作四個非常重要的 process，它們分別是：
+1. API server
+2. etcd
+3. Controller
+4. Scheduler
+
+#### API server
+API server 是整個 Kubernetes cluster 的入口點，它負責處理來自 client（使用 kubectl）或是 kubelet 的請求。
+
+#### etcd
+
+etcd 是一個分散式的資料庫專案，它使用 raft 演算法作為共識機制，能夠保證分散式節點上的資料一致性。
+- Kubernetes 使用它存放最重要的資訊
+- 如果有 Pod 故障，它會以 etcd 上存放的資料復原 Pod
+- etcd 是 key/value based database
+- 被 Hyperledger fabric 採納
+
+#### Controller
+
+Kubernetes 的內部會有多個 controller，它們分別負責不同的任務。
+- 當使用者使用 kubectl，相關命令會改變 etcd 所儲存的內容，而非直接影響 kubernetes 的狀態。
+- Controller 負責觀察這些狀態的變化，並且以最快的速度響應這些變化
+
+#### Scheduler
+
+Scheduler 負責管理哪些 Pod 能夠獲得 cpu 資源。
+- 當它收到來自 API server 的請求，如果有 Pod 需要分配到資源，它會請求目標 target node 上的 kubelet 執行這個 Pod。
+
+
+## 如何使用 Kubernetes
 
 ### 使用 `kubectl apply` 建立 pod：
 ```shell=
