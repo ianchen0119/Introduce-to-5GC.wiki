@@ -23,7 +23,7 @@ spec:
       - -c
       - while true; do sleep 60; done
 ```
-- 上方程式碼描述了一個運作著 centos 的 pos，它會運作在 default 命名空間。 
+- 上方程式碼描述了一個運作著 centos 的 pod，它會運作在 default 命名空間。 
 - Kubernetes 的物件皆可以使用 yaml 檔案描述，提供一個通用、標準化的開發方式，這麼做還能夠降低物件與物件之間的耦合度。
 
 ### 架構圖
