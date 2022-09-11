@@ -90,6 +90,10 @@ Worker node 可以是實體機器或是虛擬機器，它是應用程式的執�
 
 ## 如何使用 Kubernetes
 
+![image](https://user-images.githubusercontent.com/42661015/189520703-cf74f2f5-ff58-4685-a714-151390d4f20c.png)
+
+> 圖片來源：[Kubernetes — Objects (Resources/Kinds) Overview](https://medium.com/devops-mojo/kubernetes-objects-resources-overview-introduction-understanding-kubernetes-objects-24d7b47bb018)
+
 ### 使用 `kubectl apply` 建立物件
 ```shell=
 kubectl apply -f YOUR_POD.yaml
