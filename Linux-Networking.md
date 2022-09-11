@@ -8,6 +8,7 @@ Control plane 的部分就像是之前介紹的那樣，有各式各樣的網路
 經過了一段時間的磨練後，筆者也漸漸搞懂了一些技術與觀念，為了造福大家（避免自己忘記），本篇文章會講解一些 Linux 中常見的網路觀念或是技術：
 - nic
 - xdp (ebpf)
+- dpdk
 - device driver 
 - networking subsystem (tc, netfilter, etc)
 - kernel module
@@ -73,6 +74,41 @@ struct bpf_map_def SEC("maps") stat_map = {
 
 參考上方程式碼，它宣告了 `BPF_MAP_TYPE_ARRAY` 類型的 map，key 的大小為 4 bytes，每個 value 能容下一個 datarec structure。
 `stat_map` 可容納 10 筆資料，超過以後便會出錯。
+
+## Kernel bypassing
+
+### DPDK
+
+DPDK 是由 Intel 提出的技術，它可以繞過 kernel space 的封包處理，直接將封包內容透過 zero-copy 技術複製到 user space，提高系統的 throughput。
+
+![image](https://user-images.githubusercontent.com/42661015/189526697-30794fa0-5f71-4d7a-9310-4b80f3db5390.png)
+
+參考上圖，左側的架構為傳統 Linux 的封包處理流程，在一般情況下，網路封包必須經過 kernel 的 protocol stack、分配 socket buffer（代表封包本身），最後再利用系統呼叫將 socket buffer 的資料拷貝至 user space（假設有 user space application 在監聽 socket，這時候 application 會取得封包資料），這個作法會因為以下原因拖累效能：
+- Kernel 與 User space 之間的轉換
+- Driver 需要透過中斷接收來自 NIC 上的封包
+- Context-switch 的成本
+
+而 dpdk 直接跳過 kernel space，利用 PMD（Poll Mode Driver）關注網卡的 tx/rx ring，直接將封包複製到 user space 進行處理。這樣一來，可以大大的提升系統的吞吐量，不過這也會讓系統開發者面臨一些挑戰：
+- 開發相對傳統方式困難
+- 需要特定硬體（支援 dpdk 技術的網卡）
+- 許多原本在 kernel space 處理的事情都需要從頭實作，包含：
+  - IP Stack（TCP/IP, filtering, routing）
+  - Packet processing（ARP, bridging）
+  - Connection tracking
+  - NAT
+
+幸運的是，Intel 的開源專案：[nff-go](https://github.com/intel-go/nff-go) 幫助我們解決上面大部分惱人的問題，這個專案是一個 high-level 的 dpdk framework，可以幫助開發者快速的打造基於 DPDK 的 Network Function。
+
+<img width="518" alt="image" src="https://user-images.githubusercontent.com/42661015/189527434-200867c2-180a-4833-b89d-af9ec18fa9db.png">
+
+參考上圖，nff-go 的開發概念是讓開發者描述 flow graph，透過它提供的 hook function 綁定開發者自定義的 user-defined function，來決定封包應該被：
+- 繼續處理
+- 轉發
+- 丟棄
+
+除此之外，它還提供了 L2 到 L4 的封包處理函式（Parsing、Encapsulate、Decapsulate），讓我們不用重複造輪子。
+
+> 更多資訊請參考 Intel 開發者提供的[投影片](https://www.slideshare.net/MichelleHolley1/nffgo-yanff-yet-another-network-function-framework)。
 
 ### XDP
 
