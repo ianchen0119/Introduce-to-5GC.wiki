@@ -90,26 +90,24 @@ Worker node 可以是實體機器或是虛擬機器，它是應用程式的執�
 
 ## 如何使用 Kubernetes
 
-### 使用 `kubectl apply` 建立 pod：
+### 使用 `kubectl apply` 建立物件
 ```shell=
 kubectl apply -f YOUR_POD.yaml
 ```
 `kubectl apply` 屬於 **Declarative Management**，我們可以使用它動態的調整先前已經套用的設定。
 間單來說，如果我們已經建立好一個 Pod，並且我們希望修改它的部分設定，那我們可以再撰寫一個 yaml 檔案說明清楚想要調整的欄位後再使用 `kubectl apply`。
-### 使用 `kubectl create` 建立 pod：
+### 使用 `kubectl create` 建立物件
 ```shell=
 kubectl create -f YOUR_POD.yaml
 ```
 `kubectl create` 屬於 **Imperative Management**，使用 `kubectl create` 修改 Pod 的設定時，它會先刪除現有的全部設定再建立新的，因此，如果重複的使用 `kubectl create` 套件同一份 yaml 檔案會得到失敗的結果。
 
-### Pods 的溝通方式
+### Pod 的溝通方式
 主要有三種：
 1. 使用 shared volumes
 2. 使用 IPC (Inter-process communications)
 3. 使用 Network
 
-### Pods 的 QoS
-[K8s中的resource object(一) - Pod、Deployment](https://ithelp.ithome.com.tw/articles/10235286)
 
 ### 補充一：Namespace
 namespace 是一個用來組織、隔離 Cluster 資源的機制：
@@ -134,14 +132,14 @@ kubectl get namespace
 kubectl config set-context -current -namespace=ian
 ```
 
-### Pod 資源管理
+### 補充二：Pod 資源管理
 
 - Request 代表請求的最小資源
 - Limit 代表最大上限
 
 如果一個 pod 要求 500m CPU，並且主機有 2 CPU，那麼這一個 pod 可以獲得 2 CPU 的硬體資源
 
-### 補充二：Labels & Selector
+### 補充三：Labels & Selector
 
 Labels 是一對可辨識的 key/value 形式的標籤，像是：
 - "release": "GA"
@@ -159,7 +157,36 @@ $ kubectl get pods -l environment=production,tier=frontend
 ```shell=
 kubectl get pods -l 'environment in (production, qa),environment notin (frontend)'
 ```
-更多使用方法可以參考 [kubernetes.io/docs/](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)。
+
+Kubernetes 提供了許多物件，像是 Pod、Service、ReplicaSet、Deployment，為了降低物件之間的耦合性，它們在管理資源皆是使用 label 與 selector 做到的，比如說：
+假設我撰寫了一份 replicaSet 規格文件：
+```yaml
+# Source: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    app: guestbook
+    tier: frontend
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: php-redis
+        image: gcr.io/google_samples/gb-frontend:v3
+```
+當我使用 `kubectl apply -f rs.yaml` 後，相關的 controller 會去追蹤符合 `tier=frontend` 條件的 pod 的數量是否為 3，如果不是，Kubernetes 會為我們控制它的數量。
+
+> 更多使用方法可以參考 [kubernetes.io/docs/](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)。
 
 ### 補充三：Annotations
 前面提到的 Labels 是具有**識別用途**的標籤，相對的，K8S 也提供了不具識別用途的標籤 **Annotations**，我們可以在 Annotations 上面打上開發者的聯絡方式或是其他方便開發者使用的資訊。
@@ -189,6 +216,26 @@ spec:
 $ kubectl describe pods YOUR_POD
 ```
 查看 Pod 的細節。
+
+## Deployment
+
+- 部屬多個 Pod 的方式
+
+### 新增 Deployment
+
+```
+kubectl run web-depl --image="<image>" --replicas=2 --labels="ver=1, app=web, env=production"
+```
+
+### 移除 Deployment
+
+```
+kubectl delete deployment --all
+```
+或是使用 selector:
+```
+kubectl delete deployment --selector="<cond>"
+```
 
 ## Service
 
@@ -227,26 +274,6 @@ spec:
     port: 80
     protocol: TCP
     targetPort: 80
-```
-
-## Deployment
-
-- 部屬多個 Pod 的方式
-
-### 新增 Deployment
-
-```
-kubectl run web-depl --image="<image>" --replicas=2 --labels="ver=1, app=web, env=production"
-```
-
-### 移除 Deployment
-
-```
-kubectl delete deployment --all
-```
-或是使用 selector:
-```
-kubectl delete deployment --selector="<cond>"
 ```
 
 ## Ingress
