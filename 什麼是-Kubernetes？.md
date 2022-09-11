@@ -367,3 +367,7 @@ status:
     ingress:
     - ip: 34.111.224.185
 ```
+
+## References
+- [Kubernetes Architecture and components](https://medium.com/@jaffarshaik/kubernetes-architecture-and-components-bf637dbd0526)
+- [Kubernetes 官方文件](https://kubernetes.io/zh-cn/)
