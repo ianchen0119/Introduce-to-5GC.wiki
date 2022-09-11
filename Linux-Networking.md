@@ -75,11 +75,9 @@ struct bpf_map_def SEC("maps") stat_map = {
 參考上方程式碼，它宣告了 `BPF_MAP_TYPE_ARRAY` 類型的 map，key 的大小為 4 bytes，每個 value 能容下一個 datarec structure。
 `stat_map` 可容納 10 筆資料，超過以後便會出錯。
 
-## Kernel bypassing
-
 ### DPDK
 
-DPDK 是由 Intel 提出的技術，它可以繞過 kernel space 的封包處理，直接將封包內容透過 zero-copy 技術複製到 user space，提高系統的 throughput。
+DPDK 是由 Intel 提出的技術，它可以繞過 kernel space 的封包處理（kernel bypass），直接將封包內容透過 zero-copy 技術複製到 user space，提高系統的 throughput。
 
 ![image](https://user-images.githubusercontent.com/42661015/189526697-30794fa0-5f71-4d7a-9310-4b80f3db5390.png)
 
@@ -123,6 +121,9 @@ XDP（eXpress Data Path）是以 eBPF 為基礎的高性能、可編程的網路
 - 平衡負載器
   - 由臉書發展的 L4 load balancer：[katran](https://github.com/facebookincubator/katran)
 - 高性能路由器
+
+> 補充：
+> XDP 與 dpdk 不同，它並不是 kernel bypass 的技術，因為網路封包已經進入到 kernel space 了，只不過這些封包會在 socket buffer allocation 之前被處理掉。
 
 除此之外，也有開發者使用 xdp 技術開發 5G UPF 並且發表了論文：
 - [upf-bpf](https://github.com/navarrothiago/upf-bpf)
