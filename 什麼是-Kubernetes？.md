@@ -72,6 +72,22 @@ Worker node 可以是實體機器或是虛擬機器，它是應用程式的執�
 2. kubelet
 3. kube-proxy
 
+#### Container runtime
+
+- Container runtime 運作在每一個工作節點上
+- Container runtime 負責執行 container
+
+#### kubelet
+
+- kubelet 負責節點上 pod 的排程
+- kubelet 能夠與 container 以及 worker node 溝通
+
+#### kube-proxy
+
+- kube-proxy 同樣在每個節點上工作
+- 負責流量的轉發：外部流量或是 pod 之間的流量該導向哪（也就是 service 物件）
+- 底層使用 iptables 實現轉發功能，所以在效能上還有進步空間（像是利用先前介紹的 xdp 技術）
+
 ## 如何使用 Kubernetes
 
 ### 使用 `kubectl apply` 建立 pod：
