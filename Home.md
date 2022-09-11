@@ -44,6 +44,7 @@
 - [核心網路的演進](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E6%A0%B8%E5%BF%83%E7%B6%B2%E8%B7%AF%E7%9A%84%E6%BC%94%E9%80%B2)
 - [什麼是 5G NR？](#)
 - [Network Functions Overview](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Functions)
+- [Network Slicing](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Slicing)
 - [SBI 介紹](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Service-Based-Interface)
 - [OpenAPI](https://github.com/ianchen0119/Introduce-to-5GC/wiki/OpenAPI)
 - [常見符號](https://github.com/ianchen0119/Introduce-to-5GC/wiki/%E5%B8%B8%E8%A6%8B%E7%AC%A6%E8%99%9F)
@@ -55,7 +56,7 @@
 - [5G QoS](https://github.com/ianchen0119/Introduce-to-5GC/wiki/5g-QoS)
 - [Token Bucket](https://github.com/ianchen0119/Introduce-to-5GC/wiki/token-bucket)
 - [Policy and Charging Control](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Policy-and-Charging-Control)
-- [Network Slicing](https://github.com/ianchen0119/Introduce-to-5GC/wiki/Network-Slicing)
+
 - UE
  <!-- https://www.techplayon.com/5g-nr-rrc-timers-counters-and-constants/></-->
 
