@@ -1,3 +1,5 @@
+## Recap：5GC 架構
+
 ![](https://i.imgur.com/FbfV0UN.png)
 > ref: TS 123 501 V15.3.0
 
@@ -14,7 +16,21 @@
 
 ## Network Functions 介紹
 
-3GPP 將 5G 核心網路根據不同的功能拆分出多個 Network Function（網路功能），本文會簡單的帶大家認識一些常見的 Network Function（以 free5GC 有實作的為主）。
+
+4G 核心網路（EPC）與 5G 核心網路都有 Network Function 的概念，如果對 EPC 有一定的認識就會發現 MME（EPC 的 Network Function 之一）要負責的工作實在繁重了！
+
+![image](https://user-images.githubusercontent.com/42661015/189698129-7aa8ca26-d504-42fe-bc6b-d68256452e93.png)
+> 圖片來源：[LTE筆記: 5G 核心網路 (core network) 的演進
+](https://note-on-clouds.blogspot.com/2020/08/lte-5g-core-network.html)
+
+3GPP 在訂定 R15 規格書時將 5G 核心網路的 Network Function 重新劃分，明顯的差異在：
+- Session 與 Mobility 的管理工作從原本由一個 NF 負責改交由 AMF 與 SMF 負責。
+- 將 HSS 根據不同的資料類型拆成兩個 data producer（UDR & AUSF）。
+- 新增 NRF、NEF 與 NSSF
+> 補充：
+> NEF 提供 Network Exposure 的功能，它讓外部的 AF（Application Function）可以透過它存取核心網路的資源以及提供 traffic influence 的支援。
+
+本文會簡單的帶大家認識一些常見的 Network Function（以 free5GC 有實作的為主）。
 
 ### Access and Mobility Management Function (AMF)
 AMF 負責的工作在 EPC 中原本是由 MME 負責，但是在 EPS 的設計中，MME 需要負責更多 Control Plane 的處理。
