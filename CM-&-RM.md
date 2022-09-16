@@ -45,7 +45,7 @@ UE 視角：
 
 AMF 視角：
 
-![image](https://user-images.githubusercontent.com/42661015/162583018-ab17c2fe-fe0b-4e6e-aa78-94223f980d60.png)
+![image](https://user-images.githubusercontent.com/42661015/190561140-2d3459ad-9b98-49e2-b4a1-9290027222d9.png)
 
 ## 總結
 本篇文章大概解說了 UE 與 AMF 之間的幾種 State，並且盡可能的講解每一個 State 會由哪一個場景、流程觸發。
