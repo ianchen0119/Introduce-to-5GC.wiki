@@ -29,13 +29,13 @@ UE 為了連線到 Data Network（資料上下行），會發起 PDU Session 的
 考慮到 UE 的可移動性，電信商會在陸地上廣泛部屬基地台以保證使用者的 QoS（Quality of Service）。
 對於處在移動狀態的 UE，隨著距離移動得越多，與服務中的基地台之間的訊號便會持續衰弱。為了保持服務品質，UE 與核心網路端都有對應的機制，當服務中的基地台訊號與周圍的其他基地台訊號之間的強度有足夠的落差，UE 或是核心網路端就會依據策略觸發 Handover procedure。
 
-<img width=500 src="https://user-images.githubusercontent.com/42661015/177141637-7afa5310-6d9c-4b0e-bb76-8334676449e5.png"/>
+<img width="495" alt="image" src="https://user-images.githubusercontent.com/42661015/191779729-902e07fe-74d5-4e14-87ac-f6256157f846.png">
 
 參考上圖，UE 原本由左邊的基地台服務，當車輛駛離原先的基地台並且進入其他 Serving Cell 時，UE 會比較不同 Cell 的訊號強度，當訊號差通過一個門檻時，handover 就會被觸發！
 
 ### Paging
 
-<img width=500 src="https://user-images.githubusercontent.com/42661015/177142503-95e9c18f-1ec8-4989-a333-8d93ec1426be.png"/>
+<img width="495" alt="image" src="https://user-images.githubusercontent.com/42661015/191779787-12a9741e-be82-4313-a002-9d43504ae999.png">
 
 參考上圖，當 UE 處於 CM-IDLE 的狀態，但在網路端這邊有要傳送給 UE 的 Packet，核心網路就必須透過 Paging（尋呼）的方式通知 UE。等到 UE 收到通知，便會向核心網路發起 Service Request 以建立 PDU Session。
 > 考慮到能源管理，UE 會在 CM-CONNECTED 與 CM-IDLE 之間做切換已漸少能量消耗。
