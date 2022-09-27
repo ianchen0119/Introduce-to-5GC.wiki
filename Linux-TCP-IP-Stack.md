@@ -118,9 +118,13 @@ int main(int argc, char **argv) {
 - `sk_buff_head` 是 sk_buff linked-list 的 **head**
 - `socket` 資料結構就像是一個檔案，它包含了一般檔案具備的元素（如：`inode`、`ops` 等等）
 
+了解 Linux 如何利用 socket buffer 避免繁瑣的複製以及管理封包處理後，來看看當我們在 user space 呼叫 `write()`（對應系統呼叫 `sys_write()`）以後，作業系統到底使用多少函式對 socket buffer 進行操作：
+
 ![image](https://user-images.githubusercontent.com/42661015/192576267-d64aab68-e398-43e2-8354-9d9a9164402a.png)
 
 ![image](https://user-images.githubusercontent.com/42661015/192576382-603ce3c0-6ee8-45ea-846f-2ec279230856.png)
+
+
 
 > 圖片出處：https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
 
