@@ -103,3 +103,6 @@ int main(int argc, char **argv) {
 - 為了解決這個問題，Linux 會在 user space 複製到 kernel space 時就先使用 `kmalloc()` 分配一個比封包本身要大的記憶體空間（也就是上圖左下角的一塊連續記憶體）。
 
 有了這塊空間後，會碰到一個問題：**我要怎麼知道 TCP header 或是 IP header 在哪裡？**
+
+## References
+- https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
