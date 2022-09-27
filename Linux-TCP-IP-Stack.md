@@ -1,8 +1,7 @@
 
 ### Recap: socket programming
 
-會閱讀本系列文的讀者基本上都有開發網路程式設計的經驗，但是考慮到現在的程式語言大多提供了 high-level 的函式庫
-下方程式碼是一個簡易的 TCP Server program
+會閱讀本系列文的讀者基本上都有開發網路程式設計的經驗，考慮到現在的程式語言大多提供了 high-level 的函式庫，或許有很多人沒有接觸過 socket programming，所以在介紹 IP Stack 之前，筆者會先簡單的講解一下如何使用 socket 開發一個 TCP Server：
 
 ```c
 #include <string.h>
@@ -58,3 +57,28 @@ int main(int argc, char **argv) {
     return 0;
 }
 ```
+
+> 上方的範例程式碼是一個簡易的 TCP Server program，內容取自 UIUC 的 System programming [教材](https://github.com/angrave/SystemProgramming)。
+
+不管是開發 TCP/UDP 的 Server/Client 應用，我們都會需要呼叫 `socket()` 這個 glibc 提供的 API，它會回傳一個指向 socket 的 file discriptor，讓我們可以對 socket 進行操作。
+- `AF_INET` 表示 internet family，也就是說這個 socket 會用來與網際網路中的服務進行通訊。
+- `SOCK_STREAM` 表示 TCP，如果傳入 `SOCK_DGRAM` 則代表 UDP。
+
+![image](https://user-images.githubusercontent.com/42661015/192563203-2701e0c0-3d59-4548-93f0-1e8c528e6723.png)
+> 圖片來源：http://zake7749.github.io/2015/03/17/SocketProgramming/
+
+參考上圖，建立 socket 之後使用 `getaddrinfo()` 填入必備的資訊（像是 IP 位址、Port 等資訊），呼叫後我們會得到一個指向 `addrinfo` 結構指標的指標。
+- 上面的範例中沒有填入 IP 而是使用 `NULL`，這是因為我們在 `hints.ai_flags = AI_PASSIVE;` 告訴該函式請自動為我們填入 IP 相關的資訊到資料結構中。
+
+這個回傳的資料提供我們 bind socket，`bind()` 幫助作業系統了解這個 socket 對應到的 IP、Port，經過這個步驟以後，當作業系統收到來自該 IP & Port 的封包時，我們才能在 User Space 順利的取得封包。
+
+前面的步驟完成後，使用 `listen()` 讓系統開始監聽目標 port 是否有封包進來：
+- `listen(sock_fd, 10)` 第一個參數為 socket 的 file descriptor，第二個參數為封包 queue 的大小
+
+做完 `bind()` 以及 `listen()` 後，這時作業系統已經知道 user space 存在一個應用程式在等到來自網際網路的 TCP 封包，當作業系統收到封包後我們還需要做點額外的工作才能讀取到封包的內容：
+- `int client_fd = accept(sock_fd, NULL, NULL);`：`accept()` 會在 socket 收到封包時回傳指向封包本身的 file descriptor 並往下執行。
+- 得到指向封包本身的 file descriptor，我們就可以使用 `read()` 這一類的 API 讀取封包內容了！
+
+> 作者補充：
+> - **accept() 會在收到封包後往下執行**，換句話說 `accept()` 在收到封包之前會持續的 blocking 系統的運作，如果你的應用程式不止要做**接收封包的動作**，應配合 `select()` 或是採用 concurrent programming 的方式處理這類問題。
+> - **socket 對於作業系統來說跟一般的檔案差不多**，我們在 user space 對 socket 進行任何操作時，對 kernel space 來說就跟操作一個 file 是一樣的。
