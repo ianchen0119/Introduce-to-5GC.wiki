@@ -1,3 +1,6 @@
+本文目標：
+- 認識（或複習）socket programming
+- 了解 Linux 如何接收/發送封包
 
 ### Recap: socket programming
 
