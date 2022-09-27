@@ -85,3 +85,21 @@ int main(int argc, char **argv) {
 > 作者補充：
 > - **accept() 會在收到封包後往下執行**，換句話說 `accept()` 在收到封包之前會持續的 blocking 系統的運作，如果你的應用程式不止要做**接收封包的動作**，應配合 `select()` 或是採用 concurrent programming 的方式處理這類問題。
 > - **socket 對於作業系統來說跟一般的檔案差不多**，我們在 user space 對 socket 進行任何操作時，對 kernel space 來說就跟操作一個 file 是一樣的。
+
+## 進入正題
+
+在先前的文章中，我們已經探討過以下內容：
+- 基本網路概念
+- Linux 網路系統簡介（包含 xdp、dpdk 等獵奇的技術）
+
+為了讓各位讀者更完整的認識 Linux 的網路實作，這篇文章的重點會放在 TCP/IP（或是 UDP/IP）的封包從 user space 離開以後到底經歷了多少的工作。
+
+![image](https://user-images.githubusercontent.com/42661015/192569666-1f4e48f9-bd2f-4323-84e9-5cee60533f14.png)
+
+對於一個支援網路功能的作業系統來說，它可能會需要處理各個 layer 的封包，甚至是在每一個 layer 中依據不同 protocol 的類型特別處理這些封包，以一個 TCP/IP 的封包為例：
+- 在我們透過 user space 的 socket 發送封包以後，作業系統會把封包的資料 copy 到 kernel space。
+- 當封包進入 kernel space 後，作業系統需要先處理 TCP header，處理完畢後再向下處理 IP protocol。
+  - 如果我們每處理完一層網路協定就需要對封包進行複製，這樣會對系統造成很大的負擔！
+- 為了解決這個問題，Linux 會在 user space 複製到 kernel space 時就先使用 `kmalloc()` 分配一個比封包本身要大的記憶體空間（也就是上圖左下角的一塊連續記憶體）。
+
+有了這塊空間後，會碰到一個問題：**我要怎麼知道 TCP header 或是 IP header 在哪裡？**
