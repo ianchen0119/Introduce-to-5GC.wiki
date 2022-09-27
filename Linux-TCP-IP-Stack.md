@@ -104,5 +104,26 @@ int main(int argc, char **argv) {
 
 有了這塊空間後，會碰到一個問題：**我要怎麼知道 TCP header 或是 IP header 在哪裡？**
 
+![image](https://user-images.githubusercontent.com/42661015/192572658-249a2f09-a269-4b31-84b4-4d41f3ac3585.png)
+> 圖片出處：https://www.researchgate.net/figure/Packet-encapsulation-TCP-IP-architecture-encapsulates-the-data-from-the-upper-layer-by_fig4_49288737
+
+聰明的你或許已經想到：我們可以使用一個資料結構來記錄這個封包的資訊呀！是的，Linux 正是使用這個方式紀錄每一個 protocol 封包的起始、終止位址，這個結構叫做 sk_buff（socket buffer），我們也可以把它想成是封包的 metedata，因為它記錄了：
+- Packet 資料的位址
+- 封包屬於哪一個裝置（dev）
+- checksum
+- 封包對應到的 socket（它是從哪送出，或是該送去哪）
+
+每一個 sk_buff 都代表一個網路封包，在系統運作時 kernel space 可能會存放多到數不清的 sk_buff。為了方便管理，Linux 將它設計成 linked-list 的節點：
+- `sock` 資料結構紀錄 socket 的相關資訊，並且指向 `socket` 以及 `sk_buff_head`
+- `sk_buff_head` 是 sk_buff linked-list 的 **head**
+- `socket` 資料結構就像是一個檔案，它包含了一般檔案具備的元素（如：`inode`、`ops` 等等）
+
+![image](https://user-images.githubusercontent.com/42661015/192576267-d64aab68-e398-43e2-8354-9d9a9164402a.png)
+
+![image](https://user-images.githubusercontent.com/42661015/192576382-603ce3c0-6ee8-45ea-846f-2ec279230856.png)
+
+> 圖片出處：https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
+
 ## References
 - https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
+- https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
