@@ -4,6 +4,10 @@
 
 ### Recap: socket programming
 
+> 漢語的「插座」是 [socket](https://www.dictionary.com/browse/socket) 一詞在電氣領域的特化用語，但不代表 socket 就只翻譯為「插座」 —— socket 原本在英語就有多個意思，例如 [eye socket](https://en.wikipedia.org/wiki/Orbit_(anatomy)) 指眼眶，後者是顱骨的一個體腔，眼球就位於眼眶中。無論是解剖學還是在電器領域，socket 都有連接後，得以存取某種資源和支撐某個部分的寓意。由於「插座」在漢語已是特化用語，我們就不以「插座」來稱呼電腦網路領域的 socket。
+> - [Linux 核心網路: 第一章 Above protocol stack (socket_layer)
+](https://hackmd.io/@rickywu0421/linux_networking_1)
+
 會閱讀本系列文的讀者基本上都有開發網路程式設計的經驗，考慮到現在的程式語言大多提供了 high-level 的函式庫，或許有很多人沒有接觸過 socket programming，所以在介紹 IP Stack 之前，筆者會先簡單的講解一下如何使用 socket 開發一個 TCP Server：
 
 ```c
@@ -207,6 +211,9 @@ static inline int ip_local_deliver_finish(struct sk_buff *skb)
 
 在不探討 TCP 如何處理 connection 狀態的改變、重傳、fast/slow path 的情況下，經過層層處理後，位於 user space 的 socket 就能收到來自網卡的網路封包了！
 
+## 總結
+本篇文章帶大家複習了基本的 socket programming，並藉由 socket 探討網路封包的處理與收送，相信這篇文章可以讓大家更加了解當我們在高階程式語言寫下簡單的 `receive()` 或是 `send()` 函式後，作業系統在開發者的背後默默的進行哪些處理、網路協定之間的關係是什麼。
+> 礙於篇幅的關係，這邊沒有完整的介紹 TCP 的機制，以及 Linux 如何優化網路封包處理的速度（包含 `soft_irq` 以及用於優化 TCP 的 fast path 機制），有興趣的讀者可以自行研究。
 
 ## References
 - https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
