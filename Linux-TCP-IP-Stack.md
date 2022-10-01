@@ -213,7 +213,7 @@ static inline int ip_local_deliver_finish(struct sk_buff *skb)
 
 ## 總結
 本篇文章帶大家複習了基本的 socket programming，並藉由 socket 探討網路封包的處理與收送，相信這篇文章可以讓大家更加了解當我們在高階程式語言寫下簡單的 `receive()` 或是 `send()` 函式後，作業系統在開發者的背後默默的進行哪些處理、網路協定之間的關係是什麼。
-> 礙於篇幅的關係，這邊沒有完整的介紹 TCP 的機制，以及 Linux 如何優化網路封包處理的速度（包含 `soft_irq` 以及用於優化 TCP 的 fast path 機制），有興趣的讀者可以自行研究。
+> 礙於篇幅的關係，這邊沒有完整的介紹 TCP 的機制，以及 Linux 如何優化網路封包處理的速度（包含 [`soft_irq`](https://zhuanlan.zhihu.com/p/80371745) 以及用於優化 TCP 的 [`fast path` 機制](https://godorz.info/2011/09/linux-network-kernel/)），有興趣的讀者可以自行研究。
 
 ## References
 - https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
