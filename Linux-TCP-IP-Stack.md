@@ -201,6 +201,13 @@ static inline int ip_local_deliver_finish(struct sk_buff *skb)
 }
 ```
 
+假設這邊的封包數於 TCP protocol 的網路封包，那麼這個封包會經過以下函式：
+
+![](https://user-images.githubusercontent.com/42661015/193409765-ec23a9c7-0dc5-434b-a9a0-7b4e4c5aae13.png)
+
+在不探討 TCP 如何處理 connection 狀態的改變、重傳、fast/slow path 的情況下，經過層層處理後，位於 user space 的 socket 就能收到來自網卡的網路封包了！
+
+
 ## References
 - https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
 - https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
