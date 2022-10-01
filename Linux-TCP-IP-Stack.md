@@ -124,10 +124,84 @@ int main(int argc, char **argv) {
 
 ![image](https://user-images.githubusercontent.com/42661015/192576382-603ce3c0-6ee8-45ea-846f-2ec279230856.png)
 
-
-
 > 圖片出處：https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
+
+參考上圖，當封包存 User space 的 socket 傳出，會先經過 TCP 的處理，等到 TCP 的部份處理完畢後再交給 IP 相關的函式。
+當一切準備就緒後，就可以使用 DMA 之類的方式將封包複製到網路卡的記憶體上傳送（MAC 相關的部分通常由硬體處理）。
+
+![image](https://user-images.githubusercontent.com/42661015/193408115-97330d11-8320-4fc2-836e-d2947a79fb45.png)
+
+上圖是 netfilter 的架構圖，透過這張圖我們可以清楚的了解到 netfilter 每一個 hook 分別在哪些 kernel space API 前/後進行處理，然後它們又對應到 iptables 的哪些 chain：
+- PREROUTING：由 `NF_IP_PRE_ROUTING` 觸發，接在 `ip_rcv()` 之後。
+- INPUT：由 `NF_IP_LOCAL_IN` 觸發，接在 `ip_local_deliver()` 之前。
+- FORWARD：由 `NF_IP_FORWARD` 觸發，接在 `ip_rcv()` 之後，經過 routing 判斷後交給 `dev_queue_xmit()`。
+- OUTPUT：由 `NF_IP_LOCAL_OUT` 觸發，接在 `ip_queue_xmit()` 之後。
+- POSTROUTING：由 `NF_IP_POST_ROUTING` 觸發，接在 `dev_queue_xmit()` 之後。
+
+### Linux 如何接收封包
+
+在前面我們探討了封包如何從 User space 一路經過各個 protocol 的處理，再由網路卡送出。
+當網路卡收到封包後，會向 CPU 發送中斷訊號（Interrupt Request），作業系統會在**能夠被中斷時**將封包複製到 kernel space，再由對應的 ISR（Interrupt Service Routine）進行處理。
+
+![image](https://user-images.githubusercontent.com/42661015/193408879-ec9176c5-a540-44f3-9158-e42567fc4bd0.png)
+
+> 圖片來源：https://qiita.com/IK_PE/items/4d868e8940885f46e0da
+
+如果封包屬於 IP protocol 的封包，那麼會由 `ip_rcv()` 將封包收進來處理，待處理完畢後，會由 `ip_locol_deliver()` 將封包交給更上層的協定繼續處理：
+
+```c
+/*
+ *  Deliver IP Packets to the higher protocol layers.
+ */ 
+int ip_local_deliver(struct sk_buff *skb)
+{
+    /*
+     *  Reassemble IP fragments.
+     */
+    /* IP flags. */
+    //#define IP_CE     0x8000      /* Flag: "Congestion"       */
+    //#define IP_DF     0x4000      /* Flag: "Don't Fragment"   */
+    //#define IP_MF     0x2000      /* Flag: "More Fragments"   */
+    //#define IP_OFFSET 0x1FFF      /* "Fragment Offset" part   */
+    if (skb->nh.iph->frag_off & htons(IP_MF|IP_OFFSET)) {
+        // defragment
+        skb = ip_defrag(skb, IP_DEFRAG_LOCAL_DELIVER);
+        if (!skb)
+            return 0;
+    }
+
+    // 對應到 Netfilter 的 hook，ip_local_deliver_finish() 會被呼叫
+    return NF_HOOK(PF_INET, NF_IP_LOCAL_IN, skb, skb->dev, NULL,
+               ip_local_deliver_finish);
+}
+```
+`ip_local_deliver_finish()`：
+```c
+static inline int ip_local_deliver_finish(struct sk_buff *skb)
+{
+    int protocol = skb->nh.iph->protocol;
+    int hash;
+    struct net_protocol *ipprot;
+
+  resubmit:
+    hash = protocol & (MAX_INET_PROTOS - 1);
+
+    // 取得上層協議的 protocol type
+    ipprot = rcu_dereference(inet_protos[hash]));
+
+    // ipprot->handler 表示 transport layer 的 entry function
+    // TCP 對應到 tcp_v4_rcv()
+    // UDP 則對應 udp_rcv()
+    int ret = ipprot->handler(skb);
+    if (ret < 0) {
+        protocol = -ret;
+        goto resubmit;
+    }
+    return 0;
+}
+```
 
 ## References
 - https://www.oocities.org/marco_corvi/games/lkpe/socket/network.htm
 - https://friday.plus/archives/linux%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AE%E6%A0%88
+- https://qiita.com/IK_PE/items/4d868e8940885f46e0da
